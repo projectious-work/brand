@@ -1,0 +1,92 @@
+[
+  {
+    "mimeType": "text/markdown",
+    "name": "identity",
+    "uri": "brand://VERSION/identity"
+  },
+  {
+    "mimeType": "text/markdown",
+    "name": "terminology",
+    "uri": "brand://VERSION/terminology"
+  },
+  {
+    "mimeType": "text/markdown",
+    "name": "ai-guide",
+    "uri": "brand://VERSION/ai-guide"
+  },
+  {
+    "mimeType": "text/markdown",
+    "name": "foundations",
+    "uri": "brand://VERSION/foundations"
+  },
+  {
+    "mimeType": "text/markdown",
+    "name": "tokens-guide",
+    "uri": "brand://VERSION/tokens-guide"
+  },
+  {
+    "mimeType": "text/markdown",
+    "name": "logo",
+    "uri": "brand://VERSION/logo"
+  },
+  {
+    "mimeType": "text/markdown",
+    "name": "typography",
+    "uri": "brand://VERSION/typography"
+  },
+  {
+    "mimeType": "text/markdown",
+    "name": "components",
+    "uri": "brand://VERSION/components"
+  },
+  {
+    "mimeType": "text/markdown",
+    "name": "rendered-specimens",
+    "uri": "brand://VERSION/rendered-specimens"
+  },
+  {
+    "mimeType": "text/markdown",
+    "name": "collateral",
+    "uri": "brand://VERSION/collateral"
+  },
+  {
+    "mimeType": "text/markdown",
+    "name": "licensing",
+    "uri": "brand://VERSION/licensing"
+  },
+  {
+    "mimeType": "text/markdown",
+    "name": "trademark",
+    "uri": "brand://VERSION/trademark"
+  },
+  {
+    "mimeType": "text/markdown",
+    "name": "provenance",
+    "uri": "brand://VERSION/provenance"
+  },
+  {
+    "mimeType": "text/markdown",
+    "name": "changelog",
+    "uri": "brand://VERSION/changelog"
+  },
+  {
+    "mimeType": "text/markdown",
+    "name": "migrations",
+    "uri": "brand://VERSION/migrations"
+  },
+  {
+    "mimeType": "application/json",
+    "name": "tokens-json",
+    "uri": "brand://VERSION/tokens-json"
+  },
+  {
+    "mimeType": "text/css",
+    "name": "tokens-css",
+    "uri": "brand://VERSION/tokens-css"
+  },
+  {
+    "mimeType": "text/javascript",
+    "name": "tokens-tailwind",
+    "uri": "brand://VERSION/tokens-tailwind"
+  }
+]

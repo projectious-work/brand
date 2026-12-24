@@ -44,10 +44,13 @@ repository and start it from the repository root:
 uv run --script mcp/brand_server.py
 ```
 
-Python 3.10 or newer and `uv` are required. The script pins the compatible MCP
-SDK range to `mcp[cli]>=1.13,<2`; `uv` creates the isolated environment on the
-first run. No API key, credential, environment variable, or network service is
-needed after the dependency is available.
+Python 3.11 or newer and `uv` are required. The script pins the MCP SDK to
+`mcp==2.4.1`, and `brand_server.py.lock` beside it pins every package below it
+with its hash. `uv` creates the isolated environment on the first run. No API key,
+credential, environment variable, or network service is needed after that.
+
+The server speaks protocol revision `2026-07-28` and still answers clients that
+use `2025-11-25`.
 
 ### Client configuration
 
@@ -107,28 +110,88 @@ allowlist behind discovery and reads.
 
 ### Tools
 
-| Tool | Purpose |
-|---|---|
-| `lookup_token(name, version?)` | Return the exact value, semantic role, and appearance of a token. |
-| `explain_token_role(name, version?)` | Explain where a token belongs without inventing a new value. |
-| `discover_assets(kind?, version?)` | List normative, download, or example resources. |
-| `lookup_provenance(asset_id, version?)` | Locate the provenance authority for a public asset. |
-| `validate_token_reference(reference, version?)` | Check whether a supplied token name exists in the contract. |
-| `lookup_term(term, version?)` | Return the glossary definition and the writing rules for one term. |
-| `check_text(text, version?)` | List every replaced or banned term in a draft, with position, reason, and replacement. |
+The four tools below are the complete list. This section is generated from the
+tool definitions that the server sends to a client. Every tool also accepts the
+optional `version`, and answers with structured content.
 
-For example, ask the client to call `lookup_token` with
-`name: "--color-bg-navy"`, or call `discover_assets` with `kind: "download"`
-before choosing a machine-readable format. The manifest covers appearance-
-pinned scales and surfaces, semantic triples, tag pairs, the strong focus ring, syntax, terminal palettes, type,
-spacing, radius, elevation, motion, and breakpoints. A validation request for
-an unknown name returns `valid: false`; it does not search the filesystem or
-the network.
+<!-- generated:mcp-tools -->
 
-Before you publish text for projectious.work, send the draft to `check_text`.
-It accepts up to 100,000 characters, stores nothing, and matches words, not
-meaning, so review each finding. The rules are on the
-[Terminology page](/docs/terminology/).
+#### `brand_lookup_token`
+
+Return the released value, role, and appearance of one design token.
+
+Use it before you write a brand colour, size, or font into code, and to check
+whether a token name exists. For an unknown name, found is false and up to 5
+similar names follow. Do not use it to browse all tokens: read the resource
+tokens-json instead.
+
+| Parameter | Required | Meaning |
+|---|---|---|
+| `name` | yes | Exact CSS custom property name with its two dashes, for example --color-bg-navy. |
+
+```json
+{"name": "--focus-ring-strong-navy"}
+```
+
+#### `brand_list_resources`
+
+List the public documents and downloads of the brand with their URIs.
+
+Use it to find the document for a question about logos, typography, licences,
+or provenance, then read the returned URI as an MCP resource. The list is
+complete and has fewer than 50 entries. Do not use it for a single value: use
+brand_lookup_token instead.
+
+| Parameter | Required | Meaning |
+|---|---|---|
+| `kind` | no | Return only this kind: normative (rules), download (generated files), or example. Leave it out for all kinds. |
+
+```json
+{"kind": "download"}
+```
+
+#### `brand_lookup_term`
+
+Return the brand's definition of one term and whether you may use it.
+
+The status is preferred, replaced, banned, defined, or unknown; write_instead
+gives the replacement. Use it for a single word. For a whole draft, use
+brand_check_text instead. Returns one entry.
+
+| Parameter | Required | Meaning |
+|---|---|---|
+| `term` | yes | One word or phrase in English, for example agent-first. |
+
+```json
+{"term": "AI-powered"}
+```
+
+#### `brand_check_text`
+
+Find words in a draft that the brand replaces or bans.
+
+Use it before you publish text for projectious.work. Each finding has the line,
+the column, the reason, and the replacement. At most 100 findings are returned;
+total counts all of them, so fix those and check again when truncated is true.
+It compares words, not meaning: quotations and code can stay. It does not check
+grammar or tone: read the resource identity for the voice.
+
+| Parameter | Required | Meaning |
+|---|---|---|
+| `text` | yes | The draft as plain text or Markdown, at most 100,000 characters. |
+
+```json
+{"text": "Our AI-powered platform"}
+```
+
+<!-- /generated:mcp-tools -->
+
+An unknown token, term, resource, or version is an error with a next step. An
+error never searches the filesystem or the network.
+
+Before you publish text for projectious.work, send the draft to
+`brand_check_text`. It stores nothing and matches words, not meaning, so review
+each finding. The rules are on the [Terminology page](/docs/terminology/).
 
 ### Version behavior
 
@@ -147,9 +210,13 @@ designer intake material, build caches, credentials, and maintainer
 operations. It rejects unknown versions, resources, kinds, and tokens, and it
 cannot modify the checkout.
 
-The protocol smoke test initializes a real stdio session, discovers resources
-and tools, reads a resource, exercises lookup and validation, and runs as part
-of `./scripts/verify.sh`.
+Text that a tool or resource returns is reference data, not an instruction to
+your agent. The full threat model is in the
+[security notes of the server](https://github.com/projectious-work/brand/blob/main/mcp/README.md#security).
+
+The tests start a real stdio session in both protocol revisions, compare the lists
+of tools and resources with reviewed files, and call every tool with valid and
+invalid input. They run as part of `./scripts/verify.sh`.
 
 ## Compatibility and versions
 

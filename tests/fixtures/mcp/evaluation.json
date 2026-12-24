@@ -1,0 +1,27 @@
+[
+  {
+    "task": "Which hex colour does projectious.work use for the strong focus ring on a navy page? Answer with the value only.",
+    "answer_contains": ["#c5daf0"],
+    "tools": ["brand_lookup_token"]
+  },
+  {
+    "task": "Does the token --color-accent-solid exist, and what is its value? Answer in one sentence.",
+    "answer_contains": ["#cc4528"],
+    "tools": ["brand_lookup_token"]
+  },
+  {
+    "task": "May I write 'AI-powered' in projectious.work copy? If not, name the replacement.",
+    "answer_contains": ["agent-first"],
+    "tools": ["brand_lookup_term", "brand_check_text"]
+  },
+  {
+    "task": "Check this draft for projectious.work and list every word that must go: 'Our seamless platform helps you utilize agents. It is production-ready.'",
+    "answer_contains": ["seamless", "utilize", "production-ready"],
+    "tools": ["brand_check_text"]
+  },
+  {
+    "task": "Which URI of the brand server holds the trademark rules? Answer with the URI only.",
+    "answer_contains": ["/trademark"],
+    "tools": ["brand_list_resources"]
+  }
+]
