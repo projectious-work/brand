@@ -204,6 +204,9 @@ size:
   - {name: bar, value: 64px, use: Height of the top bar}
   - {name: play, value: 72px, use: The one round main control of a media screen}
   - {name: column, value: 402px, use: Widest app column on a large window}
+  - {name: sidebar, value: 240px, use: Sidebar of the desktop layout}
+  - {name: list, value: 400px, use: List beside an open item in the desktop layout}
+  - {name: reading, value: 680px, use: Widest text and form column in the desktop layout}
 
 motion:
   - {name: quick, value: 100ms, from: motion.micro, use: Colour of a pressed control}

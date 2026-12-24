@@ -38,6 +38,7 @@ resource_rows = (
     ("app-foundations", "normative", "src/content/docs/app/foundations.md"),
     ("app-components", "normative", "src/content/docs/app/components.md"),
     ("app-screens", "normative", "src/content/docs/app/screens.md"),
+    ("app-desktop", "normative", "src/content/docs/app/desktop.md"),
     ("app-implementation", "normative", "src/content/docs/app/implementation.md"),
     ("collateral", "normative", "src/content/docs/collateral/_index.md"),
     ("licensing", "normative", "src/content/docs/governance/licensing.md"),

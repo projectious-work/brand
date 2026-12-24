@@ -41,6 +41,26 @@
   }
 }
 
+// Desktop screens are laid out at 1440 x 900 and shown at half size.
+.pj-app-desktop {
+  margin: 24px 0 32px;
+  overflow-x: auto;
+
+  > .pja {
+    zoom: 0.5;
+    width: 1440px;
+    height: 900px;
+    border-radius: 20px;
+    box-shadow: 0 0 0 2px var(--color-border);
+  }
+
+  > figcaption {
+    margin-top: 12px;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+  }
+}
+
 .pj-app-type {
   padding: 20px;
   border-radius: var(--radius-lg);

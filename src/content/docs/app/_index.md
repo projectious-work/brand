@@ -47,6 +47,7 @@ sessions. Both share the same identity. A product uses one of them.
   {{< card title="App foundations" subtitle="Colours, contrast, type, spacing, shape, and motion." link="/docs/app/foundations/" >}}
   {{< card title="App components" subtitle="Every component as a live specimen with its markup." link="/docs/app/components/" >}}
   {{< card title="App screens" subtitle="How the parts form start, detail, list, and setup screens." link="/docs/app/screens/" >}}
+  {{< card title="App desktop screens" subtitle="The same components in a large window, with sidebar and detail view." link="/docs/app/desktop/" >}}
   {{< card title="Use it in a product" subtitle="Files, setup for web and native apps, and the review list." link="/docs/app/implementation/" >}}
 {{< /cards >}}
 
@@ -54,7 +55,7 @@ sessions. Both share the same identity. A product uses one of them.
 
 | Your product | System |
 |---|---|
-| Mobile app, tablet app, or installable web app | **App** |
+| Mobile app, tablet app, or installable web app, also in a desktop window | **App** |
 | Small companion window, such as a player or a status panel | **App** |
 | Website, landing page, or documentation | Core |
 | Console with tables, many columns, or long forms | Core |
@@ -72,7 +73,7 @@ the core system and shows the app in screenshots.
 | Buttons and fields | 32, 40, or 48 px high | 48 px high |
 | Corners | 3 to 13 px | 6 to 14 px |
 | Titles | Weight 600 to 800, up to 48 px | Weight 800, 25 px |
-| Main navigation | Header or sidebar | Tab bar at the bottom |
+| Main navigation | Header or sidebar | Tab bar at the bottom, sidebar on desktop |
 
 ## What both systems share
 

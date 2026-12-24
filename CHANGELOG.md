@@ -24,7 +24,8 @@ documentation are not.
 - App design system, a second system for mobile apps and other touch-first
   products. It comes with its own documentation section, tokens as CSS and
   JSON, ready-made CSS components, and entries in the brand manifest and the
-  MCP server. The core system is unchanged.
+  MCP server. An adaptive layout with a sidebar and a detail view covers
+  desktop windows. The core system is unchanged.
 - `scripts/build_app_tokens.py`, part of `scripts/verify.sh`. It checks the
   shared colours against `brand.yaml` and measures every App contrast pair.
 - Terminology: preferred terms, banned terms with reasons, and a glossary. They

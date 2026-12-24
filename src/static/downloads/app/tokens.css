@@ -74,6 +74,9 @@
   --pja-size-bar: 64px;   /* Height of the top bar */
   --pja-size-play: 72px;   /* The one round main control of a media screen */
   --pja-size-column: 402px;   /* Widest app column on a large window */
+  --pja-size-sidebar: 240px;   /* Sidebar of the desktop layout */
+  --pja-size-list: 400px;   /* List beside an open item in the desktop layout */
+  --pja-size-reading: 680px;   /* Widest text and form column in the desktop layout */
   --pja-motion-quick: 100ms;   /* Colour of a pressed control */
   --pja-motion-move: 200ms;   /* Switch thumb, menu, toast */
   --pja-shadow-menu: 0 8px 24px rgba(0, 0, 0, 0.5);   /* Menus. Nothing else casts a shadow */

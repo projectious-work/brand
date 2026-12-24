@@ -94,7 +94,7 @@ For the current checkout, examples include:
 | `brand://v3.0.2/logo` | Normative logo guidance |
 | `brand://v3.0.2/components` | Normative component guidance |
 | `brand://v3.0.2/rendered-specimens` | Rendered code specimens used as examples |
-| `brand://v3.0.2/app-guide` | Normative App design system, with `app-foundations`, `app-components`, `app-screens`, and `app-implementation` |
+| `brand://v3.0.2/app-guide` | Normative App design system, with `app-foundations`, `app-components`, `app-screens`, `app-desktop`, and `app-implementation` |
 | `brand://v3.0.2/app-tokens-json` | Generated App token download |
 | `brand://v3.0.2/licensing` | Licence contract |
 | `brand://v3.0.2/trademark` | Trademark limits |

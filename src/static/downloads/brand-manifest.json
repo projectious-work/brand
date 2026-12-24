@@ -87,6 +87,11 @@
       "path": "src/content/docs/app/screens.md"
     },
     {
+      "id": "app-desktop",
+      "kind": "normative",
+      "path": "src/content/docs/app/desktop.md"
+    },
+    {
       "id": "app-implementation",
       "kind": "normative",
       "path": "src/content/docs/app/implementation.md"
@@ -1887,6 +1892,21 @@
     "--pja-size-column": {
       "value": "402px",
       "role": "Widest app column on a large window",
+      "appearance": "App design system, dark"
+    },
+    "--pja-size-sidebar": {
+      "value": "240px",
+      "role": "Sidebar of the desktop layout",
+      "appearance": "App design system, dark"
+    },
+    "--pja-size-list": {
+      "value": "400px",
+      "role": "List beside an open item in the desktop layout",
+      "appearance": "App design system, dark"
+    },
+    "--pja-size-reading": {
+      "value": "680px",
+      "role": "Widest text and form column in the desktop layout",
       "appearance": "App design system, dark"
     },
     "--pja-motion-quick": {

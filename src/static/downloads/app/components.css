@@ -357,6 +357,53 @@
 .pja .pja-steps i { width: 8px; height: 8px; border-radius: var(--pja-radius-full); background: var(--pja-color-track); }
 .pja .pja-steps .pja-steps__on { width: 24px; background: var(--pja-color-accent); }
 
+/* Adaptive layout ---------------------------------------------------------
+   One structure for phone and desktop. It reacts to the width of the app, not
+   of the display, so it also works in a small window or a split view. */
+.pja--adaptive { container: pja / inline-size; }
+.pja .pja-shell { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.pja .pja-side { display: contents; }
+.pja .pja-shell .pja-view { order: 1; }
+.pja .pja-shell .pja-mini { order: 2; }
+.pja .pja-shell .pja-tabs { order: 3; }
+.pja .pja-shell .pja-detail { display: none; }
+.pja .pja-shell--detail .pja-detail { display: block; }
+.pja .pja-shell--detail .pja-list { display: none; }
+.pja .pja-head__line:has(> .pja-actions) { flex-wrap: wrap; }
+.pja .pja-head__line > .pja-actions { display: flex; gap: var(--pja-space-2); }
+
+@media (min-width: 640px) {
+  .pja--screen.pja--adaptive { max-width: none; height: 100dvh; margin: 0; border-radius: 0; box-shadow: none; }
+}
+@container pja (min-width: 1000px) {
+  .pja .pja-shell { flex-direction: row; }
+  .pja .pja-side { display: flex; flex-direction: column; gap: var(--pja-space-4); width: var(--pja-size-sidebar); padding: var(--pja-space-5) var(--pja-space-3); border-inline-end: 1px solid var(--pja-color-hairline); flex: none; overflow-y: auto; }
+  .pja .pja-side .pja-bar { min-height: 0; padding: 0; }
+  .pja .pja-side .pja-switcher { width: 100%; }
+  .pja .pja-side .pja-tabs { grid-auto-flow: row; gap: var(--pja-space-1); padding: 0; }
+  .pja .pja-list .pja-card[aria-current] { box-shadow: inset 0 0 0 2px var(--pja-color-accent); }
+  .pja .pja-side .pja-mini { order: 4; margin-top: auto; padding: var(--pja-space-2) var(--pja-space-1) var(--pja-space-2) var(--pja-space-3); border-radius: var(--pja-radius-control); }
+  .pja .pja-side .pja-tab { display: flex; align-items: center; justify-content: flex-start; gap: var(--pja-space-3); min-height: var(--pja-size-control); padding: 0 var(--pja-space-4); border-radius: var(--pja-radius-control); font-size: var(--pja-type-callout-size); }
+  .pja .pja-side .pja-tab[aria-current] { background: var(--pja-color-raised); }
+  .pja .pja-side .pja-tab[aria-current]::before { top: 12px; bottom: 12px; inset-inline-start: 0; width: 3px; height: auto; }
+  .pja .pja-shell .pja-view { padding: var(--pja-space-6) var(--pja-space-7) var(--pja-space-7); }
+  .pja .pja-shell .pja-list { flex: none; width: var(--pja-size-list); padding-inline: var(--pja-space-5); border-inline-end: 1px solid var(--pja-color-hairline); display: block; }
+  .pja .pja-shell .pja-detail { display: block; }
+  .pja .pja-detail > *, .pja .pja-reading { max-width: var(--pja-size-reading); }
+  .pja .pja-cols { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: var(--pja-space-6); align-items: start; }
+  .pja .pja-cols--even { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pja-space-2) var(--pja-space-6); }
+  .pja .pja-actions { display: flex; gap: var(--pja-space-2); }
+  .pja .pja-actions .pja-btn--block { width: auto; }
+  .pja .pja-setup__body > *:not(.pja-setup__icon) { width: 100%; max-width: 440px; margin-inline: auto; }
+  .pja .pja-setup__nav { width: 100%; max-width: 440px; margin-inline: auto; }
+}
+@media (hover: hover) {
+  .pja .pja-btn:hover:not(:disabled) { opacity: 0.88; }
+  .pja a.pja-card:hover, .pja button.pja-card:not([aria-current]):hover, .pja .pja-row:hover,
+  .pja .pja-choice[aria-checked="false"]:hover, .pja .pja-chip[aria-pressed="false"]:hover { box-shadow: inset 0 0 0 1px var(--pja-color-field-border); }
+  .pja .pja-tab:not([aria-current]):hover, .pja .pja-icon-btn[aria-pressed="false"]:hover { color: var(--pja-color-text); }
+}
+
 /* Reader settings -------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .pja *, .pja *::before, .pja *::after { transition: none !important; }

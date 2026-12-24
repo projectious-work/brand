@@ -14,7 +14,7 @@ weight: 95
 | Source Sans 3 | Body and UI copy | OFL-1.1 | Self-hosted by the theme |
 | IBM Plex Mono | Code, data, and terminal | OFL-1.1 | Self-hosted by the theme |
 | Tabler Icons | Interface iconography | MIT | Versioned theme subset |
-| Tabler Icons 3.61.0 | App design system specimens | MIT | 20 outline files in `src/assets/icons/app/` |
+| Tabler Icons 3.61.0 | App design system specimens | MIT | 22 outline files in `src/assets/icons/app/` |
 | FlexSearch | Client-side search | Apache-2.0 | Vendored theme runtime |
 | PyYAML | Token and manifest generation | MIT | Ephemeral uv dependency |
 | Playwright | Browser verification | Apache-2.0 | Ephemeral uv dependency |

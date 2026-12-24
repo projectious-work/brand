@@ -17,7 +17,8 @@ in place.
 ```
 
 `pja--screen` fills the display on a phone. From 640 px it shows the app as a
-centred column of at most 402 px. The bars respect the safe areas of the device.
+centred column of at most 402 px. To use the whole window instead, see
+[Desktop screens](/docs/app/desktop/). The bars respect the safe areas of the device.
 
 ## Setup and settings
 
