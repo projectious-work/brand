@@ -72,7 +72,8 @@ def main() -> int:
     failed = 0
     for task in tasks:
         answer, tools = ask(claude, model, task["task"])
-        missing = [part for part in task["answer_contains"] if part not in answer]
+        found = answer.lower()
+        missing = [part for part in task["answer_contains"] if part not in found]
         used = tools & set(task["tools"])
         if missing or not used:
             failed += 1
