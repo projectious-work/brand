@@ -12,7 +12,6 @@ import sys
 from pathlib import Path
 
 import yaml
-
 from build_tokens import css, tailwind, token_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,6 +27,7 @@ problems: list[str] = []
 
 
 def check(name: str, expected: str, where: str) -> None:
+    """Compare one SCSS variable with the value in brand.yaml."""
     actual = scss_values.get(name)
     if actual is not None and actual != expected.lower():
         problems.append(f"{where}: brand.yaml has {expected}, ${name} is {actual}")
@@ -59,15 +59,23 @@ for item in brand["semantic"]:
 for name, navy, dark in (
     (f"scales.midnight.navy[{index}]", *pair)
     for index, pair in enumerate(
-        zip(brand["scales"]["midnight"]["navy"], brand["scales"]["midnight"]["dark"], strict=True), 1
+        zip(
+            brand["scales"]["midnight"]["navy"],
+            brand["scales"]["midnight"]["dark"],
+            strict=True,
+        ),
+        1,
     )
     if index > 5
 ):
     if navy != dark:
-        problems.append(f"{name}: navy shares steps 6-12 with dark, but {navy} is not {dark}")
+        problems.append(
+            f"{name}: navy shares steps 6-12 with dark, but {navy} is not {dark}"
+        )
 
 
 def luminance(color: str) -> float:
+    """Return the WCAG relative luminance of a `#rrggbb` colour."""
     channels = (int(color[i : i + 2], 16) / 255 for i in (1, 3, 5))
     red, green, blue = (
         c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels
@@ -75,7 +83,9 @@ def luminance(color: str) -> float:
     return 0.2126 * red + 0.7152 * green + 0.0722 * blue
 
 
-def check_contrast(where: str, first: str, second: str, stated: str, floor: float) -> None:
+def check_contrast(
+    where: str, first: str, second: str, stated: str, floor: float
+) -> None:
     """The documented ratio is the measured one, and it clears the floor."""
     high, low = sorted((luminance(first), luminance(second)), reverse=True)
     ratio = (high + 0.05) / (low + 0.05)
@@ -85,12 +95,16 @@ def check_contrast(where: str, first: str, second: str, stated: str, floor: floa
         problems.append(f"{where}: {ratio:.2f}:1 is below {floor}:1")
 
 
-page = next(item for item in brand["surfaces"] if item["token"] == "--color-bg")
+page = next(item for item in brand["surfaces"] if item["token"] == "--color-bg")  # noqa: S105
 for appearance in ("light", "navy", "deep"):
     for item in brand["tags"]:
         pair = item[appearance]
         check_contrast(
-            f"tags.{item['role']}.{appearance}", pair["text"], pair["bg"], pair["contrast"], 4.5
+            f"tags.{item['role']}.{appearance}",
+            pair["text"],
+            pair["bg"],
+            pair["contrast"],
+            4.5,
         )
     ring = brand["focusRing"][appearance]
     check_contrast(
@@ -98,7 +112,10 @@ for appearance in ("light", "navy", "deep"):
     )
 
 if problems:
-    print("brand.yaml disagrees with _scales.scss or its own measurements:", file=sys.stderr)
+    print(
+        "brand.yaml disagrees with _scales.scss or its own measurements:",
+        file=sys.stderr,
+    )
     for problem in problems:
         print(f"  {problem}", file=sys.stderr)
     raise SystemExit(1)

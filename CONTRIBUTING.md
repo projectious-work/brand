@@ -60,6 +60,50 @@ The repository follows *GitHub Flow* with *Conventional Commits*, as defined in
 A feature that needs a contract starts with a specification in `spec/<slug>/v1/`,
 as `.standards/specification-layout-and-lifecycle.md` describes. A fix does not.
 
+## Verification
+
+`./scripts/verify.sh` runs every check below and is the gate for each pull request.
+A release runs it again on the release commit. `uv.lock` pins the Python tools.
+
+| Check | Tool |
+|---|---|
+| Token, App, terminology, manifest, and tool reference parity | `scripts/build_*.py --check`, `scripts/check-tokens.sh` |
+| Site build, AI discovery files, internal links | Hugo, `scripts/check-discovery.mjs`, `scripts/check-links.mjs` |
+| Contrast in light, navy, and deep | `scripts/audit_contrast.py` with Chromium |
+| Python format, lint, and types | Ruff, mypy |
+| MCP server | pytest over stdio in both protocol revisions |
+| Secrets, advisories, licences | `scripts/security-scan.sh` |
+| Vendored standards and settings | `.standards/standards.py check` |
+
+Before a release, and after a change to a tool name, description, or schema, also
+run `uv run python tests/evaluate_mcp.py`. It needs a signed-in Claude Code and
+gives a model five real tasks. Put the result in the pull request.
+
+### Security test plan
+
+A vulnerability of severity high or above blocks a release.
+
+| Class | Method | Tool | Gate |
+|---|---|---|---|
+| Injection into commands, paths, queries | Static analysis; negative tests of resource URIs | Ruff rules `S`, pytest | every pull request |
+| Parsers and decoders of untrusted input | Property test of the draft check | Hypothesis | every pull request |
+| Output encoding, cross-site scripting | Hugo escapes templates; no page takes user input; Content Security Policy without inline scripts | review of template changes | every pull request |
+| Headers | Policy in a `meta` element, because GitHub Pages sets no headers | `scripts/check-discovery.mjs` | every pull request |
+| Secrets | Scan of all tracked files | detect-secrets 1.5.0 | every pull request |
+| Dependencies and licences | Advisory and licence scan | pip-audit 2.9.0, `scripts/check_licences.py` | every pull request |
+| Agent tool abuse | Unknown tools, arguments, versions, and resources are refused; size limits hold | pytest | every pull request |
+
+These classes do not apply:
+
+- Request forgery, authorization, tokens, request limits, and error exposure of a
+  service: nothing here is deployed as a service, and the MCP server is a local
+  process without network access.
+- Cross-site request forgery and open redirects: the site is static and has no
+  session.
+- Cryptography: none is used, apart from integrity hashes.
+- Containers: `.devcontainer/` is a development environment and is not published.
+- Gates that install or elevate: the scripts do neither.
+
 ## Releases
 
 1. Create `release/vX.Y.Z` from `main`. It holds one commit,

@@ -1,0 +1,20 @@
+schema = 1
+
+[repository]
+profiles = ["documentation", "library", "schema-package", "mcp-server"]
+overlays = ["host-gated-release"]
+languages = ["python", "shell"]
+classification = "public"
+
+[writing]
+language = "en"
+
+[approval]
+mode = "owner"
+
+[tickets]
+system = "github-issues"
+
+[agents]
+models = { default = "claude-opus-5-6" }
+ai_services = ["Anthropic API (Claude Code)"]

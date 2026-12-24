@@ -13,6 +13,7 @@ import os
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from typing import Any
 
 from playwright.sync_api import sync_playwright
 
@@ -74,16 +75,21 @@ AUDIT = r"""
 
 
 class PrefixHandler(SimpleHTTPRequestHandler):
+    """Serve public/ below the path prefix of the published site."""
+
     def translate_path(self, path: str) -> str:
+        """Drop the path prefix."""
         if path.startswith(PREFIX):
             path = path[len(PREFIX) :] or "/"
         return super().translate_path(path)
 
-    def log_message(self, _format: str, *_args) -> None:
+    def log_message(self, _format: str, *_args: object) -> None:
+        """Keep the output free of request lines."""
         pass
 
 
 def main() -> None:
+    """Audit every page in all three appearances."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args()
@@ -93,13 +99,16 @@ def main() -> None:
         "/" + str(path.relative_to(PUBLIC)).replace("index.html", "")
         for path in PUBLIC.rglob("index.html")
         if "_print" not in path.parts
-        and not any(part in {"downloads", "favicons", "categories", "tags"} for part in path.parts)
+        and not any(
+            part in {"downloads", "favicons", "categories", "tags"}
+            for part in path.parts
+        )
     )
     handler = functools.partial(PrefixHandler, directory=str(PUBLIC))
     server = ThreadingHTTPServer(("127.0.0.1", 8139), handler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
-    findings: dict[tuple, dict] = {}
+    findings: dict[tuple[str | None, ...], dict[str, Any]] = {}
     checked = 0
     try:
         with sync_playwright() as playwright:
@@ -118,9 +127,7 @@ def main() -> None:
                 context = browser.new_context(
                     viewport={"width": 1280, "height": 1000}, color_scheme=mode
                 )
-                context.add_init_script(
-                    f"localStorage.setItem('pw:mode', '{mode}')"
-                )
+                context.add_init_script(f"localStorage.setItem('pw:mode', '{mode}')")
                 page = context.new_page()
                 for relative_url in pages:
                     page.goto(
@@ -128,7 +135,9 @@ def main() -> None:
                         wait_until="load",
                     )
                     page.evaluate("() => document.fonts.ready")
-                    page.evaluate("mode => window.pwTheme && window.pwTheme.set(mode)", mode)
+                    page.evaluate(
+                        "mode => window.pwTheme && window.pwTheme.set(mode)", mode
+                    )
                     page.evaluate(
                         "surface => surface ? document.documentElement.setAttribute('data-surface', surface) : document.documentElement.removeAttribute('data-surface')",
                         appearance["surface"],
@@ -147,7 +156,10 @@ def main() -> None:
                             key, {**finding, "mode": name, "count": 0, "pages": []}
                         )
                         current["count"] += 1
-                        if len(current["pages"]) < 3 and relative_url not in current["pages"]:
+                        if (
+                            len(current["pages"]) < 3
+                            and relative_url not in current["pages"]
+                        ):
                             current["pages"].append(relative_url)
                     checked += 1
                 context.close()
@@ -164,7 +176,7 @@ def main() -> None:
                 f"[{item['mode']}] {item['ratio']}:1 (needs {item['need']}) "
                 f"{item['px']}px  {item['sel']}\n"
                 f"    fg {item['color']} on bg {item['bg']}\n"
-                f"    \"{item['text']}\" — {item['count']} occurrence(s), "
+                f'    "{item["text"]}" — {item["count"]} occurrence(s), '
                 f"e.g. {item['pages'][0]}"
             )
     if ordered:

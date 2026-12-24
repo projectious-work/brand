@@ -12,6 +12,7 @@ import json
 import math
 import re
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -29,39 +30,43 @@ FONTS = {
 }
 
 
-def load() -> tuple[dict, dict]:
-    read = lambda name: yaml.safe_load((ROOT / "src/data" / name).read_text())
-    return read("app.yaml"), read("brand.yaml")
+def load() -> tuple[dict[str, Any], dict[str, Any]]:
+    """Read app.yaml and brand.yaml."""
+    data = ROOT / "src/data"
+    return (
+        yaml.safe_load((data / "app.yaml").read_text()),
+        yaml.safe_load((data / "brand.yaml").read_text()),
+    )
 
 
-def brand_value(brand: dict, reference: str) -> str:
+def brand_value(brand: dict[str, Any], reference: str) -> str:
     """Resolve a `from` reference of app.yaml in brand.yaml."""
     kind, *keys = reference.split(".")
 
-    def pick(items: list[dict], field: str, name: str) -> dict:
+    def pick(items: list[dict[str, Any]], field: str, name: str) -> dict[str, Any]:
         return next(item for item in items if item[field] == name)
 
     if kind == "scales":
         scale, appearance, step = keys
-        return brand["scales"][scale][appearance][int(step) - 1]
+        return str(brand["scales"][scale][appearance][int(step) - 1])
     if kind == "core":
-        return pick(brand["core"], "name", keys[0])["hex"]
+        return str(pick(brand["core"], "name", keys[0])["hex"])
     if kind == "semantic":
-        return pick(brand["semantic"], "role", keys[0])[keys[1]]
+        return str(pick(brand["semantic"], "role", keys[0])[keys[1]])
     if kind == "surfaces":
-        return pick(brand["surfaces"], "token", f"--color-{keys[0]}")[keys[1]]
+        return str(pick(brand["surfaces"], "token", f"--color-{keys[0]}")[keys[1]])
     if kind == "motion":
-        return pick(brand["motion"]["durations"], "name", keys[0])["value"]
+        return str(pick(brand["motion"]["durations"], "name", keys[0])["value"])
     raise KeyError(reference)
 
 
-def css_color(token: dict) -> str:
+def css_color(token: dict[str, Any]) -> str:
     """One CSS value for both appearances. `color-scheme` picks the side."""
     light, dark = (token[a]["value"] for a in APPEARANCES)
     return light if light == dark else f"light-dark({light}, {dark})"
 
 
-def rows(app: dict) -> list[tuple[str, str, str]]:
+def rows(app: dict[str, Any]) -> list[tuple[str, str, str]]:
     """Every token as (name without prefix, CSS value, use)."""
     out = [
         (f"color-{t['name']}", css_color(t), t["use"])
@@ -84,22 +89,28 @@ def rows(app: dict) -> list[tuple[str, str, str]]:
     return out
 
 
-def css(app: dict) -> str:
+def css(app: dict[str, Any]) -> str:
+    """Render the CSS custom properties."""
     lines = ["/* " + BANNER[0], *(f"   {line}" for line in BANNER[1:]), "*/", ":root {"]
     lines += [f"  {app['prefix']}-{n}: {v};   /* {use} */" for n, v, use in rows(app)]
     return "\n".join([*lines, "}", ""])
 
 
-def token_json(app: dict) -> str:
-    def entry(value: object, item: dict) -> dict:
+def token_json(app: dict[str, Any]) -> str:
+    """Render the JSON export."""
+
+    def entry(value: object, item: dict[str, Any]) -> dict[str, Any]:
         extra = {"brand": item["from"]} if "from" in item else {}
         return {"value": value, "comment": item["use"], **extra}
 
-    def entry_side(side: dict) -> dict:
+    def entry_side(side: dict[str, Any]) -> dict[str, Any]:
         brand = {"brand": side["from"]} if "from" in side else {}
         return {"value": side["value"], **brand}
 
-    out: dict = {"$description": " ".join(BANNER), "appearances": app["appearances"]}
+    out: dict[str, Any] = {
+        "$description": " ".join(BANNER),
+        "appearances": app["appearances"],
+    }
     out["color"] = {
         t["name"]: {
             **{a: entry_side(t[a]) for a in APPEARANCES},
@@ -126,20 +137,25 @@ def token_json(app: dict) -> str:
 
 
 def rgba(value: str) -> tuple[float, float, float, float]:
+    """Parse a `#rrggbb` or `rgba()` colour."""
     if value.startswith("#"):
-        r, g, b = (int(value[i : i + 2], 16) for i in (1, 3, 5))
-        return r, g, b, 1.0
+        red, green, blue = (int(value[i : i + 2], 16) for i in (1, 3, 5))
+        return red, green, blue, 1.0
     r, g, b, a = (float(part) for part in re.findall(r"[\d.]+", value))
     return r, g, b, a
 
 
 def contrast(foreground: str, background: str, over: str | None) -> float:
+    """Measure the WCAG contrast of text on a background, rounded down."""
     r, g, b, alpha = rgba(background)
     if alpha < 1:
         if over is None:
             raise ValueError("a translucent background needs `over`")
         below = rgba(over)
-        r, g, b = (c * alpha + u * (1 - alpha) for c, u in zip((r, g, b), below))
+        r, g, b = (
+            c * alpha + u * (1 - alpha)
+            for c, u in zip((r, g, b), below[:3], strict=True)
+        )
 
     def luminance(channels: tuple[float, ...]) -> float:
         linear = [
@@ -152,7 +168,8 @@ def contrast(foreground: str, background: str, over: str | None) -> float:
     return math.floor((pair[1] + 0.05) / (pair[0] + 0.05) * 100) / 100
 
 
-def problems(app: dict, brand: dict) -> list[str]:
+def problems(app: dict[str, Any], brand: dict[str, Any]) -> list[str]:
+    """List every value that disagrees with the brand or misses its contrast."""
     found: list[str] = []
     colors = {t["name"]: t for g in app["colors"] for t in g["tokens"]}
     sides = [
@@ -187,12 +204,15 @@ def problems(app: dict, brand: dict) -> list[str]:
     defined = {f"{app['prefix']}-{name}" for name, _, _ in rows(app)}
     for name in sorted(set(re.findall(r"var\((--pja-[a-z0-9-]+)", styles)) - defined):
         found.append(f"components.css: {name} is not a token")
-    for literal in sorted(set(re.findall(r"#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)", styles))):
+    for literal in sorted(
+        set(re.findall(r"#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)", styles))
+    ):
         found.append(f"components.css: colour {literal} must be a token")
     return found
 
 
 def main() -> None:
+    """Write the exports, or check that they are current."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
@@ -211,7 +231,9 @@ def main() -> None:
     if found:
         raise SystemExit("\n".join(found))
     pairs = len(app["contrast"])
-    print(f"  App tokens match brand.yaml, {pairs} contrast pairs pass in light and dark")
+    print(
+        f"  App tokens match brand.yaml, {pairs} contrast pairs pass in light and dark"
+    )
 
 
 if __name__ == "__main__":

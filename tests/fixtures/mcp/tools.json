@@ -1,0 +1,353 @@
+[
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Return the released value, role, and appearance of one design token.\n\nUse it before you write a brand colour, size, or font into code, and to check\nwhether a token name exists. For an unknown name, found is false and up to 5\nsimilar names follow. Do not use it to browse all tokens: read the resource\ntokens-json instead.\n\nExample: {\"name\": \"--focus-ring-strong-navy\"}",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Exact CSS custom property name with its two dashes, for example --color-bg-navy.",
+          "maxLength": 200,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "name": "brand_lookup_token",
+    "outputSchema": {
+      "properties": {
+        "appearance": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "found": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "suggestions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "name",
+        "found",
+        "suggestions"
+      ],
+      "title": "TokenAnswer",
+      "type": "object"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "List the public documents and downloads of the brand with their URIs.\n\nUse it to find the document for a question about logos, typography, licences,\nor provenance, then read the returned URI as an MCP resource. The list is\ncomplete and has fewer than 50 entries. Do not use it for a single value: use\nbrand_lookup_token instead.\n\nExample: {\"kind\": \"download\"}",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "normative",
+                "download",
+                "example"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Return only this kind: normative (rules), download (generated files), or example. Leave it out for all kinds."
+        }
+      },
+      "type": "object"
+    },
+    "name": "brand_list_resources",
+    "outputSchema": {
+      "$defs": {
+        "ResourceEntry": {
+          "description": "One public document, example, or download.",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "normative",
+                "download",
+                "example"
+              ],
+              "type": "string"
+            },
+            "uri": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "uri"
+          ],
+          "title": "ResourceEntry",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "result": {
+          "items": {
+            "$ref": "#/$defs/ResourceEntry"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Return the brand's definition of one term and whether you may use it.\n\nThe status is preferred, replaced, banned, defined, or unknown; write_instead\ngives the replacement. Use it for a single word. For a whole draft, use\nbrand_check_text instead. Returns one entry.\n\nExample: {\"term\": \"AI-powered\"}",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "term": {
+          "description": "One word or phrase in English, for example agent-first.",
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "term"
+      ],
+      "type": "object"
+    },
+    "name": "brand_lookup_term",
+    "outputSchema": {
+      "properties": {
+        "definition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "exception": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "found": {
+          "type": "boolean"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "default": "unknown",
+          "enum": [
+            "preferred",
+            "replaced",
+            "banned",
+            "defined",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        "term": {
+          "type": "string"
+        },
+        "write_instead": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "term",
+        "found"
+      ],
+      "title": "TermAnswer",
+      "type": "object"
+    }
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Find words in a draft that the brand replaces or bans.\n\nUse it before you publish text for projectious.work. Each finding has the line,\nthe column, the reason, and the replacement. At most 100 findings are returned;\ntotal counts all of them, so fix those and check again when truncated is true.\nIt compares words, not meaning: quotations and code can stay. It does not check\ngrammar or tone: read the resource identity for the voice.\n\nExample: {\"text\": \"Our AI-powered platform\"}",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "description": "The draft as plain text or Markdown, at most 100,000 characters.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "name": "brand_check_text",
+    "outputSchema": {
+      "$defs": {
+        "Finding": {
+          "description": "One replaced or banned term in a draft. Line and column start at 1.",
+          "properties": {
+            "column": {
+              "type": "integer"
+            },
+            "exception": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "instead": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "replaced",
+                "banned"
+              ],
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text",
+            "status",
+            "line",
+            "column",
+            "reason",
+            "instead",
+            "exception"
+          ],
+          "title": "Finding",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "clean": {
+          "type": "boolean"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "clean",
+        "total",
+        "truncated",
+        "findings"
+      ],
+      "title": "TextCheck",
+      "type": "object"
+    }
+  }
+]
