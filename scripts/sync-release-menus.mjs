@@ -11,10 +11,13 @@ if (!root) {
 // The freshly built root is the authority for the supported release set.
 // Deriving the list here prevents deployment post-processing from silently
 // replacing a newly released version with a stale hard-coded menu.
+// Themes before v0.3.4 label the menu "Version", later ones with the version
+// itself, so the release links identify it, not the label.
+const releaseMenu =
+  /(<div class="?menu__label"?>[^<]*<\/div>)(?=\s*<a [^>]*role="?menuitemradio"?[^>]*>v\d+\.\d+\.\d+)(.*?)(<\/div><\/div>)/s;
+
 const rootHTML = await readFile(path.join(root, "index.html"), "utf8");
-const versionPanel = rootHTML.match(
-  /<div class="?menu__label"?>Version<\/div>(.*?)(?:<\/div><\/div>)/s,
-)?.[1];
+const versionPanel = rootHTML.match(releaseMenu)?.[2];
 if (!versionPanel) throw new Error("latest site has no version menu");
 
 const releases = [...versionPanel.matchAll(
@@ -72,10 +75,7 @@ for (const file of await htmlFiles(root)) {
       `$1${docsyItems(current)}$2`,
     );
   } else {
-    output = output.replace(
-      /(<div class="?menu__label"?>Version<\/div>).*?(<\/div><\/div>)/s,
-      `$1${vanillaItems(current)}$2`,
-    );
+    output = output.replace(releaseMenu, `$1${vanillaItems(current)}$3`);
   }
 
   if (output !== source) {
