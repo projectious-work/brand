@@ -9,7 +9,8 @@ This page is the canonical guide for agents and other automated consumers of
 the projectious.work brand contract. The current release is **v3.0.2**.
 
 `src/content/docs/` is the normative human-readable authority and
-`src/data/brand.yaml` is the structured authority. Files under
+`src/data/brand.yaml` is the structured authority. The App design system has
+its own structured source, `src/data/app.yaml`. Files under
 `/downloads/` are generated from those sources. Designer intake material is
 upstream reference material and is not a public runtime contract.
 
@@ -22,6 +23,7 @@ upstream reference material and is not a public runtime contract.
 | CSS integration | [Tokens](/docs/tokens/) | [CSS variables](/downloads/tokens/variables.css) |
 | Logo selection and placement | [Logo](/docs/logo/) | [Manifest](/downloads/brand-manifest.json) |
 | Components and product surfaces | [Interface](/docs/interface/) | [Clean Markdown](/docs/interface/index.md) |
+| Mobile apps and touch-first products | [App design system](/docs/app/) | [App tokens](/downloads/app/tokens.json) |
 | Templates and collateral | [Collateral](/docs/collateral/) | [Manifest](/downloads/brand-manifest.json) |
 | Licence and trademark limits | [Governance](/docs/governance/) | [`llms.txt`](/llms.txt) |
 | Provenance | [Asset provenance](/docs/governance/provenance/) | [Manifest](/downloads/brand-manifest.json) |
@@ -90,6 +92,8 @@ For the current checkout, examples include:
 | `brand://v3.0.2/logo` | Normative logo guidance |
 | `brand://v3.0.2/components` | Normative component guidance |
 | `brand://v3.0.2/rendered-specimens` | Rendered code specimens used as examples |
+| `brand://v3.0.2/app-guide` | Normative App design system, with `app-foundations`, `app-components`, `app-screens`, and `app-implementation` |
+| `brand://v3.0.2/app-tokens-json` | Generated App token download |
 | `brand://v3.0.2/licensing` | Licence contract |
 | `brand://v3.0.2/trademark` | Trademark limits |
 | `brand://v3.0.2/provenance` | Third-party asset provenance |

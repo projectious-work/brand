@@ -9,6 +9,7 @@
 //   _tokens.scss             those scales exposed as --pj-* custom properties
 //   _syntax.scss             default-dark and optional-light syntax palettes
 //   _demo.scss               the .pj-* component specimens themselves
+//   _app.scss                frames for the App design system specimens
 //
 // Nothing here depends on a component framework. _demo.scss reads only custom
 // properties and plain SCSS variables.
@@ -20,6 +21,7 @@
 @import "tokens";
 @import "syntax";
 @import "demo";
+@import "app";
 
 // A standalone consumer still needs the reading defaults the specimens are
 // measured against.

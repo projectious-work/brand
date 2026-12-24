@@ -1,3 +1,7 @@
 {{- /* Progressive swatch enhancement, appended through the v0.3.2 public
        asset hook rather than replacing the theme pipeline. */ -}}
+{{- /* App pages are left out: the script would show the core colour for names
+       such as "success" that have another value there. */ -}}
+{{- if not .Params.appSpecimens }}
 {{ partial "script.html" (dict "src" "color-swatches.js" "defer" true) }}
+{{- end }}

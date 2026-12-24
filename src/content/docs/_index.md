@@ -86,6 +86,7 @@ Stock lines, in priority order, are **Cloud · Agile · Agentic AI**,
 | Set text in the brand's voice | [Typography](/docs/foundations/typography/) |
 | Place the logo without breaking it | [Logo usage](/docs/logo/usage/) |
 | Build an interface | [Interface](/docs/interface/) |
+| Build a mobile app or another touch-first product | [App design system](/docs/app/) |
 | Produce a deck, signature, or social card | [Collateral](/docs/collateral/) |
 | Know what you are allowed to reuse | [Governance](/docs/governance/) |
 | Pull the raw values into a project | [Tokens](/docs/tokens/) |
@@ -103,6 +104,10 @@ Everything else composes from them.
 
 **Interface** applies the foundations to screens: components, code surfaces,
 appearances, icons, and forms.
+
+**App design system** is the alternative to the core interface for mobile apps
+and other touch-first products. It shares the identity and has its own layers,
+type sizes, and components.
 
 **Collateral** covers the artefacts that leave the product — decks, cards,
 signatures, social imagery.

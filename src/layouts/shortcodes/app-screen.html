@@ -1,0 +1,5 @@
+{{- /* One complete App screen in a phone frame: {{< app-screen "Today" >}} */ -}}
+<figure class="pj-app-screen">
+  <div class="pja" role="group" aria-label="{{ .Get 0 }}">{{ .Inner | safeHTML }}</div>
+  <figcaption>{{ .Get 0 }}</figcaption>
+</figure>

@@ -14,6 +14,8 @@ from pathlib import Path
 
 import yaml
 
+from build_app_tokens import rows as app_rows
+
 ROOT = Path(__file__).resolve().parents[1]
 config = (ROOT / "src/hugo.yaml").read_text()
 match = re.search(r'^  version: "([^"]+)"$', config, re.MULTILINE)
@@ -31,6 +33,11 @@ resource_rows = (
     ("typography", "normative", "src/content/docs/foundations/typography.md"),
     ("components", "normative", "src/content/docs/interface/components.md"),
     ("rendered-specimens", "example", "src/content/docs/interface/code.md"),
+    ("app-guide", "normative", "src/content/docs/app/_index.md"),
+    ("app-foundations", "normative", "src/content/docs/app/foundations.md"),
+    ("app-components", "normative", "src/content/docs/app/components.md"),
+    ("app-screens", "normative", "src/content/docs/app/screens.md"),
+    ("app-implementation", "normative", "src/content/docs/app/implementation.md"),
     ("collateral", "normative", "src/content/docs/collateral/_index.md"),
     ("licensing", "normative", "src/content/docs/governance/licensing.md"),
     ("trademark", "normative", "src/content/docs/governance/trademark.md"),
@@ -40,6 +47,9 @@ resource_rows = (
     ("tokens-json", "download", "src/static/downloads/tokens/tokens.json"),
     ("tokens-css", "download", "src/static/downloads/tokens/variables.css"),
     ("tokens-tailwind", "download", "src/static/downloads/tokens/tailwind.config.js"),
+    ("app-tokens-json", "download", "src/static/downloads/app/tokens.json"),
+    ("app-tokens-css", "download", "src/static/downloads/app/tokens.css"),
+    ("app-components-css", "download", "src/static/downloads/app/components.css"),
 )
 resources = [
     {"id": identifier, "kind": kind, "path": path}
@@ -174,6 +184,14 @@ for item in brand["breakpoints"]:
         "role": item["use"],
     }
 
+app = yaml.safe_load((ROOT / "src/data/app.yaml").read_text())
+for name, value, role in app_rows(app):
+    tokens[f"{app['prefix']}-{name}"] = {
+        "value": value,
+        "role": role,
+        "appearance": "App design system, dark",
+    }
+
 manifest = {
     "schemaVersion": 1,
     "identity": "projectious.work brand",
@@ -181,6 +199,7 @@ manifest = {
     "authority": {
         "documentation": "src/content/docs/",
         "structuredTokens": "src/data/brand.yaml",
+        "appStructuredTokens": "src/data/app.yaml",
     },
     "boundaries": {
         "publicRoots": ["src/content/docs/", "src/static/downloads/", "CHANGELOG.md"],

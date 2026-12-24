@@ -27,6 +27,7 @@ echo "Verifying ${ROOT_DIR}"
 echo
 
 check "tokens — source and downloads" bash "${ROOT_DIR}/scripts/check-tokens.sh"
+check "App system — tokens and contrast" uv run --script "${ROOT_DIR}/scripts/build_app_tokens.py" --check
 check "fonts — local and pinned"      bash "${ROOT_DIR}/scripts/check-fonts.sh"
 check "brand manifest — source parity" uv run --script "${ROOT_DIR}/scripts/build_brand_manifest.py" --check
 check "site builds"                 "${ROOT_DIR}/scripts/build-docs.sh"

@@ -19,7 +19,14 @@ documentation are not.
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- App design system, a second system for mobile apps and other touch-first
+  products. It comes with its own documentation section, tokens as CSS and
+  JSON, ready-made CSS components, and entries in the brand manifest and the
+  MCP server. The core system is unchanged.
+- `scripts/build_app_tokens.py`, part of `scripts/verify.sh`. It checks the
+  shared colours against `brand.yaml` and measures every App contrast pair.
 
 ## [v3.0.2] — 2026-08-17
 

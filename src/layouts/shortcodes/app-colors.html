@@ -1,0 +1,20 @@
+{{- /* One App colour group from data/app.yaml: {{< app-colors "Text" >}} */ -}}
+{{- $prefix := hugo.Data.app.prefix -}}
+{{- $group := .Get 0 -}}
+{{- $found := where hugo.Data.app.colors "group" $group -}}
+{{- if not $found }}{{ errorf "app colour group %q not found in data/app.yaml" $group }}{{ end -}}
+{{- range $found }}
+<p>{{ .note }}</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="{{ .group }}"><table class="pj-app-table">
+  <thead><tr><th>Token and value</th><th>Use</th><th>Origin</th></tr></thead>
+  <tbody>
+  {{- range .tokens }}
+  <tr>
+    <td><span class="pj-app-chip" style="--chip:{{ .value | safeCSS }}" aria-hidden="true"></span><code>{{ $prefix }}-color-{{ .name }}</code><br><code class="pj-app-table__value">{{ .value }}</code></td>
+    <td>{{ .use }}</td>
+    <td>{{ with .from }}Core <code>{{ . }}</code>{{ else }}App only. {{ .note }}{{ end }}</td>
+  </tr>
+  {{- end }}
+  </tbody>
+</table></div>
+{{- end }}

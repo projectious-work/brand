@@ -1,0 +1,12 @@
+{{- /* App component specimen on the App ground.
+
+    {{< app-demo label="Badges" >}}<span class="pja-badge">…</span>{{< /app-demo >}}
+
+  Variant "inline" sets the parts side by side instead of in one phone-wide
+  column. Inner is raw HTML. */ -}}
+<div class="pj-demo pj-app-demo">
+  {{- with .Get "label" }}<div class="pj-demo__label">{{ . }}</div>{{ end }}
+  <div class="pja pj-app-demo__body{{ with .Get "variant" }} pj-app-demo__body--{{ . }}{{ end }}">
+    <div class="pj-app-demo__content">{{ .Inner | safeHTML }}</div>
+  </div>
+</div>

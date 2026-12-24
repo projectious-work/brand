@@ -16,6 +16,17 @@ screenshot or recreate a mark from its appearance.
 | [Tailwind configuration](/downloads/tokens/tailwind.config.js) | Tailwind projects that need the same scales and roles |
 | [Brand manifest](/downloads/brand-manifest.json) | Versioned allowlist for assets and AI/MCP discovery |
 
+## App design system
+
+For mobile apps and other touch-first products. See
+[Use the App system in a product](/docs/app/implementation/).
+
+| Download | Use |
+|---|---|
+| [App tokens, CSS](/downloads/app/tokens.css) | All values as CSS custom properties |
+| [App components, CSS](/downloads/app/components.css) | Ready-made components, needs the token file |
+| [App tokens, JSON](/downloads/app/tokens.json) | Native apps, generators, and design tools |
+
 ## Marks
 
 SVG is the default for interfaces, documents, slides, and the web. Use PNG only
