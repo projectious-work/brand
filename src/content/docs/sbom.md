@@ -8,7 +8,7 @@ weight: 95
 
 | Dependency | Purpose | Licence | Delivery |
 |---|---|---|---|
-| brand-theme-hugo-vanilla v0.3.1 | Documentation renderer | MIT | Pinned Hugo module |
+| brand-theme-hugo-vanilla v0.4.1 | Documentation renderer | MIT | Pinned Hugo module |
 | Hugo extended | Static-site build | Apache-2.0 | Build-time tool |
 | Plus Jakarta Sans | Display and headings | OFL-1.1 | Self-hosted by the theme |
 | Source Sans 3 | Body and UI copy | OFL-1.1 | Self-hosted by the theme |

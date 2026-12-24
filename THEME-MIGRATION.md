@@ -1,7 +1,7 @@
 # Hugo theme migration notes
 
 The documentation site is pinned to
-`github.com/projectious-work/brand-theme-hugo-vanilla` v0.3.2. The site uses the theme's
+`github.com/projectious-work/brand-theme-hugo-vanilla` v0.4.1. The site uses the theme's
 Hugo-only build path (`params.build.tailwind: false`); Node and npm are not
 part of the build.
 

@@ -39,6 +39,8 @@ documentation are not.
 
 ### Changed
 
+- The site uses theme v0.4.1. Its header fits on a phone, every main menu entry is
+  in the mobile drawer, and the strong focus ring follows the brand value.
 - The company standards v2.3.0 are installed in `.standards/` and replace the old
   copy in `docs/standards/`. The contribution guide describes *GitHub Flow* and
   the specification layout (#25, #26, #27).
