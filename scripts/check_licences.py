@@ -77,7 +77,8 @@ def main() -> int:
             continue
         failed += 1
         print(f"{name}: {licence or 'no licence found'}", file=sys.stderr)
-    print(f"  {len(packages) - failed} of {len(packages)} packages have an allowed licence")
+    passed = len(packages) - failed
+    print(f"  {passed} of {len(packages)} packages have an allowed licence")
     return 1 if failed else 0
 
 

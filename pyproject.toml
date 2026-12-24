@@ -13,6 +13,7 @@ dev = [
   "mypy>=1.13",
   "pytest>=8.3",
   "ruff>=0.8",
+  "types-pyyaml>=6",
 ]
 
 [tool.uv]
@@ -22,8 +23,7 @@ package = false
 # The rules S (Bandit) are the static security analysis.
 target-version = "py311"
 line-length = 88
-# The generators in scripts/ predate the Python guide; see standards.toml.
-extend-exclude = [".standards", "input", "scripts", "*.md"]
+extend-exclude = [".standards", "input", "*.md"]
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "B", "UP", "SIM", "D", "ANN", "BLE", "S", "ASYNC", "PL", "RUF"]
@@ -39,12 +39,22 @@ max-statements = 60
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S101", "PLR2004", "D103"]
+# Output templates and page scripts are one long string per output line, and each
+# exporter writes its file from top to bottom.
+"scripts/{audit_contrast,build_tokens,build_brand_manifest,capture_readme_images}.py" = ["E501"]
+"scripts/build_tokens.py" = ["PLR0912", "PLR0915"]
+# The numbers are the constants of the WCAG formula and its floors.
+"scripts/{audit_contrast,build_app_tokens,check_tokens}.py" = ["PLR2004"]
 
 [tool.mypy]
 strict = true
-files = ["mcp", "tests"]
-mypy_path = "mcp"
+files = ["mcp", "scripts", "tests"]
+mypy_path = "mcp:scripts"
 explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = "playwright.*" # a dependency of the two browser scripts only
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

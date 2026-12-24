@@ -15,14 +15,17 @@ import argparse
 import json
 import re
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "src/content/docs/ai/index.md"
 TOOLS = ROOT / "tests/fixtures/mcp/tools.json"
-BLOCK = re.compile(r"(<!-- generated:mcp-tools -->\n).*?(<!-- /generated:mcp-tools -->)", re.DOTALL)
+BLOCK = re.compile(
+    r"(<!-- generated:mcp-tools -->\n).*?(<!-- /generated:mcp-tools -->)", re.DOTALL
+)
 
 
-def section(tool: dict) -> str:
+def section(tool: dict[str, Any]) -> str:
     """Render one tool: the description, its parameters, and the example."""
     *paragraphs, example = tool["description"].split("\n\n")
     schema = tool["inputSchema"]

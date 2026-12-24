@@ -13,7 +13,6 @@ import re
 from pathlib import Path
 
 import yaml
-
 from build_app_tokens import rows as app_rows
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,14 +58,16 @@ resources = [
 ]
 
 tokens = {
-    item["token"]: {"value": item["hex"], "role": item["use"]}
-    for item in brand["core"]
+    item["token"]: {"value": item["hex"], "role": item["use"]} for item in brand["core"]
 }
 
 
 def token_slug(value: str) -> str:
+    """Turn a name such as `LogoInk` into `logo-ink`."""
     value = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", value)
     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
+
+
 for name, scale in brand["scales"].items():
     appearances = {
         "light": scale["light"],
