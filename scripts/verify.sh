@@ -33,7 +33,13 @@ check "terminology — page and source" uv run --script "${ROOT_DIR}/scripts/bui
 check "brand manifest — source parity" uv run --script "${ROOT_DIR}/scripts/build_brand_manifest.py" --check
 check "site builds"                 "${ROOT_DIR}/scripts/build-docs.sh"
 check "AI discovery"                node "${ROOT_DIR}/scripts/check-discovery.mjs"
-check "brand MCP protocol"           uv run --script "${ROOT_DIR}/scripts/test-brand-mcp.py"
+check "MCP tool reference"           uv run --script "${ROOT_DIR}/scripts/build_mcp_reference.py" --check
+check "Python — format"              uv run -q ruff format --check .
+check "Python — lint and SAST"       uv run -q ruff check .
+check "Python — types"               uv run -q mypy
+check "MCP server — tests"           uv run -q pytest -q
+check "secrets, advisories, licences" "${ROOT_DIR}/scripts/security-scan.sh"
+check "company standards"            python3 "${ROOT_DIR}/.standards/standards.py" check
 check "contrast — all 3 appearances" uv run --script "${ROOT_DIR}/scripts/audit_contrast.py" --quiet
 check "internal links"               node "${ROOT_DIR}/scripts/check-links.mjs"
 

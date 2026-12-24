@@ -25,7 +25,8 @@ pinned in `src/go.mod`. Fix a theme problem there, not with an override here.
 
 ## Application profiles
 
-The profiles are defined in `.standards/application-profiles.md`.
+`standards.toml` declares the profiles, which
+`.standards/application-profiles.md` defines. They apply to these parts:
 
 | Component | Profile |
 |---|---|
@@ -36,7 +37,7 @@ The profiles are defined in `.standards/application-profiles.md`.
 | Release and deployment (`scripts/`) | Overlay: host-gated release |
 
 - Platforms: the site runs in current evergreen browsers; the MCP server runs on
-  Linux and macOS with Python 3.10 or newer.
+  Linux and macOS with Python 3.11 or newer.
 - Distribution: GitHub Pages, and this repository by Git tag.
 - Release gate: `./scripts/verify.sh`. There is no CI, and GitHub workflow files
   are prohibited.
@@ -54,6 +55,10 @@ The profiles are defined in `.standards/application-profiles.md`.
 uv run --script scripts/build_tokens.py              # regenerate the token downloads
 uv run --script scripts/build_terminology.py         # regenerate the terminology tables
 uv run --script scripts/build_brand_manifest.py      # regenerate the manifest
+UPDATE_FIXTURES=1 uv run pytest -k golden            # accept a changed MCP interface
+uv run --script scripts/build_mcp_reference.py       # regenerate the MCP tool reference
+uv run python tests/evaluate_mcp.py                  # agent evaluation; needs a signed-in claude
+./scripts/security-scan.sh                           # secrets, advisories, licences
 ```
 
 Hugo extended, Go, Node.js, and `uv` are required. The contrast audit needs
@@ -67,6 +72,8 @@ Chromium: run `uv run --with playwright playwright install chromium`, or set
   `scripts/check-tokens.sh` compares the two.
 - Renaming or removing a token, or changing its value, is a breaking change.
   `CHANGELOG.md` defines the term for this design system.
+- After a change to an MCP tool, run the last three MCP commands above in that
+  order. A renamed tool or parameter is a breaking change.
 - Check every visual change in light, navy, and deep.
 - Follow the [Terminology page](src/content/docs/terminology.md) in everything you
   write.

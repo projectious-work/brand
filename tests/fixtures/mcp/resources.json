@@ -46,6 +46,36 @@
   },
   {
     "mimeType": "text/markdown",
+    "name": "app-guide",
+    "uri": "brand://VERSION/app-guide"
+  },
+  {
+    "mimeType": "text/markdown",
+    "name": "app-foundations",
+    "uri": "brand://VERSION/app-foundations"
+  },
+  {
+    "mimeType": "text/markdown",
+    "name": "app-components",
+    "uri": "brand://VERSION/app-components"
+  },
+  {
+    "mimeType": "text/markdown",
+    "name": "app-screens",
+    "uri": "brand://VERSION/app-screens"
+  },
+  {
+    "mimeType": "text/markdown",
+    "name": "app-desktop",
+    "uri": "brand://VERSION/app-desktop"
+  },
+  {
+    "mimeType": "text/markdown",
+    "name": "app-implementation",
+    "uri": "brand://VERSION/app-implementation"
+  },
+  {
+    "mimeType": "text/markdown",
     "name": "collateral",
     "uri": "brand://VERSION/collateral"
   },
@@ -88,5 +118,20 @@
     "mimeType": "text/javascript",
     "name": "tokens-tailwind",
     "uri": "brand://VERSION/tokens-tailwind"
+  },
+  {
+    "mimeType": "application/json",
+    "name": "app-tokens-json",
+    "uri": "brand://VERSION/app-tokens-json"
+  },
+  {
+    "mimeType": "text/css",
+    "name": "app-tokens-css",
+    "uri": "brand://VERSION/app-tokens-css"
+  },
+  {
+    "mimeType": "text/css",
+    "name": "app-components-css",
+    "uri": "brand://VERSION/app-components-css"
   }
 ]

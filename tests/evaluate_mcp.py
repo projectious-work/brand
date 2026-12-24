@@ -24,7 +24,10 @@ TASKS = ROOT / "tests/fixtures/mcp/evaluation.json"
 
 def ask(claude: str, model: str, task: str) -> tuple[str, set[str]]:
     """Give one task to a fresh agent and return its answer and the tools it used."""
-    server = {"command": "uv", "args": ["run", "--script", f"{ROOT}/mcp/brand_server.py"]}
+    server = {
+        "command": "uv",
+        "args": ["run", "--script", f"{ROOT}/mcp/brand_server.py"],
+    }
     command = [
         *(claude, "-p", task, "--model", model),
         *("--mcp-config", json.dumps({"mcpServers": {"brand": server}})),
@@ -73,7 +76,9 @@ def main() -> int:
         used = tools & set(task["tools"])
         if missing or not used:
             failed += 1
-            print(f"FAILED  {task['task']}\n  tools: {sorted(tools)}\n  answer: {answer}")
+            print(
+                f"FAILED  {task['task']}\n  tools: {sorted(tools)}\n  answer: {answer}"
+            )
         else:
             print(f"ok      {task['task']}")
     print(f"{len(tasks) - failed} of {len(tasks)} tasks solved with {model}")

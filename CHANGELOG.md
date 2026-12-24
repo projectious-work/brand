@@ -33,7 +33,8 @@ documentation are not.
 - Terminology: preferred terms, banned terms with reasons, and a glossary. They
   are on the Terminology page, in the `terminology` block of
   `src/data/brand.yaml`, and in the brand manifest. The MCP server adds
-  `lookup_term` and `check_text`, which checks a draft against them (#28).
+  `brand_lookup_term` and `brand_check_text`, which checks a draft against them
+  (#28).
 - Tag pairs in `brand.yaml` and every export: `--tag-bg`, `--tag-text`,
   `--tag-bg-accent`, and `--tag-text-accent`, plus names pinned to light, navy,
   and deep. Light accent text is `orange-12` (`#6e2714`, 8.56:1) instead of
@@ -50,9 +51,31 @@ documentation are not.
 
 - The site uses theme v0.4.1. Its header fits on a phone, every main menu entry is
   in the mobile drawer, and the strong focus ring follows the brand value.
-- The company standards v2.3.0 are installed in `.standards/` and replace the old
-  copy in `docs/standards/`. The contribution guide describes *GitHub Flow* and
-  the specification layout (#25, #26, #27).
+- The company standards v4.2.0 are installed in `.standards/` and replace the old
+  copy in `docs/standards/`. The contribution guide describes *GitHub Flow*, the
+  specification layout, and the security test plan (#25, #26, #27).
+- **Breaking:** the MCP server has four tools instead of seven, their names start
+  with `brand_`, and unknown arguments are an error. It needs Python 3.11, uses
+  MCP SDK 2.4.1 with every package pinned, and speaks protocol revisions
+  `2026-07-28` and `2025-11-25`.
+  [ADR 0002](docs/adrs/0002-fewer-prefixed-mcp-tools.md) has the reasons. The
+  command that starts it is the same. Change the calls like this:
+
+  | v3.0.2 | Now |
+  |---|---|
+  | `lookup_token` | `brand_lookup_token` |
+  | `explain_token_role` | `brand_lookup_token`, field `role` |
+  | `validate_token_reference` | `brand_lookup_token`, field `found` |
+  | `discover_assets` | `brand_list_resources` |
+  | `lookup_provenance` | the resource `provenance` |
+
+
+### Security
+
+- Every page of the site has a Content Security Policy. Scripts, fonts, and data
+  come only from the site itself.
+- `scripts/security-scan.sh`, part of `scripts/verify.sh`, looks for secrets, known
+  vulnerabilities, and licences that are not allowed.
 
 ### Fixed
 

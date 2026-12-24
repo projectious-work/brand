@@ -85,9 +85,9 @@ its own terms to its Ubiquitous Language, but it does not redefine these.
 The same data is in the `terminology` block of `src/data/brand.yaml` and in the
 [brand manifest](/downloads/brand-manifest.json). The
 [brand MCP server](/docs/ai/#brand-mcp-server) offers two tools for it:
-`lookup_term` explains one term, and `check_text` returns every preferred or
-banned term it finds in a draft, with the position, the reason, and the
-replacement.
+`brand_lookup_term` explains one term, and `brand_check_text` returns every
+replaced or banned term it finds in a draft, with the position, the reason, and
+the replacement.
 
 A finding is a prompt to look again, not a verdict. The check knows words, not
 meaning, so a quotation or an exception from the table can stay.
