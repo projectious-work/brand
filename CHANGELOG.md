@@ -43,6 +43,11 @@ documentation are not.
   page background, not 8.59:1, and the ring colour changes in the dark
   appearances.
 
+### Removed
+
+- processkit. Its records are read-only in `archive/processkit/`, and
+  [ADR 0001](docs/adrs/0001-remove-processkit.md) records the decision (#27).
+
 ## [v3.0.2] — 2026-08-17
 
 ### Added
