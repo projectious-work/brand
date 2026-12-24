@@ -279,3 +279,39 @@ body > main > .shell:last-child {
     }
   }
 }
+
+// -----------------------------------------------------------------------------
+// Paired Do / Don't guidance. The label carries the meaning, colour only
+// supports it.
+// -----------------------------------------------------------------------------
+.pj-rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(#{"min(100%, 18rem)"}, 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.pj-rule {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--pj-border);
+  border-left: 4px solid;
+  border-radius: 6px;
+
+  &--do { border-left-color: var(--pj-success); }
+  &--dont { border-left-color: var(--pj-danger); }
+
+  &__label {
+    margin-bottom: 0.25rem;
+    font-family: var(--font-heading);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  > :last-child { margin-bottom: 0; }
+}
+
+// The unbreakable brand name in the home title is wider than a 320px screen at
+// the theme's 40px.
+@media (max-width: 379px) {
+  .hero h1 { font-size: calc(32px * var(--font-scale, 1)); }
+}
