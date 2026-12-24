@@ -1630,7 +1630,7 @@
       "appearance": "App design system, light and dark"
     },
     "--pja-color-success": {
-      "value": "light-dark(#17734c, #6cc090)",
+      "value": "light-dark(#146a45, #6cc090)",
       "role": "Done, read, connected",
       "appearance": "App design system, light and dark"
     },

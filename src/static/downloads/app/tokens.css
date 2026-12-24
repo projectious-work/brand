@@ -21,7 +21,7 @@
   --pja-color-accent-text: light-dark(#a03519, #f58a70);   /* Text links, current tab, pressed icon */
   --pja-color-accent-tint: light-dark(rgba(224, 82, 50, 0.14), rgba(224, 82, 50, 0.18));   /* Fill of the New badge */
   --pja-color-neutral-tint: light-dark(rgba(58, 90, 130, 0.12), rgba(138, 172, 200, 0.16));   /* Fill of every badge except New and Urgent */
-  --pja-color-success: light-dark(#17734c, #6cc090);   /* Done, read, connected */
+  --pja-color-success: light-dark(#146a45, #6cc090);   /* Done, read, connected */
   --pja-color-success-fill: light-dark(#17945f, #3f8f63);   /* Track of a switch that is on */
   --pja-color-warning: light-dark(#7d5a00, #e0b461);   /* In progress, waiting */
   --pja-color-danger: light-dark(#b3261e, #f08b80);   /* Error text */

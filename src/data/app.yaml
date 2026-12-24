@@ -104,7 +104,7 @@ colors:
         dark: {value: "rgba(138, 172, 200, 0.16)", note: "midnight-dark-11 at 16 percent"}
       - name: success
         use: Done, read, connected
-        light: {value: "#17734c", from: semantic.Success.lightOnTint}
+        light: {value: "#146a45", note: "A step darker than the core success text, which falls below 4.5:1 on a badge on the ground"}
         dark: {value: "#6cc090", from: semantic.Success.darkSolid}
       - name: success-fill
         use: Track of a switch that is on
@@ -161,8 +161,12 @@ contrast:
   - {fg: accent-text, bg: accent-tint, over: surface, min: 4.5, light: 5.83, dark: 5.49}
   - {fg: text-secondary, bg: neutral-tint, over: surface, min: 4.5, light: 7.21, dark: 6.11}
   - {fg: text, bg: neutral-tint, over: raised, min: 4.5, light: 7.99, dark: 6.69}
-  - {fg: success, bg: neutral-tint, over: surface, min: 4.5, light: 4.89, dark: 5.32}
+  - {fg: success, bg: neutral-tint, over: surface, min: 4.5, light: 5.53, dark: 5.32}
   - {fg: warning, bg: neutral-tint, over: surface, min: 4.5, light: 5.27, dark: 6.04}
+  - {fg: text-secondary, bg: neutral-tint, over: ground, min: 4.5, light: 6.52, dark: 7.38}
+  - {fg: success, bg: neutral-tint, over: ground, min: 4.5, light: 5.00, dark: 6.43}
+  - {fg: warning, bg: neutral-tint, over: ground, min: 4.5, light: 4.76, dark: 7.29}
+  - {fg: accent-text, bg: accent-tint, over: ground, min: 4.5, light: 5.28, dark: 6.44}
   - {fg: danger, bg: ground, min: 4.5, light: 5.87, dark: 7.66}
   - {fg: danger, bg: surface, min: 4.5, light: 6.53, dark: 6.50}
   - {fg: on-danger-fill, bg: danger-fill, min: 4.5, light: 6.57, dark: 8.88}
