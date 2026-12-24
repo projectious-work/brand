@@ -29,6 +29,7 @@ echo
 check "tokens — source and downloads" bash "${ROOT_DIR}/scripts/check-tokens.sh"
 check "App system — tokens and contrast" uv run --script "${ROOT_DIR}/scripts/build_app_tokens.py" --check
 check "fonts — local and pinned"      bash "${ROOT_DIR}/scripts/check-fonts.sh"
+check "terminology — page and source" uv run --script "${ROOT_DIR}/scripts/build_terminology.py" --check
 check "brand manifest — source parity" uv run --script "${ROOT_DIR}/scripts/build_brand_manifest.py" --check
 check "site builds"                 "${ROOT_DIR}/scripts/build-docs.sh"
 check "AI discovery"                node "${ROOT_DIR}/scripts/check-discovery.mjs"

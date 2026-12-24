@@ -74,6 +74,13 @@ module.exports = {
         info: { DEFAULT: '#2563c9', bg: '#dae2ec', fg: '#2f5fa8' },
         infoNavy: { DEFAULT: '#8aacc8', bg: '#1a2b3e', fg: '#8aacc8' },
         infoDeep: { DEFAULT: '#8aacc8', bg: '#1a2b3e', fg: '#8aacc8' },
+        // Tag pairs and the strong focus ring.
+        tag: { DEFAULT: '#dae2ec', fg: '#1d3352', accent: '#fde0d5', 'accent-fg': '#6e2714' },
+        focusStrong: '#1d3352',
+        tagNavy: { DEFAULT: '#20354d', fg: '#c5daf0', accent: '#3d1e13', 'accent-fg': '#f09878' },
+        focusStrongNavy: '#c5daf0',
+        tagDeep: { DEFAULT: '#1a2b3e', fg: '#c5daf0', accent: '#3d1e13', 'accent-fg': '#f09878' },
+        focusStrongDeep: '#c5daf0',
         // Terminal — one dark surface, sixteen ANSI slots plus chrome.
         terminal: {
           surface: '#0e1720',
@@ -117,6 +124,12 @@ module.exports = {
         caption: ['13px', { lineHeight: '1.5', fontWeight: '400' }],
         overline: ['12px', { lineHeight: '1.3', fontWeight: '600' }],
         code: ['14px', { lineHeight: '1.6', fontWeight: '400' }],
+      },
+      outlineWidth: {
+        focus: '2px',
+      },
+      outlineOffset: {
+        focus: '2px',
       },
       spacing: {
         1: '4px', 2: '8px', 3: '12px', 4: '16px', 5: '24px', 6: '32px', 7: '48px', 8: '64px', 9: '96px',

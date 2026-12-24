@@ -357,6 +357,14 @@ Four semantic colours as a 4px left border on a tinted background. The hues are
 <span class="pj-spinner" role="status" aria-label="Loading"></span>
 {{< /demo >}}
 
+A tag is 12px at weight 500, so its text needs 4.5:1 on the tag's own tint. Use
+the measured pairs and never combine a background with another text colour:
+
+| Pair | Tokens | Light | Navy | Deep |
+|---|---|---|---|---|
+| Neutral | `--tag-text` on `--tag-bg` | 9.75:1 | 8.74:1 | 10.05:1 |
+| Accent | `--tag-text-accent` on `--tag-bg-accent` | 8.56:1 | 6.79:1 | 6.79:1 |
+
 {{% callout title="Semantic colour is not decoration" type="info" %}}
 Success, warning, and danger carry meaning. Do not use them to add visual
 variety to neutral content.

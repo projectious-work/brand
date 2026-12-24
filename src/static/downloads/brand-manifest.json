@@ -27,6 +27,11 @@
       "path": "src/content/docs/_index.md"
     },
     {
+      "id": "terminology",
+      "kind": "normative",
+      "path": "src/content/docs/terminology.md"
+    },
+    {
       "id": "ai-guide",
       "kind": "normative",
       "path": "src/content/docs/ai/index.md"
@@ -990,6 +995,89 @@
       "role": "Dividers and component borders",
       "appearance": "deep"
     },
+    "--tag-bg-light": {
+      "value": "#dae2ec",
+      "role": "Neutral tag background",
+      "appearance": "light"
+    },
+    "--tag-bg-navy": {
+      "value": "#20354d",
+      "role": "Neutral tag background",
+      "appearance": "navy"
+    },
+    "--tag-bg-deep": {
+      "value": "#1a2b3e",
+      "role": "Neutral tag background",
+      "appearance": "deep"
+    },
+    "--tag-text-light": {
+      "value": "#1d3352",
+      "role": "Neutral tag text",
+      "appearance": "light"
+    },
+    "--tag-text-navy": {
+      "value": "#c5daf0",
+      "role": "Neutral tag text",
+      "appearance": "navy"
+    },
+    "--tag-text-deep": {
+      "value": "#c5daf0",
+      "role": "Neutral tag text",
+      "appearance": "deep"
+    },
+    "--tag-bg-accent-light": {
+      "value": "#fde0d5",
+      "role": "Accent tag background",
+      "appearance": "light"
+    },
+    "--tag-bg-accent-navy": {
+      "value": "#3d1e13",
+      "role": "Accent tag background",
+      "appearance": "navy"
+    },
+    "--tag-bg-accent-deep": {
+      "value": "#3d1e13",
+      "role": "Accent tag background",
+      "appearance": "deep"
+    },
+    "--tag-text-accent-light": {
+      "value": "#6e2714",
+      "role": "Accent tag text",
+      "appearance": "light"
+    },
+    "--tag-text-accent-navy": {
+      "value": "#f09878",
+      "role": "Accent tag text",
+      "appearance": "navy"
+    },
+    "--tag-text-accent-deep": {
+      "value": "#f09878",
+      "role": "Accent tag text",
+      "appearance": "deep"
+    },
+    "--focus-ring-strong-light": {
+      "value": "#1d3352",
+      "role": "Keyboard focus outline that clears WCAG 2.1 SC 1.4.11",
+      "appearance": "light"
+    },
+    "--focus-ring-strong-navy": {
+      "value": "#c5daf0",
+      "role": "Keyboard focus outline that clears WCAG 2.1 SC 1.4.11",
+      "appearance": "navy"
+    },
+    "--focus-ring-strong-deep": {
+      "value": "#c5daf0",
+      "role": "Keyboard focus outline that clears WCAG 2.1 SC 1.4.11",
+      "appearance": "deep"
+    },
+    "--focus-ring-strong-width": {
+      "value": "2px",
+      "role": "Strong focus ring width"
+    },
+    "--focus-ring-strong-offset": {
+      "value": "2px",
+      "role": "Strong focus ring offset"
+    },
     "--syntax-plain": {
       "value": "#c5daf0",
       "role": "Plain",
@@ -1816,5 +1904,320 @@
       "role": "Menus. Nothing else casts a shadow",
       "appearance": "App design system, dark"
     }
+  },
+  "terminology": {
+    "preferred": [
+      {
+        "term": "projectious.work",
+        "replaces": [
+          "Projectious.work",
+          "PROJECTIOUS.WORK",
+          "Projectious",
+          "PROJECTIOUS"
+        ],
+        "caseSensitive": true,
+        "reason": "The name is always lowercase, also at the start of a sentence, and the dot is part of it."
+      },
+      {
+        "term": "aibox",
+        "replaces": [
+          "AIBox",
+          "AiBox",
+          "Aibox",
+          "AIBOX",
+          "AI Box",
+          "AI box"
+        ],
+        "caseSensitive": true,
+        "reason": "Product names keep the exact spelling of the project that owns them."
+      },
+      {
+        "term": "processkit",
+        "replaces": [
+          "ProcessKit",
+          "Processkit",
+          "Process Kit",
+          "process kit"
+        ],
+        "caseSensitive": true,
+        "reason": "Product names keep the exact spelling of the project that owns them."
+      },
+      {
+        "term": "KubeClaw",
+        "replaces": [
+          "Kubeclaw",
+          "kubeClaw",
+          "KubeCLAW",
+          "Kube Claw"
+        ],
+        "caseSensitive": true,
+        "reason": "Product names keep the exact spelling of the project that owns them."
+      },
+      {
+        "term": "Cloud · Agile · Agentic AI",
+        "replaces": [
+          "Cloud & Agile & Agentic AI",
+          "Cloud, Agile & Agentic AI",
+          "Cloud, Agile, and Agentic AI",
+          "Cloud, Agile and Agentic AI",
+          "Cloud | Agile | Agentic AI",
+          "Cloud / Agile / Agentic AI"
+        ],
+        "reason": "The three practices are proper nouns, in this order, joined with a middle dot and never an ampersand."
+      },
+      {
+        "term": "agent-first",
+        "replaces": [
+          "AI-powered",
+          "AI powered",
+          "AI-driven",
+          "AI driven",
+          "AI-enabled",
+          "AI-first"
+        ],
+        "reason": "It says how the work is organised. \"AI-powered\" and its variants only say that a model is somewhere inside."
+      },
+      {
+        "term": "agent-first",
+        "replaces": [
+          "Agent-First",
+          "Agent First"
+        ],
+        "caseSensitive": true,
+        "reason": "Sentence case. It is a normal adjective, not a title or a product name."
+      },
+      {
+        "term": "agent",
+        "replaces": [
+          "AI assistant",
+          "virtual assistant",
+          "digital worker",
+          "digital employee",
+          "AI coworker"
+        ],
+        "reason": "One word for one concept. The alternatives describe a person or a chat window, not software that carries out a task."
+      },
+      {
+        "term": "use",
+        "replaces": [
+          "leverage",
+          "leverages",
+          "leveraging",
+          "utilize",
+          "utilizes",
+          "utilise",
+          "utilises"
+        ],
+        "reason": "Plain words first."
+      },
+      {
+        "term": "provider-independent",
+        "replaces": [
+          "vendor-agnostic",
+          "provider-agnostic",
+          "vendor agnostic",
+          "provider agnostic",
+          "vendor-neutral"
+        ],
+        "reason": "One term for this conviction, so readers recognise it wherever it appears."
+      }
+    ],
+    "banned": [
+      {
+        "term": "revolutionize",
+        "variants": [
+          "revolutionizes",
+          "revolutionizing",
+          "revolutionise",
+          "revolutionises",
+          "revolutionary"
+        ],
+        "category": "hype",
+        "reason": "It announces importance and shows none.",
+        "instead": "Say what changed for the reader, with the number if there is one."
+      },
+      {
+        "term": "game-changer",
+        "variants": [
+          "game changer",
+          "game-changing",
+          "game changing"
+        ],
+        "category": "hype",
+        "reason": "It announces importance and shows none.",
+        "instead": "Name the change."
+      },
+      {
+        "term": "unleash",
+        "variants": [
+          "unleashes",
+          "unleashing",
+          "supercharge",
+          "supercharges",
+          "supercharging"
+        ],
+        "category": "hype",
+        "reason": "It gushes about AI, which this brand treats as a normal part of good work.",
+        "instead": "Name what the reader can now do."
+      },
+      {
+        "term": "cutting-edge",
+        "variants": [
+          "cutting edge",
+          "bleeding-edge",
+          "next-generation",
+          "next-gen",
+          "state-of-the-art",
+          "world-class",
+          "best-in-class"
+        ],
+        "category": "hype",
+        "reason": "It ranks the work without saying what it was compared with.",
+        "instead": "State the property that is new, or the measured comparison."
+      },
+      {
+        "term": "seamless",
+        "variants": [
+          "seamlessly",
+          "effortless",
+          "effortlessly",
+          "frictionless"
+        ],
+        "category": "hype",
+        "reason": "Every integration has seams. Technical readers know it and stop trusting the text.",
+        "instead": "Say which step the reader no longer has to do."
+      },
+      {
+        "term": "AI magic",
+        "variants": [
+          "magically",
+          "like magic"
+        ],
+        "category": "inaccuracy",
+        "reason": "It hides how the system works, and this brand explains how.",
+        "instead": "Describe the mechanism in one sentence."
+      },
+      {
+        "term": "fully autonomous",
+        "variants": [
+          "fully automated by AI",
+          "human-free",
+          "no humans needed",
+          "replaces your team",
+          "replace your team"
+        ],
+        "category": "inaccuracy",
+        "reason": "People stay accountable for agents' work. The mission is to augment people, not to remove them.",
+        "instead": "Say what the agent does alone and what a person approves."
+      },
+      {
+        "term": "production-ready",
+        "variants": [
+          "production ready",
+          "enterprise-grade",
+          "enterprise-ready",
+          "battle-tested"
+        ],
+        "category": "inaccuracy",
+        "reason": "It claims a maturity that the project's status has to prove.",
+        "instead": "Use the project's status label and name its limits.",
+        "unless": "The project that owns the claim publishes the evidence for it."
+      },
+      {
+        "term": "hallucination-free",
+        "variants": [
+          "never hallucinates",
+          "100% accurate",
+          "100% secure",
+          "error-free"
+        ],
+        "category": "legal",
+        "reason": "Nobody can guarantee it, and a guarantee in public copy can be held against the company.",
+        "instead": "State the measured result, how it was measured, and when."
+      },
+      {
+        "term": "official partner",
+        "variants": [
+          "officially endorsed by",
+          "certified partner",
+          "in partnership with"
+        ],
+        "category": "legal",
+        "reason": "It claims a legal relationship. The trademark terms forbid the same claim about projectious.work.",
+        "instead": "Say what is true, for example \"works with\" and the product's name.",
+        "unless": "A signed agreement exists and allows the wording."
+      },
+      {
+        "term": "rockstar",
+        "variants": [
+          "ninja",
+          "10x engineer",
+          "10x developer"
+        ],
+        "category": "tone",
+        "reason": "It flatters a stereotype. The voice is humanistic and speaks to the reader's situation.",
+        "instead": "Name the role or the skill."
+      },
+      {
+        "term": "human capital",
+        "variants": [
+          "human resources",
+          "headcount savings"
+        ],
+        "category": "tone",
+        "reason": "People are not resources. The point of better systems is better work for them.",
+        "instead": "Say people, or name the role."
+      }
+    ],
+    "glossary": [
+      {
+        "term": "agent",
+        "definition": "Software that uses a language model to plan and carry out a task with tools, within limits a person set."
+      },
+      {
+        "term": "Agentic AI",
+        "definition": "The practice of designing and running systems in which agents carry out work. One of the three practices."
+      },
+      {
+        "term": "agent-first",
+        "definition": "Work arranged so that agents take the first pass and people set the goals, the limits, and the approval."
+      },
+      {
+        "term": "Agile",
+        "definition": "The practice of delivering in short cycles and correcting course from evidence. One of the three practices."
+      },
+      {
+        "term": "Cloud",
+        "definition": "The practice of building and running infrastructure as versioned, repeatable code. One of the three practices."
+      },
+      {
+        "term": "appearance",
+        "definition": "One of the three measured colour contexts of the design system. They are light, navy, and deep."
+      },
+      {
+        "term": "brand contract",
+        "definition": "The versioned set of rules and values in this repository that every projectious.work surface follows."
+      },
+      {
+        "term": "lockup",
+        "definition": "A fixed arrangement of the brand mark and the wordmark."
+      },
+      {
+        "term": "provider-independent",
+        "definition": "Able to change the model, cloud, or tool vendor without redesigning the work around it."
+      },
+      {
+        "term": "scale",
+        "definition": "Twelve ordered steps of one colour, in which each step has a fixed role."
+      },
+      {
+        "term": "status label",
+        "definition": "The visible text that states a project's maturity, such as \"Working prototype\"."
+      },
+      {
+        "term": "token",
+        "definition": "A named design value, such as a colour or a spacing step, that is exported for use in code. Not a language-model token."
+      }
+    ]
   }
 }

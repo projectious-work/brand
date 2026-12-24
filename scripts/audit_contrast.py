@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import functools
+import os
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -102,7 +103,11 @@ def main() -> None:
     checked = 0
     try:
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch()
+            # The same variable as in the theme repository, for hosts that ship
+            # their own Chromium instead of Playwright's download.
+            browser = playwright.chromium.launch(
+                executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH")
+            )
             appearances = (
                 {"name": "light", "theme": "light", "surface": None},
                 {"name": "navy", "theme": "dark", "surface": None},

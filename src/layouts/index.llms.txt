@@ -8,6 +8,7 @@
 
 - [AI consumer guide]({{ "docs/ai/" | absURL }})
 - [Documentation index]({{ "docs/index.md" | absURL }})
+- [Terminology: preferred terms, banned terms, glossary]({{ "docs/terminology/index.md" | absURL }})
 - [Token downloads]({{ "docs/tokens/index.md" | absURL }})
 
 ## Foundations and use

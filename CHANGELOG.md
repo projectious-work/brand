@@ -27,6 +27,27 @@ documentation are not.
   MCP server. The core system is unchanged.
 - `scripts/build_app_tokens.py`, part of `scripts/verify.sh`. It checks the
   shared colours against `brand.yaml` and measures every App contrast pair.
+- Terminology: preferred terms, banned terms with reasons, and a glossary. They
+  are on the Terminology page, in the `terminology` block of
+  `src/data/brand.yaml`, and in the brand manifest. The MCP server adds
+  `lookup_term` and `check_text`, which checks a draft against them (#28).
+- Tag pairs in `brand.yaml` and every export: `--tag-bg`, `--tag-text`,
+  `--tag-bg-accent`, and `--tag-text-accent`, plus names pinned to light, navy,
+  and deep. Light accent text is `orange-12` (`#6e2714`, 8.56:1) instead of
+  `orange-11`, which measured 4.10:1 on the tag tint (#15).
+- The strong focus ring in `brand.yaml` and every export: `--focus-ring-strong`
+  per appearance, `--focus-ring-strong-width`, and `--focus-ring-strong-offset`
+  (#29).
+- `scales.midnight.navy` in `brand.yaml`, with all twelve steps. The export and
+  manifest scripts read it instead of keeping their own copy (#30).
+- `scripts/check-tokens.sh` measures the contrast of the tag pairs and the focus
+  ring and fails when a stated ratio is wrong or below its floor.
+
+### Fixed
+
+- The documented contrast of the strong focus ring. It is 12.10:1 on the light
+  page background, not 8.59:1, and the ring colour changes in the dark
+  appearances.
 
 ## [v3.0.2] — 2026-08-17
 

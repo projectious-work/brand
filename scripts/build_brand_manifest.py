@@ -26,6 +26,7 @@ brand = yaml.safe_load((ROOT / "src/data/brand.yaml").read_text())
 
 resource_rows = (
     ("identity", "normative", "src/content/docs/_index.md"),
+    ("terminology", "normative", "src/content/docs/terminology.md"),
     ("ai-guide", "normative", "src/content/docs/ai/index.md"),
     ("foundations", "normative", "src/content/docs/foundations/_index.md"),
     ("tokens-guide", "normative", "src/content/docs/tokens.md"),
@@ -69,16 +70,8 @@ for name, scale in brand["scales"].items():
     appearances = {
         "light": scale["light"],
         "deep": scale["dark"],
-        "navy": list(scale["dark"]),
+        "navy": scale.get("navy", scale["dark"]),
     }
-    if name == "midnight":
-        appearances["navy"][:5] = (
-            "#132440",
-            "#1a2b3e",
-            "#20354d",
-            "#263f5a",
-            "#2e4b68",
-        )
     for appearance, values in appearances.items():
         for index, value in enumerate(values, 1):
             tokens[f"--{name}-{appearance}-{index}"] = {
@@ -111,6 +104,28 @@ for item in brand["surfaces"]:
             "role": item["use"],
             "appearance": appearance,
         }
+
+for item in brand["tags"]:
+    for token, field in ((item["bgToken"], "bg"), (item["textToken"], "text")):
+        for appearance in ("light", "navy", "deep"):
+            tokens[f"{token}-{appearance}"] = {
+                "value": item[appearance][field],
+                "role": f"{item['role']} tag {'background' if field == 'bg' else 'text'}",
+                "appearance": appearance,
+            }
+
+focus_ring = brand["focusRing"]
+for appearance in ("light", "navy", "deep"):
+    tokens[f"{focus_ring['token']}-{appearance}"] = {
+        "value": focus_ring[appearance]["color"],
+        "role": focus_ring["use"],
+        "appearance": appearance,
+    }
+for field in ("width", "offset"):
+    tokens[f"{focus_ring['token']}-{field}"] = {
+        "value": focus_ring[field],
+        "role": f"Strong focus ring {field}",
+    }
 
 syntax_names = (
     "plain",
@@ -207,6 +222,7 @@ manifest = {
     },
     "resources": resources,
     "tokens": tokens,
+    "terminology": brand["terminology"],
 }
 
 parser = argparse.ArgumentParser()
