@@ -37,6 +37,12 @@ documentation are not.
 - `scripts/check-tokens.sh` measures the contrast of the tag pairs and the focus
   ring and fails when a stated ratio is wrong or below its floor.
 
+### Changed
+
+- The company standards v2.3.0 are installed in `.standards/` and replace the old
+  copy in `docs/standards/`. The contribution guide describes *GitHub Flow* and
+  the specification layout (#25, #26, #27).
+
 ### Fixed
 
 - The documented contrast of the strong focus ring. It is 12.10:1 on the light

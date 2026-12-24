@@ -16,27 +16,34 @@ normative.
 The companion
 [AI-agent accessibility and generative discovery standard](ai-agent-accessibility-and-generative-discovery.md)
 defines the required Markdown, public discovery, and MCP projections of that
-product contract. Repository-operability instructions remain the domain of
-processkit.
+product contract. Repository-operability instructions are outside this
+standard.
 
 The [aibox repository](https://github.com/projectious-work/aibox) and
 [documentation site](https://projectious-work.github.io/aibox/) are the
 reference example. They demonstrate the intended repository-to-site flow, not
 an immutable template or a claim that every current detail already conforms.
 
+Terms in *italics* are [Semantic Anchors](https://github.com/llm-coding/Semantic-Anchors/tree/6554641a11fdf99fdbdf09cc0602268e3db88966); see
+[README](README.md#conventions).
+
 ## Principles
 
 1. **Documentation follows implementation.** Every user-visible change updates
    its documentation in the same change. Phase notes or development notes
    explain how the system grew; stable pages distill the implemented result.
-2. **The repository is the source of truth.** Documentation source, examples,
-   media, build configuration, and release notes live with the code. Do not use
-   a wiki as the only canonical source.
+2. **The repository is the source of truth (*Docs-as-Code*).** Documentation,
+   examples, media, build configuration, and changelog entries (the source of
+   release notes) live with the code;
+   no wiki-only source. Unlike common Docs-as-Code setups, there is no CI
+   pipeline (see principle 6).
 3. **Write for distinct audiences.** A new user, experienced operator,
    integrator, contributor, security reporter, and maintainer need different
    paths through the same product truth.
 4. **The README is a landing page and map.** It proves value and gets a reader
-   to a first success; it does not duplicate the complete manual.
+   to a first success; it does not duplicate the complete manual. Detail
+   unfolds from README to Getting Started to guides to reference
+   (*Progressive Disclosure*).
 5. **Examples are executable promises.** Commands, configuration, output, and
    API examples are versioned and tested where practical.
 6. **Local-first delivery.** Documentation builds, checks, and deploys through
@@ -55,7 +62,7 @@ an immutable template or a claim that every current detail already conforms.
 |---|---|---|
 | GitHub About panel | Discovery and immediate orientation | Required |
 | Root `README.md` | Product landing page and first success | Required |
-| Documentation site | Task-oriented user and contributor documentation | Required for shipped software |
+| Documentation site | Task-oriented user and contributor documentation | Required for released software |
 | `CONTRIBUTING.md` | Contribution contract and local development | Required |
 | `SECURITY.md` | Supported versions and private reporting | Required |
 | `LICENSE` | Legal permission and conditions | Required |
@@ -129,8 +136,9 @@ version content without labels.
 
 ## Documentation information architecture
 
-The precise sidebar reflects the product, but the content covers these
-questions:
+The content model follows the *Diátaxis Framework* (tutorials, how-to
+guides, reference, explanation). The precise sidebar reflects the product,
+but the content covers these questions:
 
 1. **Overview:** what the product is, its value, intended users, maturity, and
    explicit non-goals.
@@ -144,7 +152,7 @@ questions:
    compatibility, error behavior, and machine contracts.
 6. **Troubleshooting:** symptoms, diagnostics, recovery, support escalation,
    and how to collect sanitized evidence.
-7. **Roadmap:** shipped, in-progress, planned, and idea-level work with clear
+7. **Roadmap:** released, done, in-progress, planned, and idea-level work with clear
    commitment semantics.
 8. **Releases and migration:** supported versions, release notes, upgrades,
    breaking changes, deprecations, and rollback.
@@ -153,10 +161,10 @@ questions:
 10. **Security:** trust model, supported versions, reporting, and links to the
     canonical policy.
 
-Tutorials, concepts, how-to guides, and reference pages SHOULD remain visibly
-distinct even if the chosen generator groups them differently. Public API
-symbols and schemas are documented close to source and linked from the
-reference section.
+The four *Diátaxis* modes SHOULD remain visibly distinct (*MECE Principle*) whatever the
+generator; "Getting started" is the tutorial and "Concepts" the explanation.
+Public API symbols and schemas are documented close to source and linked from
+the reference section.
 
 ## Documentation homepage
 
@@ -202,13 +210,8 @@ The root `README.md` uses this default order, adapting labels where needed:
 Relative links are used for repository files so they work from clones and
 non-default branches. Public documentation links use canonical HTTPS URLs.
 Commands are tested against the maintained release. The README does not claim
-planned behavior as shipped behavior and does not exceed what a new reader can
+planned behavior as released behavior and does not exceed what a new reader can
 scan comfortably.
-
-The aibox README is the reference pattern for the centered logo and tagline,
-small badge set, explicit maturity note, terminal demonstration, installation,
-quick start, current-versus-future distinction, ecosystem boundary,
-documentation map, and community-file links.
 
 ## Community and policy files
 
@@ -269,17 +272,13 @@ The canonical machine-readable roadmap and its evidence rules follow the
 Public roadmap pages SHOULD be generated from, or mechanically checked against,
 that source rather than maintained independently.
 
-The roadmap separates observed state from aspiration. At minimum, it
-distinguishes:
-
-- **shipped:** available in a named release;
-- **in progress:** active work with visible evidence;
-- **planned:** intended and sequenced work;
-- **idea:** non-committal exploration.
+Statuses, their evidence, and dependency rules follow that standard; public
+pages label unreleased completed work **Done — awaiting release**, and
+completion does not authorize a released support claim.
 
 Items state the user outcome rather than only an internal component name.
 Dates appear only when the project is prepared to maintain them. Removed or
-reshaped ideas do not require a deprecation process; shipped contracts do.
+reshaped ideas do not require a deprecation process; released contracts do.
 
 ## Development notes and implementation consistency
 
@@ -294,11 +293,10 @@ documentation changes, and owned follow-up work. It explains the path from
 intent to observed result; it does not narrate commits or replace stable user
 documentation.
 
-Before a roadmap item becomes `shipped`, reviewers reconcile code, tests,
-schemas and examples, applicable specification, development notes, user
-documentation, changelog, and release evidence. A disagreement is corrected or
-explicitly tracked; documentation MUST NOT silently redefine a contract to
-match accidental behavior.
+The `done` and `released` gates follow the roadmap standard. A disagreement
+between code and documentation is corrected or explicitly tracked;
+documentation MUST NOT silently redefine a contract to match accidental
+behavior.
 
 Generated CLI, API, schema, configuration, and machine-interface reference
 material has a local drift check. Maintained examples are executable promises
@@ -307,55 +305,25 @@ practical.
 
 ## Changelog and release notes
 
-`CHANGELOG.md` is the curated cumulative history, using a consistent
-open-source format such as Keep a Changelog with an `Unreleased` section and
-version/date sections. It records user-visible additions, changes,
-deprecations, removals, fixes, and security changes. Commit history is not a
-substitute.
+`CHANGELOG.md` is the curated cumulative history in *Keep a Changelog* format.
+Commit history is not a substitute.
 
 Every published GitHub release has a human-curated description. Generated
 notes MAY supply pull-request links and contributor credits, but they are input
 to the release note, not the final narrative.
 
-Use this release-note structure, omitting only genuinely empty optional
-sections:
-
-```markdown
-# <project> vX.Y.Z — <short outcome-oriented title>
-
-Two to four sentences summarizing who should care, the most important outcome,
-compatibility, and whether action is required.
-
-## Highlights
-- The two or three changes most users will notice.
-
-## New features
-- User-facing additions with links to documentation.
-
-## Changed
-- Behavior, compatibility, performance, or operational changes.
-
-## Fixed
-- Corrected user-visible defects, with issue links where useful.
-
-## Breaking changes and migration
-- Required actions, deprecated paths, deadlines, and migration/rollback links.
-
-## Security
-- Safe disclosure summary and advisory link; never expose an unpatched issue.
-
-## Known issues
-- Material limitations and workarounds.
-
-## Install or upgrade
-- Copyable commands and post-install version verification.
-
-## Artifacts and verification
-- Supported artifacts, checksums, signatures/attestations, SBOMs, and source tag.
-
-## Contributors
-- Credits and a link to the full comparison/changelog.
-```
+A release note has a title `<project> vX.Y.Z — <short outcome-oriented
+title>`, then two to four sentences on who should care, the most important
+outcome, compatibility, and whether action is required. Then these sections,
+omitting only genuinely empty optional ones: Highlights (the two or three
+changes most users notice); Added (with documentation links); Changed
+(behavior, compatibility, performance, operations); Fixed (user-visible, with
+issue links where useful); Breaking changes and migration (required actions,
+deprecations, deadlines, migration and rollback links); Security (safe
+disclosure summary and advisory link, never an unpatched issue); Known issues
+(with workarounds); Install or upgrade (copyable commands and version check);
+Artifacts and verification (checksums, signatures or attestations, SBOMs,
+source tag); Contributors (credits and the full comparison link).
 
 The release title and summary use product language, not an internal ticket or
 commit subject. Prereleases are marked as prereleases and explain their test
@@ -363,10 +331,6 @@ audience and support limitations. The final release links to the matching
 documentation version and migration guide. Assets have predictable names and
 include checksums; signatures, attestations, and SBOMs are published when the
 project release policy requires them.
-
-The aibox v0.30.0 release is a useful concise example: it opens with a summary,
-then categorizes additions, changes, fixes, removals, and upgrade notes instead
-of dumping commits.
 
 The documentation site's **Releases** destination provides the current stable
 version, supported lines, install/upgrade link, recent release summaries, and a
@@ -441,20 +405,26 @@ The local deployment command:
 
 `gh-pages` contains generated output only and is never a development or review
 branch. Its documented replacement/force-push behavior is a narrow exception
-to the company prohibition on rewriting source and release branches. Never edit
+to the company prohibition on rewriting `main`, `lts/*`, and `release/*`. Never edit
 the branch by hand. The deploy command must not expose authentication tokens in
 arguments, logs, generated files, or Git history.
 
-The aibox `scripts/maintain.sh docs-deploy` flow is the reference pattern: it
-builds locally, supports dry-run, copies static output into a fresh branch,
-adds `.nojekyll`, pushes `gh-pages`, configures Pages when needed, and reports
-the published URL. Projects may implement the same contract with another
-generator or script structure.
-
 ## Quality, accessibility, and maintenance
 
-Documentation is reviewed with the same seriousness as code. Required quality
-checks cover:
+Documentation is reviewed with the same seriousness as code.
+
+Text meets *Plain Language (ISO 24495)*: readers find, understand, and use
+what they need. Prose follows *Plain English according to Strunk & White*:
+short sentences, active voice, concrete words, no filler. German text follows
+*Gutes Deutsch nach Wolf Schneider*. Procedures, CLI and error messages, and
+agent instructions follow the writing rules of *Simplified Technical English
+(ASD-STE100)*; its controlled dictionary is not required. Documentation, CLI
+messages, release notes, and commit messages use the product's Ubiquitous
+Language (*Domain-Driven Design according to Evans*): the same terms as the
+specification and the code. Visual design of documentation sites follows the
+[user-interface design standard](user-interface-design.md).
+
+Required quality checks cover:
 
 - correctness against the released interface and supported platforms;
 - tested commands, examples, schemas, and sample output;
@@ -490,28 +460,34 @@ must have drift checks against implementation.
 
 ## Minimum release documentation gate
 
-A release is not publishable until:
+A release is not publishable until the pre-publication items pass; the last
+item is checked after publication:
 
 - README status, installation, quick start, and compatibility match the
   candidate;
 - stable documentation builds cleanly and key rendered routes pass smoke tests;
-- changelog and curated release notes are complete;
+- the changelog entry (the curated release notes) is complete;
 - breaking changes include migration and rollback guidance;
 - supported versions and security policy are correct;
-- roadmap states and current-version labels are updated;
+- roadmap `done` states match the release scope and current-version labels
+  are correct (`released` follows after publication);
 - artifacts, checksums, signatures/attestations, and SBOM links match what was
   actually produced;
 - the GitHub About description and documentation link remain accurate;
 - the exact validated documentation artifact is deployed to `gh-pages`; and
-- the public site and release links are verified after publication.
+- (after publication) the public site and release links are verified.
 
 ## Authoritative references
 
-- [GitHub: About READMEs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
-- [GitHub: Community profiles](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/about-community-profiles-for-public-repositories)
-- [GitHub: Security policies](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/add-security-policy)
 - [GitHub: About releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)
 - [GitHub: Publishing Pages from a branch](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-- [GitHub: Repository topics](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics)
-- [GitHub: Social preview](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview)
-- [Open Source Guides: Building welcoming communities](https://opensource.guide/building-community/)
+- [GitHub: Community profiles](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/about-community-profiles-for-public-repositories)
+
+## Agent briefing
+
+> Documentation follows implementation in the same change and lives in the
+> repository. The README is a landing page and map (*Progressive Disclosure*).
+> Text meets *Plain Language (ISO 24495)*; procedures use *ASD-STE100* rules.
+> Examples are executable promises. Docs deploy locally to `gh-pages` without
+> GitHub Actions. Status and limits are honest; a release needs the minimum
+> release documentation gate.

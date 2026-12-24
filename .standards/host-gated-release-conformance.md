@@ -77,7 +77,7 @@ refuses safely and produces the expected failure evidence.
 
 ### Dry-run
 
-- Run complete validation and create promotion-ready evidence.
+- Run complete validation and create release-ready evidence.
 - Prove no commit, tag, push, signing, publication, or equivalent mutation.
 - Distinguish `--dry-run` from a no-execution `--plan` operation.
 
@@ -90,3 +90,12 @@ refuses safely and produces the expected failure evidence.
 
 Reference fixtures express portable properties. They do not make uv, Python,
 Textual, a container product, or repository-specific paths mandatory.
+
+## Agent briefing
+
+> Implementations of host-phase execution pass every applicable mandatory case
+> group (handover and lifecycle, bootstrap, adapters, coverage, vulnerabilities
+> and caches, publication and cleanup, operator presentation, dry-run). Record
+> candidate identity, platform, adapter, outcome, evidence paths, and a reason
+> for every skip. Negative cases pass only when the gate refuses safely with
+> the expected failure evidence.
