@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "identity": "projectious.work brand",
-  "version": "v3.0.2",
+  "version": "v4.0.0",
   "authority": {
     "documentation": "src/content/docs/",
     "structuredTokens": "src/data/brand.yaml",

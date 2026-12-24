@@ -19,6 +19,8 @@ documentation are not.
 
 ## [Unreleased]
 
+## [v4.0.0] — 2026-12-24
+
 ### Added
 
 - App design system, a second system for mobile apps and other touch-first
@@ -61,7 +63,7 @@ documentation are not.
   [ADR 0002](docs/adrs/0002-fewer-prefixed-mcp-tools.md) has the reasons. The
   command that starts it is the same. Change the calls like this:
 
-  | v3.0.2 | Now |
+  | v3.0.2 | v4.0.0 |
   |---|---|
   | `lookup_token` | `brand_lookup_token` |
   | `explain_token_role` | `brand_lookup_token`, field `role` |
@@ -620,7 +622,8 @@ around, and are encoded in the audits: **logotypes** (the wordmark sets "work"
 in the identity accent) and **inactive user-interface components** (the disabled
 control specification).
 
-[Unreleased]: https://github.com/projectious-work/brand/compare/v3.0.2...HEAD
+[Unreleased]: https://github.com/projectious-work/brand/compare/v4.0.0...HEAD
+[v4.0.0]: https://github.com/projectious-work/brand/compare/v3.0.2...v4.0.0
 [v3.0.2]: https://github.com/projectious-work/brand/compare/v3.0.0...v3.0.2
 [v3.0.0]: https://github.com/projectious-work/brand/compare/v2.1.1...v3.0.0
 [v1.0.0]: https://github.com/projectious-work/brand/releases/tag/v1.0.0
