@@ -16,6 +16,9 @@ generator produces three public formats from it:
 - [Design-token JSON](/downloads/tokens/tokens.json)
 - [Tailwind configuration](/downloads/tokens/tailwind.config.js)
 
+The [App design system](/docs/app/) has its own token files, described under
+[Use it in a product](/docs/app/implementation/).
+
 Do not edit a download. Change the structured source, regenerate all formats,
 and run the drift check so consumers never receive three different systems.
 
@@ -32,6 +35,8 @@ scripts/check-tokens.sh
 | Scales | Three twelve-step ramps, pinned separately for light, navy, and deep |
 | Semantics | Success, warning, danger, and info as solid, tint, and on-tint foreground |
 | Surfaces | Page, raised surface, subtle surface, border, and three text levels per appearance |
+| Tags | Neutral and accent pairs of background and text per appearance |
+| Focus | Strong focus ring colour per appearance, 2px width, and 2px offset |
 | Type | Three font roles, eleven scalable type roles, weights, line heights, and tracking |
 | Layout | Nine spacing steps, four breakpoints, 1100px container, 65ch measure, and 44px touch floor |
 | Shape and depth | Five radii, four shadows, dark-surface elevation steps, and rims |
@@ -58,7 +63,7 @@ preference resolves to navy. An explicit selector always wins.
 | `[data-theme="dark"][data-surface="deep"]` | Deep page (`#0e1720`) and `#131e2b` raised surfaces |
 
 Navy is a documented derivative. It changes the first five midnight steps and
-the fourteen aliases that resolve from them; orange, slate, text, statuses,
+the aliases that resolve from them; orange, slate, text, statuses,
 syntax, and terminal values remain shared with deep dark.
 
 ## Use semantic roles

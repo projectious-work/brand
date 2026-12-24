@@ -1,10 +1,11 @@
 {
   "schemaVersion": 1,
   "identity": "projectious.work brand",
-  "version": "v3.0.2",
+  "version": "v4.0.0",
   "authority": {
     "documentation": "src/content/docs/",
-    "structuredTokens": "src/data/brand.yaml"
+    "structuredTokens": "src/data/brand.yaml",
+    "appStructuredTokens": "src/data/app.yaml"
   },
   "boundaries": {
     "publicRoots": [
@@ -13,7 +14,7 @@
       "CHANGELOG.md"
     ],
     "excluded": [
-      "context/",
+      "archive/",
       ".git/",
       "input/",
       "public/"
@@ -24,6 +25,11 @@
       "id": "identity",
       "kind": "normative",
       "path": "src/content/docs/_index.md"
+    },
+    {
+      "id": "terminology",
+      "kind": "normative",
+      "path": "src/content/docs/terminology.md"
     },
     {
       "id": "ai-guide",
@@ -59,6 +65,36 @@
       "id": "rendered-specimens",
       "kind": "example",
       "path": "src/content/docs/interface/code.md"
+    },
+    {
+      "id": "app-guide",
+      "kind": "normative",
+      "path": "src/content/docs/app/_index.md"
+    },
+    {
+      "id": "app-foundations",
+      "kind": "normative",
+      "path": "src/content/docs/app/foundations.md"
+    },
+    {
+      "id": "app-components",
+      "kind": "normative",
+      "path": "src/content/docs/app/components.md"
+    },
+    {
+      "id": "app-screens",
+      "kind": "normative",
+      "path": "src/content/docs/app/screens.md"
+    },
+    {
+      "id": "app-desktop",
+      "kind": "normative",
+      "path": "src/content/docs/app/desktop.md"
+    },
+    {
+      "id": "app-implementation",
+      "kind": "normative",
+      "path": "src/content/docs/app/implementation.md"
     },
     {
       "id": "collateral",
@@ -104,6 +140,21 @@
       "id": "tokens-tailwind",
       "kind": "download",
       "path": "src/static/downloads/tokens/tailwind.config.js"
+    },
+    {
+      "id": "app-tokens-json",
+      "kind": "download",
+      "path": "src/static/downloads/app/tokens.json"
+    },
+    {
+      "id": "app-tokens-css",
+      "kind": "download",
+      "path": "src/static/downloads/app/tokens.css"
+    },
+    {
+      "id": "app-components-css",
+      "kind": "download",
+      "path": "src/static/downloads/app/components.css"
     }
   ],
   "tokens": {
@@ -949,6 +1000,89 @@
       "role": "Dividers and component borders",
       "appearance": "deep"
     },
+    "--tag-bg-light": {
+      "value": "#dae2ec",
+      "role": "Neutral tag background",
+      "appearance": "light"
+    },
+    "--tag-bg-navy": {
+      "value": "#20354d",
+      "role": "Neutral tag background",
+      "appearance": "navy"
+    },
+    "--tag-bg-deep": {
+      "value": "#1a2b3e",
+      "role": "Neutral tag background",
+      "appearance": "deep"
+    },
+    "--tag-text-light": {
+      "value": "#1d3352",
+      "role": "Neutral tag text",
+      "appearance": "light"
+    },
+    "--tag-text-navy": {
+      "value": "#c5daf0",
+      "role": "Neutral tag text",
+      "appearance": "navy"
+    },
+    "--tag-text-deep": {
+      "value": "#c5daf0",
+      "role": "Neutral tag text",
+      "appearance": "deep"
+    },
+    "--tag-bg-accent-light": {
+      "value": "#fde0d5",
+      "role": "Accent tag background",
+      "appearance": "light"
+    },
+    "--tag-bg-accent-navy": {
+      "value": "#3d1e13",
+      "role": "Accent tag background",
+      "appearance": "navy"
+    },
+    "--tag-bg-accent-deep": {
+      "value": "#3d1e13",
+      "role": "Accent tag background",
+      "appearance": "deep"
+    },
+    "--tag-text-accent-light": {
+      "value": "#6e2714",
+      "role": "Accent tag text",
+      "appearance": "light"
+    },
+    "--tag-text-accent-navy": {
+      "value": "#f09878",
+      "role": "Accent tag text",
+      "appearance": "navy"
+    },
+    "--tag-text-accent-deep": {
+      "value": "#f09878",
+      "role": "Accent tag text",
+      "appearance": "deep"
+    },
+    "--focus-ring-strong-light": {
+      "value": "#1d3352",
+      "role": "Keyboard focus outline that clears WCAG 2.1 SC 1.4.11",
+      "appearance": "light"
+    },
+    "--focus-ring-strong-navy": {
+      "value": "#c5daf0",
+      "role": "Keyboard focus outline that clears WCAG 2.1 SC 1.4.11",
+      "appearance": "navy"
+    },
+    "--focus-ring-strong-deep": {
+      "value": "#c5daf0",
+      "role": "Keyboard focus outline that clears WCAG 2.1 SC 1.4.11",
+      "appearance": "deep"
+    },
+    "--focus-ring-strong-width": {
+      "value": "2px",
+      "role": "Strong focus ring width"
+    },
+    "--focus-ring-strong-offset": {
+      "value": "2px",
+      "role": "Strong focus ring offset"
+    },
     "--syntax-plain": {
       "value": "#c5daf0",
       "role": "Plain",
@@ -1404,6 +1538,711 @@
     "--breakpoint-xl": {
       "value": "1280px",
       "role": "Desktop — the 1100px measure is fully margined"
+    },
+    "--pja-color-ground": {
+      "value": "light-dark(#f0f3f8, #0c1420)",
+      "role": "Screen background, tab bar",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-inset": {
+      "value": "light-dark(#f8f9fb, #101b2b)",
+      "role": "Fields and notes, set into the ground",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-surface": {
+      "value": "light-dark(#ffffff, #142438)",
+      "role": "Cards, rows, chips, choices",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-raised": {
+      "value": "light-dark(#d3deec, #1d3352)",
+      "role": "Lead card, secondary button, menu, selected choice",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-hairline": {
+      "value": "light-dark(rgba(20, 36, 56, 0.14), rgba(138, 172, 200, 0.18))",
+      "role": "Divider in plain lists, dashed frame of an empty state",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-field-border": {
+      "value": "#546a82",
+      "role": "Edge of text fields",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-scrim-frame": {
+      "value": "light-dark(#e2e9f2, #070c14)",
+      "role": "Area around the app on a wide window",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-text-strong": {
+      "value": "light-dark(#142438, #ffffff)",
+      "role": "Title of an unread item",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-text": {
+      "value": "light-dark(#1d3352, #c5daf0)",
+      "role": "Headings, body, row titles",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-text-secondary": {
+      "value": "light-dark(#2b4d78, #a3bfd8)",
+      "role": "Supporting text, title of a read item",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-text-muted": {
+      "value": "light-dark(#4a5e74, #86a3c0)",
+      "role": "Time, source, captions, inactive tabs",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-text-inverse": {
+      "value": "light-dark(#ffffff, #0c1420)",
+      "role": "Text on a selected chip and on a toast",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-accent": {
+      "value": "light-dark(#cc4528, #e05232)",
+      "role": "Selection outline, progress, current step, slider",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-accent-fill": {
+      "value": "#cc4528",
+      "role": "Fill of the primary button, with white text",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-on-accent": {
+      "value": "#ffffff",
+      "role": "Label on the accent fill, thumb of a switch",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-accent-text": {
+      "value": "light-dark(#a03519, #f58a70)",
+      "role": "Text links, current tab, pressed icon",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-accent-tint": {
+      "value": "light-dark(rgba(224, 82, 50, 0.14), rgba(224, 82, 50, 0.18))",
+      "role": "Fill of the New badge",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-neutral-tint": {
+      "value": "light-dark(rgba(58, 90, 130, 0.12), rgba(138, 172, 200, 0.16))",
+      "role": "Fill of every badge except New and Urgent",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-success": {
+      "value": "light-dark(#146a45, #6cc090)",
+      "role": "Done, read, connected",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-success-fill": {
+      "value": "light-dark(#17945f, #3f8f63)",
+      "role": "Track of a switch that is on",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-warning": {
+      "value": "light-dark(#7d5a00, #e0b461)",
+      "role": "In progress, waiting",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-danger": {
+      "value": "light-dark(#b3261e, #f08b80)",
+      "role": "Error text",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-danger-fill": {
+      "value": "light-dark(#f9d2ce, #5a2326)",
+      "role": "Urgent badge, destructive button",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-on-danger-fill": {
+      "value": "light-dark(#8c1d17, #ffd0cb)",
+      "role": "Text on the danger fill",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-notice-fill": {
+      "value": "light-dark(#ffe3a8, #4a3a17)",
+      "role": "Banner for a state of the whole app, such as offline",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-on-notice-fill": {
+      "value": "light-dark(#5c4200, #ffe2a6)",
+      "role": "Text on the notice fill",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-color-track": {
+      "value": "light-dark(#7490b2, #33465c)",
+      "role": "Switch that is off, remaining steps",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-font-heading": {
+      "value": "'Plus Jakarta Sans', system-ui, sans-serif",
+      "role": "Typeface for heading text",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-font-body": {
+      "value": "'Source Sans 3', system-ui, sans-serif",
+      "role": "Typeface for body text",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-display-size": {
+      "value": "1.6875rem",
+      "role": "One statement on a welcome or setup screen",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-display-weight": {
+      "value": "800",
+      "role": "One statement on a welcome or setup screen",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-display-lh": {
+      "value": "1.2",
+      "role": "One statement on a welcome or setup screen",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-title-size": {
+      "value": "1.5625rem",
+      "role": "Screen title",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-title-weight": {
+      "value": "800",
+      "role": "Screen title",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-title-lh": {
+      "value": "1.2",
+      "role": "Screen title",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-lead-size": {
+      "value": "1.125rem",
+      "role": "Opening text of an article or the lead card",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-lead-weight": {
+      "value": "400",
+      "role": "Opening text of an article or the lead card",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-lead-lh": {
+      "value": "1.5",
+      "role": "Opening text of an article or the lead card",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-heading-size": {
+      "value": "1.0625rem",
+      "role": "Section heading",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-heading-weight": {
+      "value": "700",
+      "role": "Section heading",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-heading-lh": {
+      "value": "1.3",
+      "role": "Section heading",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-body-size": {
+      "value": "1rem",
+      "role": "Reading text and card titles",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-body-weight": {
+      "value": "400",
+      "role": "Reading text and card titles",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-body-lh": {
+      "value": "1.5",
+      "role": "Reading text and card titles",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-callout-size": {
+      "value": "0.9375rem",
+      "role": "Buttons, row titles, links",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-callout-weight": {
+      "value": "600",
+      "role": "Buttons, row titles, links",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-callout-lh": {
+      "value": "1.4",
+      "role": "Buttons, row titles, links",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-caption-size": {
+      "value": "0.875rem",
+      "role": "Second line of a row or a card",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-caption-weight": {
+      "value": "400",
+      "role": "Second line of a row or a card",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-caption-lh": {
+      "value": "1.45",
+      "role": "Second line of a row or a card",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-micro-size": {
+      "value": "0.8125rem",
+      "role": "Badges, tab labels, times",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-micro-weight": {
+      "value": "600",
+      "role": "Badges, tab labels, times",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-type-micro-lh": {
+      "value": "1.35",
+      "role": "Badges, tab labels, times",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-space-1": {
+      "value": "4px",
+      "role": "Icon to text inside a badge",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-space-2": {
+      "value": "8px",
+      "role": "Between cards or rows of one list",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-space-3": {
+      "value": "12px",
+      "role": "Inside rows and fields",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-space-4": {
+      "value": "16px",
+      "role": "Inside cards",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-space-5": {
+      "value": "20px",
+      "role": "Left and right edge of a screen",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-space-6": {
+      "value": "24px",
+      "role": "Between sections",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-space-7": {
+      "value": "32px",
+      "role": "Around a setup screen",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-radius-badge": {
+      "value": "6px",
+      "role": "Badges",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-radius-control": {
+      "value": "10px",
+      "role": "Buttons, fields, rows, choices",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-radius-card": {
+      "value": "12px",
+      "role": "Cards, menus, empty states",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-radius-hero": {
+      "value": "14px",
+      "role": "The lead card",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-radius-frame": {
+      "value": "28px",
+      "role": "The app column on a wide window",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-radius-full": {
+      "value": "9999px",
+      "role": "Chips, switches, round buttons",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-size-target": {
+      "value": "44px",
+      "role": "Smallest touch area of any control",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-size-control": {
+      "value": "48px",
+      "role": "Height of buttons and fields",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-size-row": {
+      "value": "60px",
+      "role": "Smallest height of a list row",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-size-bar": {
+      "value": "64px",
+      "role": "Height of the top bar",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-size-play": {
+      "value": "72px",
+      "role": "The one round main control of a media screen",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-size-column": {
+      "value": "402px",
+      "role": "Widest app column on a large window",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-size-sidebar": {
+      "value": "240px",
+      "role": "Sidebar of the desktop layout",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-size-list": {
+      "value": "400px",
+      "role": "List beside an open item in the desktop layout",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-size-reading": {
+      "value": "680px",
+      "role": "Widest text and form column in the desktop layout",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-motion-quick": {
+      "value": "100ms",
+      "role": "Colour of a pressed control",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-motion-move": {
+      "value": "200ms",
+      "role": "Switch thumb, menu, toast",
+      "appearance": "App design system, light and dark"
+    },
+    "--pja-shadow-menu": {
+      "value": "0 8px 24px light-dark(rgba(20, 36, 56, 0.22), rgba(0, 0, 0, 0.5))",
+      "role": "Menus. Nothing else casts a shadow",
+      "appearance": "App design system, light and dark"
     }
+  },
+  "terminology": {
+    "preferred": [
+      {
+        "term": "projectious.work",
+        "replaces": [
+          "Projectious.work",
+          "PROJECTIOUS.WORK",
+          "Projectious",
+          "PROJECTIOUS"
+        ],
+        "caseSensitive": true,
+        "reason": "The name is always lowercase, also at the start of a sentence, and the dot is part of it."
+      },
+      {
+        "term": "aibox",
+        "replaces": [
+          "AIBox",
+          "AiBox",
+          "Aibox",
+          "AIBOX",
+          "AI Box",
+          "AI box"
+        ],
+        "caseSensitive": true,
+        "reason": "Product names keep the exact spelling of the project that owns them."
+      },
+      {
+        "term": "processkit",
+        "replaces": [
+          "ProcessKit",
+          "Processkit",
+          "Process Kit",
+          "process kit"
+        ],
+        "caseSensitive": true,
+        "reason": "Product names keep the exact spelling of the project that owns them."
+      },
+      {
+        "term": "KubeClaw",
+        "replaces": [
+          "Kubeclaw",
+          "kubeClaw",
+          "KubeCLAW",
+          "Kube Claw"
+        ],
+        "caseSensitive": true,
+        "reason": "Product names keep the exact spelling of the project that owns them."
+      },
+      {
+        "term": "Cloud · Agile · Agentic AI",
+        "replaces": [
+          "Cloud & Agile & Agentic AI",
+          "Cloud, Agile & Agentic AI",
+          "Cloud, Agile, and Agentic AI",
+          "Cloud, Agile and Agentic AI",
+          "Cloud | Agile | Agentic AI",
+          "Cloud / Agile / Agentic AI"
+        ],
+        "reason": "The three practices are proper nouns, in this order, joined with a middle dot and never an ampersand."
+      },
+      {
+        "term": "agent-first",
+        "replaces": [
+          "AI-powered",
+          "AI powered",
+          "AI-driven",
+          "AI driven",
+          "AI-enabled",
+          "AI-first"
+        ],
+        "reason": "It says how the work is organised. \"AI-powered\" and its variants only say that a model is somewhere inside."
+      },
+      {
+        "term": "agent-first",
+        "replaces": [
+          "Agent-First",
+          "Agent First"
+        ],
+        "caseSensitive": true,
+        "reason": "Sentence case. It is a normal adjective, not a title or a product name."
+      },
+      {
+        "term": "agent",
+        "replaces": [
+          "AI assistant",
+          "virtual assistant",
+          "digital worker",
+          "digital employee",
+          "AI coworker"
+        ],
+        "reason": "One word for one concept. The alternatives describe a person or a chat window, not software that carries out a task."
+      },
+      {
+        "term": "use",
+        "replaces": [
+          "leverage",
+          "leverages",
+          "leveraging",
+          "utilize",
+          "utilizes",
+          "utilise",
+          "utilises"
+        ],
+        "reason": "Plain words first."
+      },
+      {
+        "term": "provider-independent",
+        "replaces": [
+          "vendor-agnostic",
+          "provider-agnostic",
+          "vendor agnostic",
+          "provider agnostic",
+          "vendor-neutral"
+        ],
+        "reason": "One term for this conviction, so readers recognise it wherever it appears."
+      }
+    ],
+    "banned": [
+      {
+        "term": "revolutionize",
+        "variants": [
+          "revolutionizes",
+          "revolutionizing",
+          "revolutionise",
+          "revolutionises",
+          "revolutionary"
+        ],
+        "category": "hype",
+        "reason": "It announces importance and shows none.",
+        "instead": "Say what changed for the reader, with the number if there is one."
+      },
+      {
+        "term": "game-changer",
+        "variants": [
+          "game changer",
+          "game-changing",
+          "game changing"
+        ],
+        "category": "hype",
+        "reason": "It announces importance and shows none.",
+        "instead": "Name the change."
+      },
+      {
+        "term": "unleash",
+        "variants": [
+          "unleashes",
+          "unleashing",
+          "supercharge",
+          "supercharges",
+          "supercharging"
+        ],
+        "category": "hype",
+        "reason": "It gushes about AI, which this brand treats as a normal part of good work.",
+        "instead": "Name what the reader can now do."
+      },
+      {
+        "term": "cutting-edge",
+        "variants": [
+          "cutting edge",
+          "bleeding-edge",
+          "next-generation",
+          "next-gen",
+          "state-of-the-art",
+          "world-class",
+          "best-in-class"
+        ],
+        "category": "hype",
+        "reason": "It ranks the work without saying what it was compared with.",
+        "instead": "State the property that is new, or the measured comparison."
+      },
+      {
+        "term": "seamless",
+        "variants": [
+          "seamlessly",
+          "effortless",
+          "effortlessly",
+          "frictionless"
+        ],
+        "category": "hype",
+        "reason": "Every integration has seams. Technical readers know it and stop trusting the text.",
+        "instead": "Say which step the reader no longer has to do."
+      },
+      {
+        "term": "AI magic",
+        "variants": [
+          "magically",
+          "like magic"
+        ],
+        "category": "inaccuracy",
+        "reason": "It hides how the system works, and this brand explains how.",
+        "instead": "Describe the mechanism in one sentence."
+      },
+      {
+        "term": "fully autonomous",
+        "variants": [
+          "fully automated by AI",
+          "human-free",
+          "no humans needed",
+          "replaces your team",
+          "replace your team"
+        ],
+        "category": "inaccuracy",
+        "reason": "People stay accountable for agents' work. The mission is to augment people, not to remove them.",
+        "instead": "Say what the agent does alone and what a person approves."
+      },
+      {
+        "term": "production-ready",
+        "variants": [
+          "production ready",
+          "enterprise-grade",
+          "enterprise-ready",
+          "battle-tested"
+        ],
+        "category": "inaccuracy",
+        "reason": "It claims a maturity that the project's status has to prove.",
+        "instead": "Use the project's status label and name its limits.",
+        "unless": "The project that owns the claim publishes the evidence for it."
+      },
+      {
+        "term": "hallucination-free",
+        "variants": [
+          "never hallucinates",
+          "100% accurate",
+          "100% secure",
+          "error-free"
+        ],
+        "category": "legal",
+        "reason": "Nobody can guarantee it, and a guarantee in public copy can be held against the company.",
+        "instead": "State the measured result, how it was measured, and when."
+      },
+      {
+        "term": "official partner",
+        "variants": [
+          "officially endorsed by",
+          "certified partner",
+          "in partnership with"
+        ],
+        "category": "legal",
+        "reason": "It claims a legal relationship. The trademark terms forbid the same claim about projectious.work.",
+        "instead": "Say what is true, for example \"works with\" and the product's name.",
+        "unless": "A signed agreement exists and allows the wording."
+      },
+      {
+        "term": "rockstar",
+        "variants": [
+          "ninja",
+          "10x engineer",
+          "10x developer"
+        ],
+        "category": "tone",
+        "reason": "It flatters a stereotype. The voice is humanistic and speaks to the reader's situation.",
+        "instead": "Name the role or the skill."
+      },
+      {
+        "term": "human capital",
+        "variants": [
+          "human resources",
+          "headcount savings"
+        ],
+        "category": "tone",
+        "reason": "People are not resources. The point of better systems is better work for them.",
+        "instead": "Say people, or name the role."
+      }
+    ],
+    "glossary": [
+      {
+        "term": "agent",
+        "definition": "Software that uses a language model to plan and carry out a task with tools, within limits a person set."
+      },
+      {
+        "term": "Agentic AI",
+        "definition": "The practice of designing and running systems in which agents carry out work. One of the three practices."
+      },
+      {
+        "term": "agent-first",
+        "definition": "Work arranged so that agents take the first pass and people set the goals, the limits, and the approval."
+      },
+      {
+        "term": "Agile",
+        "definition": "The practice of delivering in short cycles and correcting course from evidence. One of the three practices."
+      },
+      {
+        "term": "Cloud",
+        "definition": "The practice of building and running infrastructure as versioned, repeatable code. One of the three practices."
+      },
+      {
+        "term": "appearance",
+        "definition": "One of the three measured colour contexts of the design system. They are light, navy, and deep."
+      },
+      {
+        "term": "brand contract",
+        "definition": "The versioned set of rules and values in this repository that every projectious.work surface follows."
+      },
+      {
+        "term": "lockup",
+        "definition": "A fixed arrangement of the brand mark and the wordmark."
+      },
+      {
+        "term": "provider-independent",
+        "definition": "Able to change the model, cloud, or tool vendor without redesigning the work around it."
+      },
+      {
+        "term": "scale",
+        "definition": "Twelve ordered steps of one colour, in which each step has a fixed role."
+      },
+      {
+        "term": "status label",
+        "definition": "The visible text that states a project's maturity, such as \"Working prototype\"."
+      },
+      {
+        "term": "token",
+        "definition": "A named design value, such as a colour or a spacing step, that is exported for use in code. Not a language-model token."
+      }
+    ]
   }
 }

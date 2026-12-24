@@ -1,4 +1,4 @@
-# projectious.work brand — v3.0.2
+# projectious.work brand — v4.0.0
 
 > The normative, versioned brand and design-system contract for
 > projectious.work. Human documentation and clean Markdown are available
@@ -8,6 +8,7 @@
 
 - [AI consumer guide](https://projectious-work.github.io/brand/docs/ai/)
 - [Documentation index](https://projectious-work.github.io/brand/docs/index.md)
+- [Terminology: preferred terms, banned terms, glossary](https://projectious-work.github.io/brand/docs/terminology/index.md)
 - [Token downloads](https://projectious-work.github.io/brand/docs/tokens/index.md)
 
 ## Foundations and use
@@ -15,6 +16,7 @@
 - [Foundations](https://projectious-work.github.io/brand/docs/foundations/index.md)
 - [Logo](https://projectious-work.github.io/brand/docs/logo/index.md)
 - [Interface](https://projectious-work.github.io/brand/docs/interface/index.md)
+- [App design system for mobile apps](https://projectious-work.github.io/brand/docs/app/index.md)
 - [Media](https://projectious-work.github.io/brand/docs/media/index.md)
 - [Collateral](https://projectious-work.github.io/brand/docs/collateral/index.md)
 
@@ -31,4 +33,7 @@
 - [CSS tokens](https://projectious-work.github.io/brand/downloads/tokens/variables.css)
 - [JSON tokens](https://projectious-work.github.io/brand/downloads/tokens/tokens.json)
 - [Tailwind tokens](https://projectious-work.github.io/brand/downloads/tokens/tailwind.config.js)
+- [App JSON tokens](https://projectious-work.github.io/brand/downloads/app/tokens.json)
+- [App CSS tokens](https://projectious-work.github.io/brand/downloads/app/tokens.css)
+- [App CSS components](https://projectious-work.github.io/brand/downloads/app/components.css)
 - [Public contract manifest](https://projectious-work.github.io/brand/downloads/brand-manifest.json)

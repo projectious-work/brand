@@ -7,12 +7,13 @@
 
 | Dependency | Purpose | Licence | Delivery |
 |---|---|---|---|
-| brand-theme-hugo-vanilla v0.3.1 | Documentation renderer | MIT | Pinned Hugo module |
+| brand-theme-hugo-vanilla v0.4.1 | Documentation renderer | MIT | Pinned Hugo module |
 | Hugo extended | Static-site build | Apache-2.0 | Build-time tool |
 | Plus Jakarta Sans | Display and headings | OFL-1.1 | Self-hosted by the theme |
 | Source Sans 3 | Body and UI copy | OFL-1.1 | Self-hosted by the theme |
 | IBM Plex Mono | Code, data, and terminal | OFL-1.1 | Self-hosted by the theme |
 | Tabler Icons | Interface iconography | MIT | Versioned theme subset |
+| Tabler Icons 3.61.0 | App design system specimens | MIT | 22 outline files in `src/assets/icons/app/` |
 | FlexSearch | Client-side search | Apache-2.0 | Vendored theme runtime |
 | PyYAML | Token and manifest generation | MIT | Ephemeral uv dependency |
 | Playwright | Browser verification | Apache-2.0 | Ephemeral uv dependency |

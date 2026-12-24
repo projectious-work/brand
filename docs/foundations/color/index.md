@@ -44,7 +44,11 @@ example.
 ## Midnight
 
 {{< scale name="midnight" mode="light" >}}
+{{< scale name="midnight" mode="navy" >}}
 {{< scale name="midnight" mode="dark" >}}
+
+The `dark` ramp is the deep appearance. Navy, the default dark appearance, lifts
+steps 1 to 5 and shares steps 6 to 12.
 
 Midnight is the primary. It carries structure, text, and the calm end of the
 system. Step 9 (`#1d3352`) is the brand primary and is identical in every

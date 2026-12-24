@@ -7,6 +7,7 @@ Published changes to the projectious.work brand system, documentation, tokens,
 and supporting assets.
 
 
+- [v4.0.0 — App design system and terminology](https://projectious-work.github.io/brand/changelog/release-v4-0-0/index.md) — A second design system for mobile apps, a terminology, and an MCP server with four tools.
 - [v3.0.2 — recovered design-system site](https://projectious-work.github.io/brand/changelog/release-v3-0-2/index.md) — Restores the complete revised documentation and visual specimens.
 - [v3.0.0 — first-party Hugo theme and company standards](https://projectious-work.github.io/brand/changelog/release-v3-0-0/index.md) — Brand moved to its first-party Hugo theme and adopted company standards.
 - [v2.1.1 — release and deployment corrections](https://projectious-work.github.io/brand/changelog/release-v2-1-1/index.md) — Theme examples and release deployment now behave consistently.

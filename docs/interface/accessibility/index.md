@@ -121,20 +121,25 @@ replacing it with something at least as loud.
 
 The base focus ring is intentionally quiet and measures only about 1.2:1. It is
 not conforming on its own. New work sets `data-focus="strong"`, which draws a
-**2px `midnight-9` (`#1d3352`) outline at 2px offset** and clears 8.59:1. Draw
-it with `:focus-visible` so a mouse click does not leave a ring behind while
+**2px outline at 2px offset** in `--focus-ring-strong`. Draw it with `:focus-visible` so a mouse click does not leave a ring behind while
 keyboard focus still does.
 
-{{< demo label="Strong focus ring — 2px midnight, 2px offset" >}}
-<button class="pj-btn pj-btn--primary pj-btn--md" style="outline:2px solid #1d3352;outline-offset:2px">Keyboard focus</button>
-<button class="pj-btn pj-btn--outline pj-btn--md" style="outline:2px solid #1d3352;outline-offset:2px">Focused</button>
+| Appearance | `--focus-ring-strong` | On the page background |
+|---|---|---|
+| Light | Step 9, `#1d3352` | 12.10:1 |
+| Navy | Step 12, `#c5daf0` | 10.83:1 |
+| Deep | Step 12, `#c5daf0` | 12.62:1 |
+
+{{< demo label="Strong focus ring — 2px wide, 2px offset" >}}
+<button class="pj-btn pj-btn--primary pj-btn--md" style="outline:2px solid var(--pj-focus-strong);outline-offset:2px">Keyboard focus</button>
+<button class="pj-btn pj-btn--outline pj-btn--md" style="outline:2px solid var(--pj-focus-strong);outline-offset:2px">Focused</button>
 <span class="pj-badge">Tab to see the real thing</span>
 {{< /demo >}}
 
 ```css
 :focus-visible {
-  outline: 2px solid var(--midnight-9);
-  outline-offset: 2px;
+  outline: var(--focus-ring-strong-width) solid var(--focus-ring-strong);
+  outline-offset: var(--focus-ring-strong-offset);
 }
 ```
 

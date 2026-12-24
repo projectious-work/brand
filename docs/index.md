@@ -50,6 +50,10 @@ gush about.
 - Use digits in technical contexts. In prose, spell out one through nine unless
   the number has a unit.
 
+Use the preferred terms, avoid the banned ones, and keep each glossary term to
+one meaning. The lists and the reasons are on the
+[Terminology page](/docs/terminology/).
+
 Stock lines, in priority order, are **Cloud · Agile · Agentic AI**,
 **Redesigning work**, and **Agent-first consulting, built on what we teach**.
 
@@ -82,8 +86,10 @@ Stock lines, in priority order, are **Cloud · Agile · Agentic AI**,
 |---|---|
 | Use the palette correctly across all appearances | [Colour](/docs/foundations/color/) |
 | Set text in the brand's voice | [Typography](/docs/foundations/typography/) |
+| Choose the right word | [Terminology](/docs/terminology/) |
 | Place the logo without breaking it | [Logo usage](/docs/logo/usage/) |
 | Build an interface | [Interface](/docs/interface/) |
+| Build a mobile app or another touch-first product | [App design system](/docs/app/) |
 | Produce a deck, signature, or social card | [Collateral](/docs/collateral/) |
 | Know what you are allowed to reuse | [Governance](/docs/governance/) |
 | Pull the raw values into a project | [Tokens](/docs/tokens/) |
@@ -102,6 +108,10 @@ Everything else composes from them.
 **Interface** applies the foundations to screens: components, code surfaces,
 appearances, icons, and forms.
 
+**App design system** is the alternative to the core interface for mobile apps
+and other touch-first products. It shares the identity and has its own layers,
+type sizes, and components.
+
 **Collateral** covers the artefacts that leave the product — decks, cards,
 signatures, social imagery.
 
@@ -119,8 +129,10 @@ wordmark, and logo remain reserved brand marks.
 
 - [Features](https://projectious-work.github.io/brand/docs/features/index.md) — What the projectious.work design system provides to writers, designers, developers, and agents.
 - [Foundations](https://projectious-work.github.io/brand/docs/foundations/index.md) — The primitives — colour, typography, spacing, shape, and motion. Everything else composes from these.
+- [Terminology](https://projectious-work.github.io/brand/docs/terminology/index.md) — Preferred terms, banned terms, and the glossary for everything written in the name of projectious.work.
 - [Logo](https://projectious-work.github.io/brand/docs/logo/index.md) — The mark, the four lockups, and the rules that keep them legible.
 - [Interface](https://projectious-work.github.io/brand/docs/interface/index.md) — The foundations applied to screens — components, code surfaces, appearances, icons, and forms.
+- [App design system](https://projectious-work.github.io/brand/docs/app/index.md) — The second projectious.work design system, made for mobile apps and other focused, touch-first products.
 - [Portfolio](https://projectious-work.github.io/brand/docs/portfolio/index.md) — Truthful status, social-preview, diagram, and demo patterns.
 - [Media](https://projectious-work.github.io/brand/docs/media/index.md) — Motion, audio, video, photography, and presentation guidance.
 - [Collateral](https://projectious-work.github.io/brand/docs/collateral/index.md) — Artefacts that leave the product — cards, signatures, and social imagery.

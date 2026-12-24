@@ -7,6 +7,9 @@ Interface guidance applies the [foundations](/docs/foundations/)
 to working software. Where a component appears here, its measurements are
 normative — a 40px input is 40px, not "about 40px".
 
+Mobile apps and other touch-first products can use the
+[App design system](/docs/app/) instead.
+
 
 - [Components](https://projectious-work.github.io/brand/docs/interface/components/index.md) — The component set as live specimens — buttons, inputs, cards, tables, navigation, feedback, overlays, and data display.
 - [Patterns](https://projectious-work.github.io/brand/docs/interface/patterns/index.md) — How the components combine into whole screens — the page shell, the KPI row, and the primary/secondary split.
