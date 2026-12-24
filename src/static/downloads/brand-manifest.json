@@ -13,7 +13,7 @@
       "CHANGELOG.md"
     ],
     "excluded": [
-      "context/",
+      "archive/",
       ".git/",
       "input/",
       "public/"

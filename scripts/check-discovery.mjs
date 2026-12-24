@@ -33,7 +33,7 @@ if (!llms.includes(version) || !llms.includes("brand-manifest.json")) {
   throw new Error("llms.txt lacks version or manifest link");
 }
 const full = readFileSync(join(root, "public/llms-full.txt"), "utf8");
-for (const forbidden of ["context/", ".git/", "input/"]) {
+for (const forbidden of ["archive/", ".git/", "input/"]) {
   if (full.includes(forbidden)) throw new Error(`llms-full exposes ${forbidden}`);
 }
 
