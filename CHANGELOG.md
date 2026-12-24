@@ -44,11 +44,22 @@ documentation are not.
 - `scripts/check-tokens.sh` measures the contrast of the tag pairs and the focus
   ring and fails when a stated ratio is wrong or below its floor.
 
+### Changed
+
+- The company standards v2.3.0 are installed in `.standards/` and replace the old
+  copy in `docs/standards/`. The contribution guide describes *GitHub Flow* and
+  the specification layout (#25, #26, #27).
+
 ### Fixed
 
 - The documented contrast of the strong focus ring. It is 12.10:1 on the light
   page background, not 8.59:1, and the ring colour changes in the dark
   appearances.
+
+### Removed
+
+- processkit. Its records are read-only in `archive/processkit/`, and
+  [ADR 0001](docs/adrs/0001-remove-processkit.md) records the decision (#27).
 
 ## [v3.0.2] — 2026-08-17
 

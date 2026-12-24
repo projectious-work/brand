@@ -1,268 +1,121 @@
 # AGENTS.md
 
-<!-- pk-managed:pk-compliance-contract-v2 BEGIN -->
-<!-- pk-compliance-contract v2 BEGIN -->
-<!-- pk-compliance v2 -->
+Instructions for every agent and person working on this repository. Provider files
+such as `CLAUDE.md` only point here.
 
-## processkit Compliance Contract
+## What this is
 
-<!-- BEGIN HOOK -->
+The brand and design system of projectious.work: documentation, logos, design
+tokens, document templates, and a read-only MCP server. The Hugo site in `src/` is
+published at <https://projectious-work.github.io/brand/>.
 
-### processkit per-turn checklist
+This repository is the authority for every brand value and brand term. Other
+products read its released contract.
 
-- On session start, call `acknowledge_contract(version="v2")` once
-  before any write-side processkit tool call.
-- Before any sub-agent / `Task` dispatch or write-side MCP call
-  (`create_*`, `transition_*`, `link_*`, `record_*`, `open_*`),
-  call `route_task(task_description)` and use its recommendations.
-- On any domain-relevant request, consult `skill-finder` (or call
-  `find_skill(task_description)`) before acting.
-- Do not hand-edit files under `context/` — use MCP tools.
-- Do not browse `context/` with `ls` or `grep` — use `index-management`.
-- Do not edit `context/templates/` (read-only upstream mirror).
-- Full positive actions and prohibitions: see
-  `context/skills/processkit/skill-gate/assets/compliance-contract.md`.
+- `src/content/docs/` is the normative documentation.
+- `src/data/brand.yaml` is the structured source for tokens and terminology.
+- `src/static/downloads/` and the tables on the Terminology page are generated
+  from it. Never edit them by hand.
+- `mcp/` serves the generated manifest over stdio.
+- `input/` is material from the designer. It is a reference, not a contract.
 
-<!-- END HOOK -->
+The site uses the Hugo theme
+[brand-theme-hugo-vanilla](https://github.com/projectious-work/brand-theme-hugo-vanilla),
+pinned in `src/go.mod`. Fix a theme problem there, not with an override here.
 
-## On session start
+## Application profiles
 
-- Call `acknowledge_contract(version="v2")` once before any write-side
-  processkit tool call. This unblocks the skill-gate for the session.
-- Treat each new domain-relevant request as a routing checkpoint (see
-  *Tool routing*).
+The profiles are defined in `.standards/application-profiles.md`.
 
-## Sub-agent dispatch
+| Component | Profile |
+|---|---|
+| Brand guide and documentation (`src/content/`) | Primary: documentation or website |
+| Tokens, styles, logos, and templates (`src/static/downloads/`) | Secondary: library or SDK |
+| Brand manifest and token formats | Secondary: schema, protocol, or process package |
+| Brand MCP server (`mcp/`) | Secondary: MCP server |
+| Release and deployment (`scripts/`) | Overlay: host-gated release |
 
-- Call `route_task(task_description)` before any sub-agent / `Task` /
-  `Agent` dispatch; read `recommended_team_member_slug` and
-  `recommended_model_class` from the response.
-- Pass the recommended TeamMember slug as the sub-agent's identity where
-  the harness supports it, and pick the cheapest model in the recommended
-  class (Haiku < Sonnet < Opus).
-- Bare-model sub-agent dispatch without a prior `route_task` call is a
-  compliance miss.
+- Platforms: the site runs in current evergreen browsers; the MCP server runs on
+  Linux and macOS with Python 3.10 or newer.
+- Distribution: GitHub Pages, and this repository by Git tag.
+- Release gate: `./scripts/verify.sh`. There is no CI, and GitHub workflow files
+  are prohibited.
+- Not applicable: runtime configuration and application logging. The site is
+  static, and the MCP server reads one bundled file and has no settings.
+- *Twelve-Factor App*: only factors I, II, and V apply. The MCP server is a local
+  stdio process without backing services. No deviation beyond the company list.
 
-## Tool routing
-
-- Consult `skill-finder` (or call `find_skill(task_description)`) before
-  acting whenever there is even a 1% chance a processkit skill applies.
-- Call `route_task(task_description)` before any `create_*`,
-  `transition_*`, `link_*`, `record_*`, or `open_*` tool call.
-- Read entities through `index-management` (`query_entities`,
-  `get_entity`, `search_entities`) when looking up entity content.
-
-## Entity writes
-
-- Write entities through MCP tools so schema validation, state-machine
-  enforcement, and event-log auto-entry all run.
-- Create the WorkItem, DecisionRecord, Note, or Artifact in the same
-  turn you decide on it — deferred entity creation is lost.
-- Log an event after any state change that an MCP write did not already
-  produce automatically.
-
-## Decisions
-
-- Call `record_decision` in the same turn a cross-cutting recommendation
-  is accepted.
-- When the last five user messages contain explicit decision language
-  (approved / decided / ship it / let's go / ok / yes / confirmed),
-  either call `record_decision` in the same turn or call
-  `skip_decision_record(reason=...)` to acknowledge the skip.
-
-## Prohibitions
-
-- Do not hand-edit files under `context/` to create or mutate entities
-  (use MCP tools).
-- Do not browse `context/` with `ls`, `grep`, or raw filesystem walks
-  (use `index-management`).
-- Do not edit any file under `context/templates/` (read-only upstream
-  mirror used as a diff baseline).
-- Do not hand-edit the generated harness MCP config — edit the
-  per-skill `mcp-config.json` and let the installer re-merge.
-
-## Preferred MCP entry points by task type
-
-| Task type | Preferred MCP entry point |
-|-----------|--------------------------|
-| Read a single entity by ID | `get_entity(id=...)` or kind-specific `get_workitem` / `get_decision` / `get_team_member` |
-| Read an entity by filesystem path | `get_entity_by_path(path=...)` |
-| List entities across kinds | `list_entities(kind?, state?, limit?)` |
-| Search entities by text | `search_entities(text)` or `hybrid_search_entities(text)` |
-| Create / mutate an entity | `create_*` / `transition_*` / `record_*` / `open_*` tools (always route_task first) |
-| Run the aggregator health check | `run_pk_doctor(check?, fix?)` |
-| Run the pre-release validation sweep | `run_pk_release_audit(tree?)` |
-| Dispatch a sub-agent | `route_task(task_description=...)` first → then `Agent` or `Task` with recommended model |
-
-## Read is OK for non-entity files
-
-The Read tool is **blocked** on canonical entity files (paths matching
-`context/{workitems,decisions,artifacts,team-members,scopes,gates,actors,
-roles,bindings}/*.md`). A PreToolUse hook enforces this at runtime.
-
-Read is **allowed** (no hook block) for:
-- Skill source code under `context/skills/<skill>/` — scripts, SKILL.md,
-  configs, assets are all readable directly.
-- Schema definitions under `context/schemas/` (reading is fine; writes
-  require a Migration + DEC).
-- Log entries under `context/logs/` (append-only, safe to scan).
-- Applied migrations under `context/migrations/applied/`.
-- TeamMember sub-files: `persona.md`, `card.json`, and everything under
-  `knowledge/`, `journal/`, `skills/`, `relations/`, `lessons/`,
-  `private/`, `working/`.
-- Any file outside `context/` entirely (docs/, src/, README.md, etc.).
-<!-- pk-compliance-contract v2 END -->
-<!-- pk-managed:pk-compliance-contract-v2 END -->
-
-## About & session start
-
-processkit is a versioned, provider-neutral library of process
-primitives, skills, and MCP servers consumed by aibox and dogfooded
-here. Run `pk-resume` before acting. Provider-specific files
-(`CLAUDE.md`, `CODEX.md`, `.cursor/rules`) are thin pointers — edit
-**this** file.
-
-## Skill guards (if/then)
-
-- Editing/creating a file under `context/` → call `find_skill`; never
-  hand-edit entity YAML.
-- Creating or transitioning any entity (WorkItem, Decision, Note,
-  Artifact, Discussion, Scope, Gate, Binding) → use the relevant
-  `*-management` MCP tool.
-- Pending migration under `context/migrations/pending/` → use
-  `migration-management` MCP; don't move files by hand.
-- Cross-cutting recommendation accepted → `record_decision` or
-  `skip_decision_record(reason=...)` same turn.
-- Authoring/reviewing a skill → `skill-builder` / `skill-reviewer`.
-- Status briefing / standup / wrap-up → `status-briefing` /
-  `standup-context` / `session-handover`.
-- Retro / retrospective / post-release review / post-mortem →
-  `retrospective` skill (`/pk-retro`).
-- Any domain-specific task (PRD, audit, research ingest, discussion,
-  backlog add) → `find_skill` first; see the six mandatory skill-check
-  classes in `skill-gate/SKILL.md`.
-- Otherwise → browse `context/skills/INDEX.md` before falling back to
-  general knowledge.
-- Schema-invalid LogEntry repair → prefer
-  `pk-doctor --fix=schema_filename --yes` (narrow, known-safe patches
-  like inserting `actor: system` for pre-TeamMember logs). Direct
-  hand-edit of a schema-invalid entry is permitted as an escape
-  hatch; commit with a clear reference. LogEntries remain
-  append-only for the normal write path.
-
-## Before sub-agent dispatch
-
-Call `route_task(task_description)` before any `Task` / `Agent` /
-sub-agent dispatch and read the new fields from the response:
-
-- `recommended_team_member_slug` — the active TeamMember whose
-  `default_role` matches the routed group's preferred role. Pass it as
-  the sub-agent's identity (Claude Code: `subagent_type` or model
-  param; other harnesses: their equivalent). When `None`, no
-  TeamMember binding resolves — fall back to an ephemeral
-  `(role, seniority)` dispatch.
-- `recommended_model_class` — `"fast"` or `"deep"`. Pick the cheapest
-  concrete model in the class (Haiku < Sonnet < Opus) before
-  dispatching; bare-model dispatch that ignores this hint inherits the
-  parent session's model and breaks the team-dispatch token-efficiency
-  strategy.
-
-This section is the long form of the sub-agent-dispatch clause in
-`context/skills/processkit/skill-gate/assets/compliance-contract.md`.
-The `pk-doctor` `team_member_exports` check warns when an active
-TeamMember has no Claude sub-agent export under `.claude/agents/`.
-
-## Sub-agent delegation
-
-Harness `Agent`-tool sub-agents inherit the main session's permission
-policy but run ephemerally — any unallowed tool call errors
-immediately rather than prompting. Delegate **read-only** work to
-sub-agents (Read, search Bash, MCP `query_*` / `get_*` / `search_*` /
-`list_*`); keep **mutating** work on the main session (Write, Edit,
-new `mkdir`, MCP `create_*` / `transition_*` / `record_*` / `link_*`
-/ `open_*` / `log_event`, `git` mutations). A sub-agent permission
-block is not a cue to broaden the allowlist — move the write back to
-main. If MCP servers crash, hang, or fail to exit under sub-agents,
-disable sub-agent MCP use for the session and implement from the main
-session until the gateway lifecycle is proven stable.
-
-## Setup
+## Commands
 
 ```sh
-npm --prefix docs-site install && npm --prefix docs-site run build
-uv run scripts/smoke-test-servers.py
+./scripts/serve-docs.sh                              # local site
+./scripts/build-docs.sh                              # production build into public/
+./scripts/verify.sh                                  # all checks; run before every PR
+uv run --script scripts/build_tokens.py              # regenerate the token downloads
+uv run --script scripts/build_terminology.py         # regenerate the terminology tables
+uv run --script scripts/build_brand_manifest.py      # regenerate the manifest
 ```
 
-<!-- pk-managed:pk-commands BEGIN -->
-<!-- pk-commands BEGIN -->
-<!--
-build: "./scripts/build-docs.sh"
-test: "./scripts/verify.sh"
-lint: ""
-fmt: ""
-typecheck: ""
--->
-<!-- pk-commands END -->
-<!-- pk-managed:pk-commands END -->
+Hugo extended, Go, Node.js, and `uv` are required. The contrast audit needs
+Chromium: run `uv run --with playwright playwright install chromium`, or set
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to an installed one.
 
-## Code style & PRs
+## Working rules
 
-Hard-wrap Markdown/Python/YAML at 80 cols (exempt: tables, URLs,
-frontmatter, code fences). Conventional Commits; never `--no-verify`.
-`src/` ships to consumers, `context/` is local — never mix. Preferences
-live in per-skill `context/skills/<name>/config/settings.toml`. PRs:
-link WorkItem ID, squash-merge, green tests before merge.
-
-## Team
-
-51-role catalog under `context/roles/`, with **pure-ordinal seniority**
-(`junior → specialist → expert → senior → principal`). Persistent
-identities live as **TeamMembers** under `context/team-members/<slug>/`
-(directory tree: persona + A2A card + tiered memory). Ad-hoc
-invocations are ephemeral `(role, seniority)` dispatches resolved via
-`model-recommender.resolve_model` against `model-assignment` bindings.
-Role and TeamMember defaults bind to provider-neutral
-`Artifact(kind=model-profile)` entities; concrete
-`Artifact(kind=model-spec)` candidates are selected after runtime access
-gates. Model-spec filenames may encode provider/model names; model
-profiles, actors, roles, and team-member identities must not.
-If `team-manager.get_active_interlocutor` returns a configured
-TeamMember, show that identity at session start. When available, also
-show `team-manager.get_interlocutor_runtime_binding` output: resolved
-model, observed harness model/effort, and any mismatch. Otherwise state
-that the current speaker is an ephemeral harness agent.
-
-Charters: `DEC-20260422_0233-SpryTulip` (team-member model + memory),
-`DEC-20260422_0234-BraveFalcon` (role catalog + seniority),
-`DEC-20260422_0234-LoyalComet` (model artifacts + binding routing),
-`DEC-20260503_1829-LoyalComet` (provider-neutral model profiles).
-See [`context/team/roster.md`](context/team/roster.md) and
-[`context/skills/processkit/team-manager/SKILL.md`](context/skills/processkit/team-manager/SKILL.md).
-
-## Project-specific notes
-
-- Required MCP servers: `index-management`, `id-management`,
-  `workitem-management`, `discussion-management`, `decision-record`,
-  `event-log`, `skill-finder`, `task-router`.
+- After a change in `brand.yaml`, regenerate all three outputs in the same commit.
+  The SCSS in `src/assets/scss` styles the site and has to match;
+  `scripts/check-tokens.sh` compares the two.
+- Renaming or removing a token, or changing its value, is a breaking change.
+  `CHANGELOG.md` defines the term for this design system.
+- Check every visual change in light, navy, and deep.
+- Follow the [Terminology page](src/content/docs/terminology.md) in everything you
+  write.
+- Branches, pull requests, and releases follow
+  `.standards/git-branching-and-releases.md`.
+- A new feature that needs a contract gets a specification in `spec/<slug>/v1/`
+  first. See `.standards/specification-layout-and-lifecycle.md`. A fix does not.
+- Record an architecture decision as an ADR in `docs/adrs/`.
+- Never push to `main`, never edit `gh-pages` by hand, and never use
+  `--no-verify`. [CONTRIBUTING.md](CONTRIBUTING.md) has the local steps.
+- Hard-wrap Markdown at 80 columns, except tables, URLs, front matter, and code.
 - Never edit `.devcontainer/Dockerfile`; use `Dockerfile.local`.
-- `apiVersion` locked through v1.x; `v2` requires a full migration.
-- `_find_lib()` uses cwd; smoke tests `os.chdir()` before invoking servers.
 
-## MCP config manifest
+## History: processkit archive
 
-`context/.processkit-mcp-manifest.json` records a sha256 per
-`context/skills/*/*/mcp/mcp-config.json` plus an `aggregate_sha256` over
-all of them. It is regenerated at release time by
-`scripts/generate-mcp-manifest.py` and mirrored into
-`src/context/` so consumers receive it in the release tarball.
-Downstream installers (notably `aibox sync`) are expected to compare the
-aggregate hash against their last-merged state and re-merge `.mcp.json`
-when they differ — independently of whether the processkit version
-changed. Without this signal, per-skill MCP-config edits made within a
-release cycle never reach derived projects until the next version bump.
-Tracking issue: [projectious-work/aibox#54](https://github.com/projectious-work/aibox/issues/54).
-The `mcp_config_drift` pk-doctor check validates the manifest locally.
+This repository used processkit until December 2026. Its records are in
+`archive/processkit/`. They are read-only; do not edit or extend them. The last
+complete processkit setup is commit `9afb4e64b5d03f14699ffc76ac48be818cbd8e91`,
+tag `processkit-final`. See
+[ADR 0001](docs/adrs/0001-remove-processkit.md).
 
----
+## Company standards
 
-<sub>Scaffolded by processkit `v0.18.1` on `2026-04-17`. Re-rendered on each installer sync.</sub>
+<!-- BEGIN COMPANY_STANDARDS: generated by standards.py; do not edit -->
+
+Company standards v2.3.0 from <https://github.com/projectious-work/standards>, vendored in `.standards/` (license: `.standards/README.md`). `standard-*` skills load on demand; the full standard they name is authoritative. *Italic* terms are [Semantic Anchors](https://github.com/llm-coding/Semantic-Anchors/tree/6554641a11fdf99fdbdf09cc0602268e3db88966): canonical meaning applies; standards state only deviations. Never edit `.standards/`, the skills, or this block; run `python3 .standards/standards.py check`.
+
+### Always on: communication
+
+*BLUF*: answer or next action first; commands, paths, snippets before prose.
+Number multi-step work: one bounded action per step, fewest possible.
+Restate state across turns; use the harness task tool when one exists.
+End with one next action doable in 2 minutes, only if something is open.
+Finished work: what works, how to check it, what remains.
+Errors: cause, location, fix. Flag unverified claims; never fake certainty.
+Estimate human work in minutes or hours, with the assumption.
+No preamble, recap, pleasantries, or tangents; offer a second topic after.
+Rank long lists in *MECE Principle* groups of 5;
+never truncate reviews, audits, findings.
+Safety and confirmation of destructive or outward-facing actions come first;
+"explain" gets full depth. Sub-agent briefs and reports are machine-facing:
+result, evidence, unknowns.
+Details: `.standards/agent-communication.md`.
+
+### Always on: execution budget
+
+At most 3 sub-agents at once, in waves; keep core work yourself. Review
+gates get 2 rounds, failed verifications 1 rerun, infrastructure failures one
+evidenced report to the owner. Push batches, not findings. Never poll.
+Details: `.standards/agent-execution-budget.md`.
+
+<!-- END COMPANY_STANDARDS -->

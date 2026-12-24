@@ -219,7 +219,7 @@ manifest = {
     },
     "boundaries": {
         "publicRoots": ["src/content/docs/", "src/static/downloads/", "CHANGELOG.md"],
-        "excluded": ["context/", ".git/", "input/", "public/"],
+        "excluded": ["archive/", ".git/", "input/", "public/"],
     },
     "resources": resources,
     "tokens": tokens,

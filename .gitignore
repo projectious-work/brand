@@ -35,16 +35,10 @@ __pycache__/
 *.py[cod]
 .idea/
 
-
 # aibox generated
 
-.agents/skills/
 .aibox-local.toml
 .aibox-local.env
-context/.cache/
-context/.state/
-context/private/
-context/**/private/
 .mcp.json
 .cursor/mcp.json
 .gemini/settings.json
