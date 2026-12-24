@@ -11,7 +11,7 @@ It is the reference shell for this documentation and the reusable starting
 point for other projectious.work sites. Use the theme's layouts, tokens,
 components, and public extension points before adding site-local code.
 
-This guide targets **v0.3.2**. Pin that release: a site should change its theme
+This guide targets **v0.4.1**. Pin that release: a site should change its theme
 only in an intentional, reviewable update.
 
 ## What the theme owns
@@ -39,7 +39,7 @@ module github.com/projectious-work/example-site
 
 go 1.25.0
 
-require github.com/projectious-work/brand-theme-hugo-vanilla v0.3.2
+require github.com/projectious-work/brand-theme-hugo-vanilla v0.4.1
 ```
 
 ```yaml
@@ -51,7 +51,7 @@ module:
 Fetch the module, then commit both module files.
 
 ```console
-hugo mod get github.com/projectious-work/brand-theme-hugo-vanilla@v0.3.2
+hugo mod get github.com/projectious-work/brand-theme-hugo-vanilla@v0.4.1
 hugo mod tidy
 ```
 
@@ -114,7 +114,7 @@ design-system previews, not embedded screenshots of them.
 
 ## Extend through supported hooks
 
-Version 0.3.2 provides public end-of-bundle hooks for site-owned assets.
+The theme provides public end-of-bundle hooks for site-owned assets.
 
 ```text
 layouts/
@@ -202,7 +202,7 @@ release build.
 Treat a theme update like a dependency change, not a cosmetic refresh.
 
 ```console
-hugo mod get github.com/projectious-work/brand-theme-hugo-vanilla@v0.3.2
+hugo mod get github.com/projectious-work/brand-theme-hugo-vanilla@v0.4.1
 hugo mod tidy
 hugo mod graph
 ```
@@ -224,7 +224,7 @@ repository-wide review and provenance expectations.
 
 ## Acceptance checklist
 
-- Theme module is pinned to v0.3.2 and both module files are committed.
+- Theme module is pinned to v0.4.1 and both module files are committed.
 - Header contains Getting started, Documentation, Contributing, Downloads, and
   Legal in that order.
 - Site additions use public hooks, blocks, partials, and shortcodes only.

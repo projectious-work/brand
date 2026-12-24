@@ -106,7 +106,7 @@ Build output goes to `public/` at the repository root, not inside `src/`.
 
 ## Building the site locally
 
-Requires [Hugo extended](https://gohugo.io/installation/) ≥ 0.157. The site
+Requires [Hugo extended](https://gohugo.io/installation/) ≥ 0.161 and Go. The site
 uses the theme's Hugo-only CSS path and does not require Node or npm.
 
 ```bash
