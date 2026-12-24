@@ -27,6 +27,12 @@ async def main() -> None:
     async with stdio_client(params) as streams:
         async with ClientSession(*streams) as session:
             await session.initialize()
+
+            async def call(tool: str, **arguments: str) -> dict:
+                result = await session.call_tool(tool, arguments)
+                assert not result.isError, result
+                return json.loads(result.content[0].text)
+
             templates = await session.list_resource_templates()
             assert templates.resourceTemplates
             tools = await session.list_tools()
@@ -37,6 +43,8 @@ async def main() -> None:
                 "discover_assets",
                 "lookup_provenance",
                 "validate_token_reference",
+                "lookup_term",
+                "check_text",
             }
             assert names == expected, names
             result = await session.call_tool(
@@ -49,6 +57,30 @@ async def main() -> None:
                 {"reference": "../../.env", "version": MANIFEST["version"]},
             )
             assert not invalid.isError
+            ring = await call("lookup_token", name="--focus-ring-strong-navy")
+            assert ring["value"] == "#c5daf0", ring
+
+            glossary = await call("lookup_term", term="Agent-First")
+            assert glossary["definition"] and glossary["preferred"], glossary
+            assert not (await call("lookup_term", term="nonsense"))["known"]
+
+            draft = (
+                "Projectious.work builds AI-powered tools.\n"
+                "Our cutting\nedge platform is SEAMLESS, for people at\n"
+                "projectious.work who are agent-first and unleashed-ish."
+            )
+            findings = (await call("check_text", text=draft))["findings"]
+            assert [(item["found"], item["line"]) for item in findings] == [
+                ("Projectious.work", 1),
+                ("AI-powered", 1),
+                ("cutting\nedge", 2),
+                ("SEAMLESS", 3),
+            ], findings
+            assert findings[0]["instead"] == "projectious.work"
+            assert (await call("check_text", text="We run what we recommend."))["clean"]
+            too_long = await session.call_tool("check_text", {"text": "a" * 100_001})
+            assert too_long.isError
+
             resource = await session.read_resource(
                 f"brand://{MANIFEST['version']}/identity"
             )

@@ -12,7 +12,8 @@ manifest is the complete allowlist: arbitrary filesystem paths and URLs are
 never accepted.
 
 The server exposes token lookup and role explanation, public asset discovery,
-provenance lookup, and token-reference validation. Every operation is
+provenance lookup, token-reference validation, term lookup, and a terminology
+check for draft text. Every operation is
 read-only, deterministic, version-aware, and bounded to the released public
 contract.
 

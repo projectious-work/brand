@@ -518,8 +518,8 @@ select.pj-input { cursor: pointer; }
   font-weight: 600;
   padding: 0.125rem 0.5rem;
   border-radius: $border-radius-sm;
-  background: var(--pj-midnight-3);
-  color: var(--pj-midnight-11);
+  background: var(--pj-tag-bg);
+  color: var(--pj-tag-fg);
 
   &--accent { background: var(--pj-orange-3); color: var(--pj-chip-accent-fg); }
   &--pill { border-radius: 9999px; padding: 0.125rem 0.625rem; }
@@ -1019,10 +1019,12 @@ select.pj-input { cursor: pointer; }
 // Alert tints, mode-aware.
 :root,
 [data-theme="light"] {
-  // Text on the tinted accent chip: the tint inverts between modes, so the
-  // foreground must too (#a8391c is 5.15:1 on the light tint; orange-11 from
-  // the dark scale is 7.6:1 on the dark tint).
-  --pj-chip-accent-fg: #a8391c;
+  // Tag pairs and the strong focus ring, as in brand.yaml. Light accent text is
+  // orange 12, because orange 11 measures only 4.10:1 on the tint.
+  --pj-chip-accent-fg: #{$orange-12};
+  --pj-tag-bg: #dae2ec;
+  --pj-tag-fg: #{$midnight-9};
+  --pj-focus-strong: #{$midnight-9};
   --pj-alert-info-bg: #{$info-bg};
   --pj-alert-success-bg: #{$success-bg};
   --pj-alert-warning-bg: #{$warning-bg};
@@ -1031,6 +1033,9 @@ select.pj-input { cursor: pointer; }
 
 [data-theme="dark"] {
   --pj-chip-accent-fg: #{$orange-dark-11};
+  --pj-tag-bg: var(--pj-midnight-3);
+  --pj-tag-fg: #{$midnight-dark-12};
+  --pj-focus-strong: #{$midnight-dark-12};
   --pj-alert-info-bg: #{$info-bg-dark};
   --pj-alert-success-bg: #{$success-bg-dark};
   --pj-alert-warning-bg: #{$warning-bg-dark};

@@ -52,6 +52,10 @@ gush about.
 - Use digits in technical contexts. In prose, spell out one through nine unless
   the number has a unit.
 
+Use the preferred terms, avoid the banned ones, and keep each glossary term to
+one meaning. The lists and the reasons are on the
+[Terminology page](/docs/terminology/).
+
 Stock lines, in priority order, are **Cloud · Agile · Agentic AI**,
 **Redesigning work**, and **Agent-first consulting, built on what we teach**.
 
@@ -84,6 +88,7 @@ Stock lines, in priority order, are **Cloud · Agile · Agentic AI**,
 |---|---|
 | Use the palette correctly across all appearances | [Colour](/docs/foundations/color/) |
 | Set text in the brand's voice | [Typography](/docs/foundations/typography/) |
+| Choose the right word | [Terminology](/docs/terminology/) |
 | Place the logo without breaking it | [Logo usage](/docs/logo/usage/) |
 | Build an interface | [Interface](/docs/interface/) |
 | Produce a deck, signature, or social card | [Collateral](/docs/collateral/) |

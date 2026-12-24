@@ -18,6 +18,7 @@ upstream reference material and is not a public runtime contract.
 | Need | Normative source | Machine-readable material |
 |---|---|---|
 | Identity, voice, and status | [Documentation](/docs/) | [`llms.txt`](/llms.txt) |
+| Preferred terms, banned terms, and glossary | [Terminology](/docs/terminology/) | `terminology` in the [manifest](/downloads/brand-manifest.json) |
 | Colours, type, spacing, shape, and motion | [Foundations](/docs/foundations/) | [JSON tokens](/downloads/tokens/tokens.json) |
 | CSS integration | [Tokens](/docs/tokens/) | [CSS variables](/downloads/tokens/variables.css) |
 | Logo selection and placement | [Logo](/docs/logo/) | [Manifest](/downloads/brand-manifest.json) |
@@ -83,6 +84,7 @@ For the current checkout, examples include:
 | URI | Content class |
 |---|---|
 | `brand://v3.0.2/identity` | Normative identity and voice guidance |
+| `brand://v3.0.2/terminology` | Normative preferred terms, banned terms, and glossary |
 | `brand://v3.0.2/foundations` | Normative colour, type, spacing, shape, and motion index |
 | `brand://v3.0.2/tokens-guide` | Normative token usage guidance |
 | `brand://v3.0.2/tokens-json` | Generated JSON token download |
@@ -108,14 +110,21 @@ allowlist behind discovery and reads.
 | `discover_assets(kind?, version?)` | List normative, download, or example resources. |
 | `lookup_provenance(asset_id, version?)` | Locate the provenance authority for a public asset. |
 | `validate_token_reference(reference, version?)` | Check whether a supplied token name exists in the contract. |
+| `lookup_term(term, version?)` | Return the glossary definition and the writing rules for one term. |
+| `check_text(text, version?)` | List every replaced or banned term in a draft, with position, reason, and replacement. |
 
 For example, ask the client to call `lookup_token` with
 `name: "--color-bg-navy"`, or call `discover_assets` with `kind: "download"`
 before choosing a machine-readable format. The manifest covers appearance-
-pinned scales and surfaces, semantic triples, syntax, terminal palettes, type,
+pinned scales and surfaces, semantic triples, tag pairs, the strong focus ring, syntax, terminal palettes, type,
 spacing, radius, elevation, motion, and breakpoints. A validation request for
 an unknown name returns `valid: false`; it does not search the filesystem or
 the network.
+
+Before you publish text for projectious.work, send the draft to `check_text`.
+It accepts up to 100,000 characters, stores nothing, and matches words, not
+meaning, so review each finding. The rules are on the
+[Terminology page](/docs/terminology/).
 
 ### Version behavior
 
@@ -128,8 +137,8 @@ versioned documentation site instead.
 ### Security boundary
 
 Every tool is annotated read-only, non-destructive, idempotent, and closed to
-the outside world. The server accepts resource IDs and token names—not paths or
-URLs. Its allowlist excludes internal process data, version-control metadata,
+the outside world. The server accepts resource IDs, token names, terms, and draft
+text, but no paths or URLs. Its allowlist excludes internal process data, version-control metadata,
 designer intake material, build caches, credentials, and maintainer
 operations. It rejects unknown versions, resources, kinds, and tokens, and it
 cannot modify the checkout.
