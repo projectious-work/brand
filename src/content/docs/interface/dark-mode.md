@@ -8,7 +8,8 @@ description: Light, navy dark, and deep dark from one semantic token contract.
 The core system supports three appearances. They are not separate palettes and
 they do not permit component-specific colour forks. The
 [App design system](/docs/app/) is not a fourth appearance: it is a separate
-system with one dark appearance, and a product uses either one or the other.
+system with its own light and dark values, and a product uses either one or the
+other.
 
 | Appearance | Selector | Page | Raised | Subtle | Border |
 |---|---|---|---|---|---|

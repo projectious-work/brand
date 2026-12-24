@@ -4,171 +4,176 @@
 # brand.yaml. It takes identity, typefaces and most colours from the core and
 # defines its own ground, tonal layers, type ramp and touch sizes.
 #
-# `from` names the value in brand.yaml that an entry must equal. An entry
-# without `from` belongs to the App system alone and says why in `note`.
+# Every colour has a light and a dark value. `from` names the value in brand.yaml
+# that an entry must equal. An entry without `from` belongs to the App system
+# alone and says why in `note`.
 # scripts/build_app_tokens.py writes the downloads from this file and checks
 # every reference and every contrast ratio.
 
 name: App
 prefix: --pja
-appearance: dark
+appearances: [light, dark]
 
 colors:
   - group: Ground and layers
-    note: Depth is tonal. Each layer is lighter than the one below it.
+    note: Depth is tonal and needs no borders. In light, cards are white on a grey-blue ground. In dark, each layer is lighter than the one below it.
     tokens:
       - name: ground
-        value: "#0c1420"
         use: Screen background, tab bar
-        note: Darker than deep dark, so three layers stay distinct above it
+        light: {value: "#f0f3f8", from: scales.midnight.light.2}
+        dark: {value: "#0c1420", note: "Darker than deep dark, so three layers stay distinct above it"}
       - name: inset
-        value: "#101b2b"
         use: Fields and notes, set into the ground
-        note: One small step above the ground
+        light: {value: "#f8f9fb", from: scales.midnight.light.1}
+        dark: {value: "#101b2b", note: "One small step above the ground"}
       - name: surface
-        value: "#142438"
-        from: scales.midnight.light.12
         use: Cards, rows, chips, choices
+        light: {value: "#ffffff", from: surfaces.surface.light}
+        dark: {value: "#142438", from: scales.midnight.light.12}
       - name: raised
-        value: "#1d3352"
-        from: scales.midnight.light.9
         use: Lead card, secondary button, menu, selected choice
+        light: {value: "#d3deec", from: scales.midnight.light.4}
+        dark: {value: "#1d3352", from: scales.midnight.light.9}
       - name: hairline
-        value: "rgba(138, 172, 200, 0.18)"
         use: Divider in plain lists, dashed frame of an empty state
-        note: midnight-dark-11 at 18 percent
+        light: {value: "rgba(20, 36, 56, 0.14)", note: "midnight-light-12 at 14 percent"}
+        dark: {value: "rgba(138, 172, 200, 0.18)", note: "midnight-dark-11 at 18 percent"}
       - name: field-border
-        value: "#546a82"
-        from: scales.slate.light.9
         use: Edge of text fields
+        light: {value: "#546a82", from: scales.slate.light.9}
+        dark: {value: "#546a82", from: scales.slate.light.9}
       - name: scrim-frame
-        value: "#070c14"
         use: Area around the app on a wide window
-        note: Below the ground, so the app column stands out
+        light: {value: "#e2e9f2", from: scales.midnight.light.3}
+        dark: {value: "#070c14", note: "Below the ground, so the app column stands out"}
 
   - group: Text
-    note: Four levels. Brightness carries importance before colour does.
+    note: Four levels. Strength carries importance before colour does.
     tokens:
       - name: text-strong
-        value: "#ffffff"
-        from: surfaces.surface.light
-        use: Title of an unread item, label on an accent fill
+        use: Title of an unread item
+        light: {value: "#142438", from: scales.midnight.light.12}
+        dark: {value: "#ffffff", from: surfaces.surface.light}
       - name: text
-        value: "#c5daf0"
-        from: scales.midnight.dark.12
         use: Headings, body, row titles
+        light: {value: "#1d3352", from: core.Primary}
+        dark: {value: "#c5daf0", from: scales.midnight.dark.12}
       - name: text-secondary
-        value: "#a3bfd8"
         use: Supporting text, title of a read item
-        note: Between midnight-dark-11 and 12, so read items step back but stay easy to read
+        light: {value: "#2b4d78", from: core.Primary Light}
+        dark: {value: "#a3bfd8", note: "Between midnight-dark-11 and 12, so read items step back but stay easy to read"}
       - name: text-muted
-        value: "#86a3c0"
         use: Time, source, captions, inactive tabs
-        note: The quietest level that still clears 4.5:1 on the raised layer
+        light: {value: "#4a5e74", from: scales.slate.light.10}
+        dark: {value: "#86a3c0", note: "The quietest level that still clears 4.5:1 on the raised layer"}
       - name: text-inverse
-        value: "#0c1420"
         use: Text on a selected chip and on a toast
-        note: Same value as the ground
+        light: {value: "#ffffff", from: surfaces.surface.light}
+        dark: {value: "#0c1420", note: "Same value as the ground"}
 
   - group: Accent
     note: Orange marks the main action and the current place, and nothing else.
     tokens:
       - name: accent
-        value: "#e05232"
-        from: core.Accent
         use: Selection outline, progress, current step, slider
+        light: {value: "#cc4528", from: core.Accent Solid}
+        dark: {value: "#e05232", from: core.Accent}
       - name: accent-fill
-        value: "#cc4528"
-        from: core.Accent Solid
         use: Fill of the primary button, with white text
+        light: {value: "#cc4528", from: core.Accent Solid}
+        dark: {value: "#cc4528", from: core.Accent Solid}
+      - name: on-accent
+        use: Label on the accent fill, thumb of a switch
+        light: {value: "#ffffff", from: surfaces.surface.light}
+        dark: {value: "#ffffff", from: surfaces.surface.light}
       - name: accent-text
-        value: "#f58a70"
         use: Text links, current tab, pressed icon
-        note: Brighter than orange-dark-11, which looks brown on this ground
+        light: {value: "#a03519", note: "Darker than orange-light-11, which falls below 4.5:1 on the raised layer"}
+        dark: {value: "#f58a70", note: "Brighter than orange-dark-11, which looks brown on this ground"}
       - name: accent-tint
-        value: "rgba(224, 82, 50, 0.18)"
         use: Fill of the New badge
-        note: The accent at 18 percent
+        light: {value: "rgba(224, 82, 50, 0.14)", note: "The core accent at 14 percent"}
+        dark: {value: "rgba(224, 82, 50, 0.18)", note: "The accent at 18 percent"}
 
   - group: Status
     note: A status always has a word or an icon beside its colour.
     tokens:
       - name: neutral-tint
-        value: "rgba(138, 172, 200, 0.16)"
         use: Fill of every badge except New and Urgent
-        note: midnight-dark-11 at 16 percent
+        light: {value: "rgba(58, 90, 130, 0.12)", note: "midnight-light-11 at 12 percent"}
+        dark: {value: "rgba(138, 172, 200, 0.16)", note: "midnight-dark-11 at 16 percent"}
       - name: success
-        value: "#6cc090"
-        from: semantic.Success.darkSolid
         use: Done, read, connected
+        light: {value: "#17734c", from: semantic.Success.lightOnTint}
+        dark: {value: "#6cc090", from: semantic.Success.darkSolid}
       - name: success-fill
-        value: "#3f8f63"
         use: Track of a switch that is on
-        note: Dark enough for the white thumb
+        light: {value: "#17945f", from: semantic.Success.lightSolid}
+        dark: {value: "#3f8f63", note: "Dark enough for the white thumb"}
       - name: warning
-        value: "#e0b461"
         use: In progress, waiting
-        note: Softer than the core gold, because it appears on many list items at once
+        light: {value: "#7d5a00", note: "A dark gold. The core warning text is closer to the accent and too light on a badge"}
+        dark: {value: "#e0b461", note: "Softer than the core gold, because it appears on many list items at once"}
       - name: danger
-        value: "#f08b80"
-        from: semantic.Danger.darkSolid
         use: Error text
+        light: {value: "#b3261e", from: semantic.Danger.lightOnTint}
+        dark: {value: "#f08b80", from: semantic.Danger.darkSolid}
       - name: danger-fill
-        value: "#5a2326"
         use: Urgent badge, destructive button
-        note: A quiet red, so it does not compete with the accent fill
+        light: {value: "#f9d2ce", note: "Stronger than the core danger tint, so Urgent stands out beside New"}
+        dark: {value: "#5a2326", note: "A quiet red, so it does not compete with the accent fill"}
       - name: on-danger-fill
-        value: "#ffd0cb"
         use: Text on the danger fill
-        note: Pair for danger-fill
+        light: {value: "#8c1d17", note: "Pair for danger-fill"}
+        dark: {value: "#ffd0cb", note: "Pair for danger-fill"}
       - name: notice-fill
-        value: "#4a3a17"
         use: Banner for a state of the whole app, such as offline
-        note: Gold, dark enough to sit above every screen
+        light: {value: "#ffe3a8", note: "Light gold, clearly different from ground and cards"}
+        dark: {value: "#4a3a17", note: "Gold, dark enough to sit above every screen"}
       - name: on-notice-fill
-        value: "#ffe2a6"
         use: Text on the notice fill
-        note: Pair for notice-fill
+        light: {value: "#5c4200", note: "Pair for notice-fill"}
+        dark: {value: "#ffe2a6", note: "Pair for notice-fill"}
       - name: track
-        value: "#33465c"
         use: Switch that is off, remaining steps
-        note: Visible on the ground and on a surface
+        light: {value: "#7490b2", from: scales.midnight.light.8}
+        dark: {value: "#33465c", note: "Visible on the ground and on a surface"}
 
 # Ratios are WCAG 2.2, rounded down to two decimals. `over` is the layer below a
 # translucent background. 4.5 is the minimum for text, 3 for shapes and edges.
 contrast:
-  - {fg: text-strong, bg: surface, min: 4.5, ratio: 15.68}
-  - {fg: text-strong, bg: accent-fill, min: 4.5, ratio: 4.71}
-  - {fg: text, bg: ground, min: 4.5, ratio: 12.89}
-  - {fg: text, bg: surface, min: 4.5, ratio: 10.94}
-  - {fg: text, bg: raised, min: 4.5, ratio: 8.89}
-  - {fg: text-secondary, bg: ground, min: 4.5, ratio: 9.67}
-  - {fg: text-secondary, bg: surface, min: 4.5, ratio: 8.21}
-  - {fg: text-secondary, bg: inset, min: 4.5, ratio: 9.06}
-  - {fg: text-muted, bg: ground, min: 4.5, ratio: 7.05}
-  - {fg: text-muted, bg: surface, min: 4.5, ratio: 5.98}
-  - {fg: text-muted, bg: raised, min: 4.5, ratio: 4.86}
-  - {fg: text-muted, bg: inset, min: 4.5, ratio: 6.60}
-  - {fg: text-inverse, bg: text, min: 4.5, ratio: 12.89}
-  - {fg: accent-text, bg: ground, min: 4.5, ratio: 7.70}
-  - {fg: accent-text, bg: surface, min: 4.5, ratio: 6.53}
-  - {fg: accent-text, bg: raised, min: 4.5, ratio: 5.31}
-  - {fg: accent-text, bg: accent-tint, over: surface, min: 4.5, ratio: 5.49}
-  - {fg: text-secondary, bg: neutral-tint, over: surface, min: 4.5, ratio: 6.11}
-  - {fg: text, bg: neutral-tint, over: raised, min: 4.5, ratio: 6.69}
-  - {fg: success, bg: neutral-tint, over: surface, min: 4.5, ratio: 5.32}
-  - {fg: warning, bg: neutral-tint, over: surface, min: 4.5, ratio: 6.04}
-  - {fg: danger, bg: ground, min: 4.5, ratio: 7.66}
-  - {fg: danger, bg: surface, min: 4.5, ratio: 6.50}
-  - {fg: on-danger-fill, bg: danger-fill, min: 4.5, ratio: 8.88}
-  - {fg: on-notice-fill, bg: notice-fill, min: 4.5, ratio: 8.73}
-  - {fg: accent, bg: ground, min: 3, ratio: 4.77}
-  - {fg: accent, bg: raised, min: 3, ratio: 3.29}
-  - {fg: accent-fill, bg: ground, min: 3, ratio: 3.91}
-  - {fg: field-border, bg: ground, min: 3, ratio: 3.30}
-  - {fg: field-border, bg: inset, min: 3, ratio: 3.09}
-  - {fg: text-strong, bg: success-fill, min: 3, ratio: 3.94}
-  - {fg: text-strong, bg: track, min: 3, ratio: 9.67}
+  - {fg: text-strong, bg: surface, min: 4.5, light: 15.68, dark: 15.68}
+  - {fg: on-accent, bg: accent-fill, min: 4.5, light: 4.71, dark: 4.71}
+  - {fg: text, bg: ground, min: 4.5, light: 11.45, dark: 12.89}
+  - {fg: text, bg: surface, min: 4.5, light: 12.74, dark: 10.94}
+  - {fg: text, bg: raised, min: 4.5, light: 9.36, dark: 8.89}
+  - {fg: text-secondary, bg: ground, min: 4.5, light: 7.75, dark: 9.67}
+  - {fg: text-secondary, bg: surface, min: 4.5, light: 8.62, dark: 8.21}
+  - {fg: text-secondary, bg: inset, min: 4.5, light: 8.18, dark: 9.06}
+  - {fg: text-muted, bg: ground, min: 4.5, light: 6.00, dark: 7.05}
+  - {fg: text-muted, bg: surface, min: 4.5, light: 6.67, dark: 5.98}
+  - {fg: text-muted, bg: raised, min: 4.5, light: 4.90, dark: 4.86}
+  - {fg: text-muted, bg: inset, min: 4.5, light: 6.33, dark: 6.60}
+  - {fg: text-inverse, bg: text, min: 4.5, light: 12.74, dark: 12.89}
+  - {fg: accent-text, bg: ground, min: 4.5, light: 6.25, dark: 7.70}
+  - {fg: accent-text, bg: surface, min: 4.5, light: 6.95, dark: 6.53}
+  - {fg: accent-text, bg: raised, min: 4.5, light: 5.11, dark: 5.31}
+  - {fg: accent-text, bg: accent-tint, over: surface, min: 4.5, light: 5.83, dark: 5.49}
+  - {fg: text-secondary, bg: neutral-tint, over: surface, min: 4.5, light: 7.21, dark: 6.11}
+  - {fg: text, bg: neutral-tint, over: raised, min: 4.5, light: 7.99, dark: 6.69}
+  - {fg: success, bg: neutral-tint, over: surface, min: 4.5, light: 4.89, dark: 5.32}
+  - {fg: warning, bg: neutral-tint, over: surface, min: 4.5, light: 5.27, dark: 6.04}
+  - {fg: danger, bg: ground, min: 4.5, light: 5.87, dark: 7.66}
+  - {fg: danger, bg: surface, min: 4.5, light: 6.53, dark: 6.50}
+  - {fg: on-danger-fill, bg: danger-fill, min: 4.5, light: 6.57, dark: 8.88}
+  - {fg: on-notice-fill, bg: notice-fill, min: 4.5, light: 7.52, dark: 8.73}
+  - {fg: accent, bg: ground, min: 3, light: 4.24, dark: 4.77}
+  - {fg: accent, bg: raised, min: 3, light: 3.46, dark: 3.29}
+  - {fg: accent-fill, bg: ground, min: 3, light: 4.24, dark: 3.91}
+  - {fg: field-border, bg: ground, min: 3, light: 5.02, dark: 3.30}
+  - {fg: field-border, bg: inset, min: 3, light: 5.30, dark: 3.09}
+  - {fg: on-accent, bg: success-fill, min: 3, light: 3.86, dark: 3.94}
+  - {fg: on-accent, bg: track, min: 3, light: 3.29, dark: 9.67}
 
 type:
   - {name: display, size: 27, weight: 800, lh: "1.2", font: heading, use: One statement on a welcome or setup screen}
@@ -213,4 +218,4 @@ motion:
   - {name: move, value: 200ms, from: motion.standard, use: "Switch thumb, menu, toast"}
 
 shadow:
-  - {name: menu, value: "0 8px 24px rgba(0, 0, 0, 0.5)", use: "Menus. Nothing else casts a shadow"}
+  - {name: menu, value: "0 8px 24px light-dark(rgba(20, 36, 56, 0.22), rgba(0, 0, 0, 0.5))", use: "Menus. Nothing else casts a shadow"}

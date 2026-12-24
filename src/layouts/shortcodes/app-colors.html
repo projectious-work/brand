@@ -6,13 +6,16 @@
 {{- range $found }}
 <p>{{ .note }}</p>
 <div class="tablewrap" tabindex="0" role="region" aria-label="{{ .group }}"><table class="pj-app-table">
-  <thead><tr><th>Token and value</th><th>Use</th><th>Origin</th></tr></thead>
+  <thead><tr><th>Token and use</th><th>Light</th><th>Dark</th></tr></thead>
   <tbody>
   {{- range .tokens }}
+  {{- $token := . }}
   <tr>
-    <td><span class="pj-app-chip" style="--chip:{{ .value | safeCSS }}" aria-hidden="true"></span><code>{{ $prefix }}-color-{{ .name }}</code><br><code class="pj-app-table__value">{{ .value }}</code></td>
-    <td>{{ .use }}</td>
-    <td>{{ with .from }}Core <code>{{ . }}</code>{{ else }}App only. {{ .note }}{{ end }}</td>
+    <td><code>{{ $prefix }}-color-{{ .name }}</code><br>{{ .use }}</td>
+    {{- range slice "light" "dark" }}
+    {{- $side := index $token . }}
+    <td><span class="pj-app-chip pj-app-chip--{{ . }}" style="--chip:{{ $side.value | safeCSS }}" aria-hidden="true"></span><code>{{ $side.value }}</code><br><span class="pj-app-table__origin">{{ with $side.from }}Core <code>{{ . }}</code>{{ else }}App only. {{ $side.note }}{{ end }}</span></td>
+    {{- end }}
   </tr>
   {{- end }}
   </tbody>

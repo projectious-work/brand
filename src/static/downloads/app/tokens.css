@@ -3,32 +3,33 @@
    Do not edit by hand: change app.yaml and run the script again.
 */
 :root {
-  --pja-color-ground: #0c1420;   /* Screen background, tab bar */
-  --pja-color-inset: #101b2b;   /* Fields and notes, set into the ground */
-  --pja-color-surface: #142438;   /* Cards, rows, chips, choices */
-  --pja-color-raised: #1d3352;   /* Lead card, secondary button, menu, selected choice */
-  --pja-color-hairline: rgba(138, 172, 200, 0.18);   /* Divider in plain lists, dashed frame of an empty state */
+  --pja-color-ground: light-dark(#f0f3f8, #0c1420);   /* Screen background, tab bar */
+  --pja-color-inset: light-dark(#f8f9fb, #101b2b);   /* Fields and notes, set into the ground */
+  --pja-color-surface: light-dark(#ffffff, #142438);   /* Cards, rows, chips, choices */
+  --pja-color-raised: light-dark(#d3deec, #1d3352);   /* Lead card, secondary button, menu, selected choice */
+  --pja-color-hairline: light-dark(rgba(20, 36, 56, 0.14), rgba(138, 172, 200, 0.18));   /* Divider in plain lists, dashed frame of an empty state */
   --pja-color-field-border: #546a82;   /* Edge of text fields */
-  --pja-color-scrim-frame: #070c14;   /* Area around the app on a wide window */
-  --pja-color-text-strong: #ffffff;   /* Title of an unread item, label on an accent fill */
-  --pja-color-text: #c5daf0;   /* Headings, body, row titles */
-  --pja-color-text-secondary: #a3bfd8;   /* Supporting text, title of a read item */
-  --pja-color-text-muted: #86a3c0;   /* Time, source, captions, inactive tabs */
-  --pja-color-text-inverse: #0c1420;   /* Text on a selected chip and on a toast */
-  --pja-color-accent: #e05232;   /* Selection outline, progress, current step, slider */
+  --pja-color-scrim-frame: light-dark(#e2e9f2, #070c14);   /* Area around the app on a wide window */
+  --pja-color-text-strong: light-dark(#142438, #ffffff);   /* Title of an unread item */
+  --pja-color-text: light-dark(#1d3352, #c5daf0);   /* Headings, body, row titles */
+  --pja-color-text-secondary: light-dark(#2b4d78, #a3bfd8);   /* Supporting text, title of a read item */
+  --pja-color-text-muted: light-dark(#4a5e74, #86a3c0);   /* Time, source, captions, inactive tabs */
+  --pja-color-text-inverse: light-dark(#ffffff, #0c1420);   /* Text on a selected chip and on a toast */
+  --pja-color-accent: light-dark(#cc4528, #e05232);   /* Selection outline, progress, current step, slider */
   --pja-color-accent-fill: #cc4528;   /* Fill of the primary button, with white text */
-  --pja-color-accent-text: #f58a70;   /* Text links, current tab, pressed icon */
-  --pja-color-accent-tint: rgba(224, 82, 50, 0.18);   /* Fill of the New badge */
-  --pja-color-neutral-tint: rgba(138, 172, 200, 0.16);   /* Fill of every badge except New and Urgent */
-  --pja-color-success: #6cc090;   /* Done, read, connected */
-  --pja-color-success-fill: #3f8f63;   /* Track of a switch that is on */
-  --pja-color-warning: #e0b461;   /* In progress, waiting */
-  --pja-color-danger: #f08b80;   /* Error text */
-  --pja-color-danger-fill: #5a2326;   /* Urgent badge, destructive button */
-  --pja-color-on-danger-fill: #ffd0cb;   /* Text on the danger fill */
-  --pja-color-notice-fill: #4a3a17;   /* Banner for a state of the whole app, such as offline */
-  --pja-color-on-notice-fill: #ffe2a6;   /* Text on the notice fill */
-  --pja-color-track: #33465c;   /* Switch that is off, remaining steps */
+  --pja-color-on-accent: #ffffff;   /* Label on the accent fill, thumb of a switch */
+  --pja-color-accent-text: light-dark(#a03519, #f58a70);   /* Text links, current tab, pressed icon */
+  --pja-color-accent-tint: light-dark(rgba(224, 82, 50, 0.14), rgba(224, 82, 50, 0.18));   /* Fill of the New badge */
+  --pja-color-neutral-tint: light-dark(rgba(58, 90, 130, 0.12), rgba(138, 172, 200, 0.16));   /* Fill of every badge except New and Urgent */
+  --pja-color-success: light-dark(#17734c, #6cc090);   /* Done, read, connected */
+  --pja-color-success-fill: light-dark(#17945f, #3f8f63);   /* Track of a switch that is on */
+  --pja-color-warning: light-dark(#7d5a00, #e0b461);   /* In progress, waiting */
+  --pja-color-danger: light-dark(#b3261e, #f08b80);   /* Error text */
+  --pja-color-danger-fill: light-dark(#f9d2ce, #5a2326);   /* Urgent badge, destructive button */
+  --pja-color-on-danger-fill: light-dark(#8c1d17, #ffd0cb);   /* Text on the danger fill */
+  --pja-color-notice-fill: light-dark(#ffe3a8, #4a3a17);   /* Banner for a state of the whole app, such as offline */
+  --pja-color-on-notice-fill: light-dark(#5c4200, #ffe2a6);   /* Text on the notice fill */
+  --pja-color-track: light-dark(#7490b2, #33465c);   /* Switch that is off, remaining steps */
   --pja-font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;   /* Typeface for heading text */
   --pja-font-body: 'Source Sans 3', system-ui, sans-serif;   /* Typeface for body text */
   --pja-type-display-size: 1.6875rem;   /* One statement on a welcome or setup screen */
@@ -79,5 +80,5 @@
   --pja-size-reading: 680px;   /* Widest text and form column in the desktop layout */
   --pja-motion-quick: 100ms;   /* Colour of a pressed control */
   --pja-motion-move: 200ms;   /* Switch thumb, menu, toast */
-  --pja-shadow-menu: 0 8px 24px rgba(0, 0, 0, 0.5);   /* Menus. Nothing else casts a shadow */
+  --pja-shadow-menu: 0 8px 24px light-dark(rgba(20, 36, 56, 0.22), rgba(0, 0, 0, 0.5));   /* Menus. Nothing else casts a shadow */
 }

@@ -25,9 +25,11 @@ documentation are not.
   products. It comes with its own documentation section, tokens as CSS and
   JSON, ready-made CSS components, and entries in the brand manifest and the
   MCP server. An adaptive layout with a sidebar and a detail view covers
-  desktop windows. The core system is unchanged.
+  desktop windows. Every colour has a light and a dark value, and the app
+  follows the device or `data-theme`. The core system is unchanged.
 - `scripts/build_app_tokens.py`, part of `scripts/verify.sh`. It checks the
-  shared colours against `brand.yaml` and measures every App contrast pair.
+  shared colours against `brand.yaml` and measures every App contrast pair in
+  light and dark.
 - Terminology: preferred terms, banned terms with reasons, and a glossary. They
   are on the Terminology page, in the `terminology` block of
   `src/data/brand.yaml`, and in the brand manifest. The MCP server adds

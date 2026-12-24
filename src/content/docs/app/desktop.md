@@ -10,11 +10,12 @@ colours, components, and sizes. Only the arrangement changes: the tab bar turns
 into a sidebar, and a list stays visible beside the open item.
 
 The screens below are built from the same components as the phone screens. They
-are laid out at 1440 × 900 px and shown at half size.
+are laid out at 1440 × 900 px and shown at half size. The first two appear in
+light and dark, the others follow the appearance of this site.
 
 ## Start
 
-{{< app-desktop label="Start: summary and new items on the left, the day on the right" tab="today" >}}
+{{< app-desktop label="Start: summary and new items on the left, the day on the right" tab="today" both="true" >}}
 <div class="pja-view">
 <div class="pja-head"><div class="pja-head__line"><div class="pja-title">Good morning</div><div class="pja-actions"><button class="pja-btn pja-btn--secondary" type="button">{{< app-icon "send" >}} Request</button><button class="pja-btn pja-btn--secondary" type="button">{{< app-icon "plus" >}} New run</button></div></div><p class="pja-sub">2 new · 1 in progress</p></div>
 <div class="pja-cols"><div>
@@ -40,7 +41,7 @@ short rows only.
 
 ## List and detail
 
-{{< app-desktop label="Runs: the list stays open beside the selected item" tab="runs" mini="true" >}}
+{{< app-desktop label="Runs: the list stays open beside the selected item" tab="runs" mini="true" both="true" >}}
 <div class="pja-view pja-list">
 <div class="pja-head"><div class="pja-head__line"><div class="pja-title">Runs</div><button class="pja-icon-btn" type="button" aria-label="New run">{{< app-icon "plus" >}}</button></div><p class="pja-sub">5 today · 2 new</p></div>
 <div class="pja-chips"><button class="pja-chip" type="button" aria-pressed="true">All</button><button class="pja-chip" type="button" aria-pressed="false">Running</button><button class="pja-chip" type="button" aria-pressed="false">Failed</button></div>

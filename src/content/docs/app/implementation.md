@@ -32,20 +32,40 @@ installed together.
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0c1420">
+  <meta name="theme-color" content="#f0f3f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1420" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="components.css">
-  <style>body { margin: 0; background: var(--pja-color-scrim-frame); }</style>
 </head>
-<body>
+<body class="pja-page">
   <div class="pja pja--screen">…</div>
 </body>
 </html>
 ```
 
 `viewport-fit=cover` lets the bars reach the edges of the display. Do not switch
-off zoom in the viewport tag.
+off zoom in the viewport tag. `pja-page` colours the area around the app on a
+wide window.
+
+### Light and dark
+
+Without further markup, the app follows the device. To offer a switch, set
+`data-theme` on the `html` element, the same attribute that the core system uses:
+
+| Setting in the app | Markup |
+|---|---|
+| Follow the device | No attribute |
+| Light | `<html data-theme="light">` |
+| Dark | `<html data-theme="dark">` |
+
+Offer all three, with "Follow the device" as the default. Set the attribute
+before the first paint, and update `theme-color` together with it. If your
+product shows logos or pictures, supply a version for each appearance.
+
+The colour tokens use the CSS function `light-dark()`. It needs Chrome 123,
+Safari 17.5, or Firefox 120, all from 2024 or earlier. If you support older web
+views, generate two sets of values from `tokens.json`.
 
 ## Native apps
 
@@ -54,9 +74,9 @@ values by hand. Each colour entry looks like this:
 
 ```json
 "surface": {
-  "value": "#142438",
-  "comment": "Cards, rows, chips, choices",
-  "brand": "scales.midnight.light.12"
+  "light": { "value": "#ffffff", "brand": "surfaces.surface.light" },
+  "dark": { "value": "#142438", "brand": "scales.midnight.light.12" },
+  "comment": "Cards, rows, chips, choices"
 }
 ```
 
@@ -65,7 +85,8 @@ values by hand. Each colour entry looks like this:
 - Type sizes are numbers in `pt` or `sp`. Connect them to the dynamic text
   setting of the platform.
 - Pixel values are `pt` on iOS and `dp` on Android.
-- Set the app to its dark appearance, so system dialogs and keyboards match.
+- Create one colour set with a light and a dark variant (asset catalog on iOS,
+  `values-night` on Android), so system dialogs and keyboards match.
 
 ## Own components
 
@@ -109,12 +130,14 @@ These points changed when it became a standard:
 | Chips, text links | 40 and 32 px | 44 px | Smallest touch area of the brand |
 | Current tab | Colour only | Colour, bar, and weight | Visible without colour |
 | Small text | 12.5 and 13.5 px | 13 px | One size instead of two |
+| Appearance | Dark | Light and dark | The light values are new and come mostly from the core system |
 
 ## Review list
 
 - [ ] The screen has one title and at most one filled accent button.
 - [ ] Every status can be read without colour.
 - [ ] Every control is at least 44 px high and has a name for screen readers.
+- [ ] The screen has been checked in light and in dark.
 - [ ] The focus ring is visible with a keyboard.
 - [ ] Nothing is cut off at 200 percent text size and at 320 px width, except
       the mini bar.

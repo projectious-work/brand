@@ -6,8 +6,8 @@ description: Colours, measured contrast, type, spacing, shape, and motion of the
 ---
 
 The tables on this page are rendered from `src/data/app.yaml`, the same file
-that produces the downloads. The *Origin* column shows which colours come from
-the core system and which exist only here.
+that produces the downloads. Every colour has a light and a dark value. Below
+each value you see whether it comes from the core system or exists only here.
 
 ## Colour
 
@@ -15,8 +15,8 @@ the core system and which exist only here.
 
 {{< app-colors "Ground and layers" >}}
 
-{{< app-demo label="Three layers without borders" >}}
-<div style="padding:16px;background:var(--pja-color-ground)"><span class="pja-caption">Ground</span><div style="margin-top:8px;padding:16px;border-radius:12px;background:var(--pja-color-surface)"><span class="pja-caption">Surface</span><div style="margin-top:8px;padding:16px;border-radius:10px;background:var(--pja-color-raised)"><span class="pja-caption">Raised</span></div></div></div>
+{{< app-demo label="Three layers without borders, light and dark" >}}
+<div style="display:grid;gap:12px"><div class="pja" data-theme="light" style="padding:16px;border-radius:12px"><span class="pja-caption">Ground, light</span><div style="margin-top:8px;padding:16px;border-radius:12px;background:var(--pja-color-surface)"><span class="pja-caption">Surface</span><div style="margin-top:8px;padding:16px;border-radius:10px;background:var(--pja-color-raised)"><span class="pja-caption">Raised</span></div></div></div><div class="pja" data-theme="dark" style="padding:16px;border-radius:12px"><span class="pja-caption">Ground, dark</span><div style="margin-top:8px;padding:16px;border-radius:12px;background:var(--pja-color-surface)"><span class="pja-caption">Surface</span><div style="margin-top:8px;padding:16px;border-radius:10px;background:var(--pja-color-raised)"><span class="pja-caption">Raised</span></div></div></div></div>
 {{< /app-demo >}}
 
 ### Text
@@ -45,8 +45,8 @@ badges on the raised layer. Success text falls below 4.5:1 there.
 ## Contrast
 
 Text needs at least 4.5:1, and the shapes and edges of controls need 3:1. The
-token script calculates every pair below again on each run and fails if one is
-too low.
+token script calculates every pair below again on each run, for both
+appearances, and fails if one is too low.
 
 {{< app-contrast >}}
 
@@ -61,7 +61,7 @@ has set. Native apps map them to the scalable text styles of the platform.
 
 {{< app-values "type" >}}
 
-Read and unread differ in weight and brightness, not in size. Use
+Read and unread differ in weight and colour strength, not in size. Use
 `text-strong` at weight 800 for unread titles, and `text-secondary` at 600 for
 read ones.
 

@@ -20,6 +20,28 @@ in place.
 centred column of at most 402 px. To use the whole window instead, see
 [Desktop screens](/docs/app/desktop/). The bars respect the safe areas of the device.
 
+## Detail
+
+{{< app-screens >}}
+{{< app-screen "Detail screen" both >}}
+<div class="pja-bar"><button class="pja-btn pja-btn--ghost" type="button">{{< app-icon "chevron-left" >}} Back</button><span style="flex:1"></span><button class="pja-icon-btn" type="button" aria-label="Bookmark" aria-pressed="true">{{< app-icon "bookmark" >}}</button><button class="pja-icon-btn" type="button" aria-label="Notify me" aria-pressed="false">{{< app-icon "bell" >}}</button></div>
+<div class="pja-view">
+  <div class="pja-card__meta"><span class="pja-badge pja-badge--urgent">Urgent</span><time>8:42</time></div>
+  <div class="pja-head"><div class="pja-title">Approve release to production</div><p class="pja-sub">Platform team · Release</p></div>
+  <p class="pja-lead">All checks passed. One approval is missing before the noon window.</p>
+  <div class="pja-section"><div class="pja-heading">What changes</div></div>
+  <p class="pja-text">Two services move to the new queue. Customers will not notice an interruption.</p>
+  <div class="pja-section"><div class="pja-heading">Attachment</div></div>
+  <button class="pja-row" type="button">{{< app-icon "paperclip" >}}<span class="pja-row__body"><span class="pja-row__title">Release notes.pdf</span><span class="pja-caption">Open document</span></span>{{< app-icon "chevron-right" >}}</button>
+  <button class="pja-btn pja-btn--secondary pja-btn--block" type="button">Ask a question</button>
+  <button class="pja-btn pja-btn--block" type="button">{{< app-icon "check" >}} Approve release</button>
+</div>
+{{< /app-screen >}}
+{{< /app-screens >}}
+
+A **detail** screen repeats the badge and the title of the card, then gives the
+reason in one lead paragraph. The filled accent button comes last.
+
 ## Setup and settings
 
 {{< app-screens >}}

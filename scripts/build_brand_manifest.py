@@ -205,7 +205,7 @@ for name, value, role in app_rows(app):
     tokens[f"{app['prefix']}-{name}"] = {
         "value": value,
         "role": role,
-        "appearance": "App design system, dark",
+        "appearance": "App design system, light and dark",
     }
 
 manifest = {

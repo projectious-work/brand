@@ -1,11 +1,21 @@
 /* projectious.work App design system components
-   Needs tokens.css. Everything applies only inside an element with class "pja".
+   Needs tokens.css. Everything applies only inside an element with class "pja",
+   plus the optional class "pja-page" for the page around it.
    Licence: MIT. Guidance: https://projectious-work.github.io/brand/docs/app/ */
+
+/* Appearance --------------------------------------------------------------
+   Follows the device. data-theme="light" or "dark" on the app or on any parent
+   sets it. The color tokens read color-scheme through light-dark(). */
+.pja, .pja-page { color-scheme: light dark; }
+[data-theme="light"] :is(.pja, .pja-page) { color-scheme: light; }
+[data-theme="dark"] :is(.pja, .pja-page) { color-scheme: dark; }
+:is(.pja, .pja-page)[data-theme="light"] { color-scheme: light; }
+:is(.pja, .pja-page)[data-theme="dark"] { color-scheme: dark; }
+.pja-page { margin: 0; background: var(--pja-color-scrim-frame); }
 
 /* Root ------------------------------------------------------------------- */
 .pja {
   box-sizing: border-box;
-  color-scheme: dark;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -84,7 +94,7 @@
   padding: var(--pja-space-2) var(--pja-space-4);
   border-radius: var(--pja-radius-control);
   background: var(--pja-color-accent-fill);
-  color: var(--pja-color-text-strong);
+  color: var(--pja-color-on-accent);
   font: 700 var(--pja-type-callout-size) / var(--pja-type-callout-lh) var(--pja-font-heading);
   text-align: center;
   text-decoration: none;
@@ -117,7 +127,7 @@
   padding: 0;
   border-radius: var(--pja-radius-full);
   background: var(--pja-color-accent-fill);
-  color: var(--pja-color-text-strong);
+  color: var(--pja-color-on-accent);
 }
 .pja .pja-round-btn svg { width: 28px; height: 28px; fill: currentColor; }
 .pja .pja-link {
@@ -249,7 +259,7 @@
   width: 22px;
   height: 22px;
   border-radius: var(--pja-radius-full);
-  background: var(--pja-color-text-strong);
+  background: var(--pja-color-on-accent);
   transition: transform var(--pja-motion-move);
 }
 .pja [aria-checked="true"] > .pja-switch { background: var(--pja-color-success-fill); }
