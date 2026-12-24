@@ -48,6 +48,10 @@ documentation are not.
 - The documented contrast of the strong focus ring. It is 12.10:1 on the light
   page background, not 8.59:1, and the ring colour changes in the dark
   appearances.
+- The Do and Don't boxes have their styles back.
+- The home title fits on a 320px screen.
+- `scripts/sync-release-menus.mjs` finds the release menu by its links, because
+  theme versions from v0.3.4 on changed its label.
 
 ### Removed
 
