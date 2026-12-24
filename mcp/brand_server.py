@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
@@ -17,6 +18,8 @@ MANIFEST_PATH = ROOT / "src/static/downloads/brand-manifest.json"
 MANIFEST = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
 VERSION = MANIFEST["version"]
 RESOURCES = {item["id"]: item for item in MANIFEST["resources"]}
+TERMINOLOGY = MANIFEST["terminology"]
+MAX_TEXT_LENGTH = 100_000
 READ_ONLY = ToolAnnotations(
     readOnlyHint=True,
     destructiveHint=False,
@@ -29,6 +32,51 @@ server = FastMCP("projectious-work-brand")
 def _require_version(version: str) -> None:
     if version != VERSION:
         raise ValueError(f"unknown brand version: {version}")
+
+
+def _term_rules() -> list[dict]:
+    """Flatten the contract into one rule per term to look for."""
+    rules = [
+        {
+            "found": wrong,
+            "rule": "preferred",
+            "reason": item["reason"],
+            "instead": item["term"],
+            "caseSensitive": item.get("caseSensitive", False),
+        }
+        for item in TERMINOLOGY["preferred"]
+        for wrong in item["replaces"]
+    ]
+    rules += [
+        {
+            "found": wrong,
+            "rule": "banned",
+            "category": item["category"],
+            "reason": item["reason"],
+            "instead": item["instead"],
+            "caseSensitive": False,
+            **({"unless": item["unless"]} if "unless" in item else {}),
+        }
+        for item in TERMINOLOGY["banned"]
+        for wrong in [item["term"], *item["variants"]]
+    ]
+    # Longest first, so "Projectious.work" is not also reported as "Projectious".
+    return sorted(rules, key=lambda rule: -len(rule["found"]))
+
+
+TERM_RULES = [
+    (
+        # Any run of whitespace counts as a space, so a wrapped line still matches.
+        re.compile(
+            r"(?<![\w-])"
+            + r"\s+".join(re.escape(word) for word in rule["found"].split())
+            + r"(?![\w-])",
+            0 if rule.pop("caseSensitive") else re.IGNORECASE,
+        ),
+        rule,
+    )
+    for rule in _term_rules()
+]
 
 
 def _public_file(resource_id: str) -> Path:
@@ -118,6 +166,65 @@ def validate_token_reference(reference: str, version: str = VERSION) -> dict:
         "valid": token is not None,
         "value": token["value"] if token else None,
     }
+
+
+@server.tool(annotations=READ_ONLY)
+def lookup_term(term: str, version: str = VERSION) -> dict:
+    """Return the glossary entry and the writing rules for one term."""
+    _require_version(version)
+    wanted = term.strip().casefold()
+    definition = next(
+        (
+            item["definition"]
+            for item in TERMINOLOGY["glossary"]
+            if item["term"].casefold() == wanted
+        ),
+        None,
+    )
+    preferred = [
+        item
+        for item in TERMINOLOGY["preferred"]
+        if wanted in (word.casefold() for word in [item["term"], *item["replaces"]])
+    ]
+    banned = [
+        item
+        for item in TERMINOLOGY["banned"]
+        if wanted in (word.casefold() for word in [item["term"], *item["variants"]])
+    ]
+    return {
+        "term": term,
+        "version": version,
+        "known": bool(definition or preferred or banned),
+        "definition": definition,
+        "preferred": preferred,
+        "banned": banned,
+    }
+
+
+@server.tool(annotations=READ_ONLY)
+def check_text(text: str, version: str = VERSION) -> dict:
+    """Find replaced and banned terms in a draft. The text is not stored."""
+    _require_version(version)
+    if len(text) > MAX_TEXT_LENGTH:
+        raise ValueError(f"text is longer than {MAX_TEXT_LENGTH} characters")
+    findings: list[dict] = []
+    taken: list[tuple[int, int]] = []
+    for pattern, rule in TERM_RULES:
+        for match in pattern.finditer(text):
+            start, end = match.span()
+            if any(start < other_end and end > other for other, other_end in taken):
+                continue
+            taken.append((start, end))
+            findings.append(
+                {
+                    **rule,
+                    "found": match.group(0),
+                    "line": text.count("\n", 0, start) + 1,
+                    "column": start - (text.rfind("\n", 0, start) + 1) + 1,
+                }
+            )
+    findings.sort(key=lambda item: (item["line"], item["column"]))
+    return {"version": version, "clean": not findings, "findings": findings}
 
 
 if __name__ == "__main__":

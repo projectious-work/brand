@@ -16,7 +16,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SCALES = ("midnight", "orange", "slate")
-NAVY_MIDNIGHT = ("#132440", "#1a2b3e", "#20354d", "#263f5a", "#2e4b68")
+APPEARANCES = ("light", "navy", "deep")
 BANNER = (
     "projectious.work brand tokens",
     "",
@@ -34,6 +34,30 @@ def slug(value: str) -> str:
 def camel(value: str) -> str:
     words = re.sub(r"[^a-zA-Z0-9]+", " ", value).strip().split()
     return "" if not words else words[0].lower() + "".join(w.title() for w in words[1:])
+
+
+def ramp(scale: dict, appearance: str) -> list[str]:
+    """Return a scale's twelve steps for light, navy, or deep.
+
+    brand.yaml calls the deep ramp `dark`. Only midnight has its own navy ramp;
+    the other scales share the deep one.
+    """
+    if appearance == "light":
+        return scale["light"]
+    if appearance == "navy":
+        return scale.get("navy", scale["dark"])
+    return scale["dark"]
+
+
+def role_css(brand: dict, appearance: str) -> list[str]:
+    """Tag pairs and the strong focus ring for one appearance."""
+    lines = []
+    for item in brand["tags"]:
+        pair = item[appearance]
+        lines.append(f"  {item['bgToken']}: {pair['bg']};  {item['textToken']}: {pair['text']};   /* {pair['contrast']} */")
+    ring = brand["focusRing"]
+    lines.append(f"  {ring['token']}: {ring[appearance]['color']};   /* {ring[appearance]['contrast']} on --color-bg */")
+    return lines
 
 
 def css(brand: dict) -> str:
@@ -62,6 +86,11 @@ def css(brand: dict) -> str:
     for item in brand["surfaces"]:
         key = re.sub(r"^--color-", "", item["token"])
         lines.append(f"  --color-{key}-light: {item['light']};  --color-{key}-navy: {item['navy']};  --color-{key}-deep: {item['deep']};")
+    for item in brand["tags"]:
+        for token, field in ((item["bgToken"], "bg"), (item["textToken"], "text")):
+            lines.append("  " + "  ".join(f"{token}-{mode}: {item[mode][field]};" for mode in APPEARANCES))
+    ring_token = brand["focusRing"]["token"]
+    lines.append("  " + "  ".join(f"{ring_token}-{mode}: {brand['focusRing'][mode]['color']};" for mode in APPEARANCES))
     lines.extend(("", "  /* Semantic colours. `-fg` is the foreground for the matching tint,", "     where the solid value does not clear AA against it. */"))
     for item in brand["semantic"]:
         key = item["role"].lower()
@@ -70,6 +99,9 @@ def css(brand: dict) -> str:
     for item in brand["surfaces"]:
         note = f"   /* {item['contrast'].split(' / ')[0]} */" if item.get("contrast") else ""
         lines.append(f"  {item['token']}: {item['light']};{note}")
+    ring = brand["focusRing"]
+    lines.extend(("", "  /* Tag pairs and the strong focus ring */", *role_css(brand, "light")))
+    lines.append(f"  {ring['token']}-width: {ring['width']};  {ring['token']}-offset: {ring['offset']};")
     lines.extend(("", "  /* Typography */"))
     for font in brand["fonts"]:
         key = "heading" if "Jakarta" in font["family"] else "body" if "Source" in font["family"] else "code"
@@ -109,9 +141,7 @@ def css(brand: dict) -> str:
     dark: list[str] = []
     for name in SCALES:
         dark.append(f"  /* {brand['scales'][name]['name']} */")
-        values = list(brand["scales"][name]["dark"])
-        if name == "midnight":
-            values[:5] = NAVY_MIDNIGHT
+        values = ramp(brand["scales"][name], "navy")
         dark.extend(f"  --{name}-{i}: {value};" for i, value in enumerate(values, 1))
     dark.append("")
     for item in brand["semantic"]:
@@ -121,7 +151,8 @@ def css(brand: dict) -> str:
     for item in brand["surfaces"]:
         note = f"   /* {item['contrast'].split(' / ')[1]} */" if item.get("contrast") else ""
         dark.append(f"  {item['token']}: {item['navy']};{note}")
-    dark.extend(("  --surface-2: #20354d;", "  --border-strong: #4d7098;", "  --tag-bg: #20354d;"))
+    dark.extend(("  --surface-2: #20354d;", "  --border-strong: #4d7098;"))
+    dark.extend(role_css(brand, "navy"))
     for i, surface in enumerate(brand["elevationAppearances"]["navy"]["surfaces"]):
         dark.append(f"  --elevated-{i}: {surface};")
     for i, rim in enumerate(brand["elevationAppearances"]["navy"]["rims"][1:], 1):
@@ -129,7 +160,13 @@ def css(brand: dict) -> str:
     lines.extend(("", "/* Navy is the default dark appearance. Step 9 remains constant. */", "@media (prefers-color-scheme: dark) {", "  :root {"))
     lines.extend("  " + line if line else line for line in dark)
     deep_elevation = [f"  --elevated-{i}: {surface};" for i, surface in enumerate(brand["elevationAppearances"]["deep"]["surfaces"])]
-    lines.extend(("  }", "}", "", '[data-theme="dark"] {', *dark, "}", "", "/* Deep dark overrides exactly the low ramp and aliases derived from it. */", '[data-theme="dark"][data-surface="deep"] {', "  --midnight-1: #0e1720;", "  --midnight-2: #131e2b;", "  --midnight-3: #1a2b3e;", "  --midnight-4: #20354d;", "  --midnight-5: #263f5a;", "  --color-bg: #0e1720;", "  --color-surface: #131e2b;", "  --color-border: #263f5a;", "  --surface-2: #1a2b3e;", "  --border-strong: #3a5c7e;", "  --tag-bg: #1a2b3e;", *deep_elevation, "}", ""))
+    midnight = brand["scales"]["midnight"]
+    deep_ramp = [
+        f"  --midnight-{i}: {deep};"
+        for i, (deep, navy) in enumerate(zip(ramp(midnight, "deep"), ramp(midnight, "navy")), 1)
+        if deep != navy
+    ]
+    lines.extend(("  }", "}", "", '[data-theme="dark"] {', *dark, "}", "", "/* Deep dark overrides exactly the low ramp and aliases derived from it. */", '[data-theme="dark"][data-surface="deep"] {', *deep_ramp, "  --color-bg: #0e1720;", "  --color-surface: #131e2b;", "  --color-border: #263f5a;", "  --surface-2: #1a2b3e;", "  --border-strong: #3a5c7e;", *role_css(brand, "deep"), *deep_elevation, "}", ""))
     return "\n".join(lines)
 
 
@@ -138,23 +175,24 @@ def value(item, comment=None):
 
 
 def token_json(brand: dict) -> str:
-    out = {"$description": " ".join(filter(None, BANNER)), "color": {}, "scale": {}, "semantic": {}, "surface": {}, "font": {}, "type": {}, "spacing": {}, "radius": {}, "elevation": {}, "motion": {"duration": {}, "easing": {}}, "breakpoint": {}, "syntax": {"dark": {}, "light": {}}, "terminal": {"dark": {}, "light": {}}}
+    out = {"$description": " ".join(filter(None, BANNER)), "color": {}, "scale": {}, "semantic": {}, "surface": {}, "tag": {}, "focusRing": {}, "font": {}, "type": {}, "spacing": {}, "radius": {}, "elevation": {}, "motion": {"duration": {}, "easing": {}}, "breakpoint": {}, "syntax": {"dark": {}, "light": {}}, "terminal": {"dark": {}, "light": {}}}
     for item in brand["core"]:
         out["color"][camel(re.sub(r"^--color-", "", item["token"]))] = value(item["hex"], item["use"])
     for name in SCALES:
         scale = brand["scales"][name]
         out["scale"][name] = {"$description": scale["note"], "light": {}, "navy": {}, "deep": {}}
-        modes = {"light": scale["light"], "deep": scale["dark"], "navy": list(scale["dark"])}
-        if name == "midnight":
-            modes["navy"][:5] = NAVY_MIDNIGHT
-        for mode, values in modes.items():
-            for i, hex_value in enumerate(values, 1):
+        for mode in APPEARANCES:
+            for i, hex_value in enumerate(ramp(scale, mode), 1):
                 out["scale"][name][mode][str(i)] = value(hex_value, brand["stepRoles"][i - 1])
     for item in brand["semantic"]:
         dark_values = {"solid": value(item["darkSolid"]), "tint": value(item["darkTint"]), "onTint": value(item["darkSolid"], f"{item['darkContrast']} on the tint")}
         out["semantic"][item["role"].lower()] = {"$description": item["use"], "light": {"solid": value(item["lightSolid"]), "tint": value(item["lightTint"]), "onTint": value(item["lightOnTint"], f"{item['lightContrast']} on the tint")}, "navy": dark_values, "deep": dark_values}
     for item in brand["surfaces"]:
         out["surface"][camel(re.sub(r"^--color-", "", item["token"]))] = {"light": value(item["light"]), "navy": value(item["navy"]), "deep": value(item["deep"]), "$comment": f"{item['use']} — {item['contrast']}" if item.get("contrast") else item["use"]}
+    for item in brand["tags"]:
+        out["tag"][item["role"].lower()] = {"$description": item["use"], **{mode: {"bg": value(item[mode]["bg"]), "text": value(item[mode]["text"], f"{item[mode]['contrast']} on the tag background")} for mode in APPEARANCES}}
+    ring = brand["focusRing"]
+    out["focusRing"]["strong"] = {"$description": ring["use"], **{mode: value(ring[mode]["color"], f"{ring[mode]['step']}, {ring[mode]['contrast']} on the page background") for mode in APPEARANCES}, "width": value(ring["width"]), "offset": value(ring["offset"])}
     for font in brand["fonts"]:
         key = "heading" if "Jakarta" in font["family"] else "body" if "Source" in font["family"] else "code"
         out["font"][key] = value(f"'{font['family']}', {'monospace' if key == 'code' else 'sans-serif'}", f"{font['role']} — {font['license']}")
@@ -199,13 +237,17 @@ def tailwind(brand: dict) -> str:
         for item in (c for c in brand["core"] if alias in c["token"]):
             key = item["token"].replace(f"--color-{alias}", "").lstrip("-") or "DEFAULT"
             lines.append(f"          {key}: '{item['hex']}',   // {item['use']}")
-        navy = list(scale["dark"])
-        if name == "midnight": navy[:5] = NAVY_MIDNIGHT
+        navy = ramp(scale, "navy")
         lines.extend(("          " + row(scale["light"], 1, 6), "          " + row(scale["light"], 7, 12), "        },", f"        {name}Navy: {{", "          " + row(navy, 1, 6), "          " + row(navy, 7, 12), "        },", f"        {name}Deep: {{", "          " + row(scale["dark"], 1, 6), "          " + row(scale["dark"], 7, 12), "        },"))
     lines.append("        // Semantic. `fg` is the foreground for the matching `bg` tint.")
     for item in brand["semantic"]:
         key = item["role"].lower()
         lines.extend((f"        {key}: {{ DEFAULT: '{item['lightSolid']}', bg: '{item['lightTint']}', fg: '{item['lightOnTint']}' }},", f"        {key}Navy: {{ DEFAULT: '{item['darkSolid']}', bg: '{item['darkTint']}', fg: '{item['darkSolid']}' }},", f"        {key}Deep: {{ DEFAULT: '{item['darkSolid']}', bg: '{item['darkTint']}', fg: '{item['darkSolid']}' }},"))
+    lines.append("        // Tag pairs and the strong focus ring.")
+    for suffix, mode in (("", "light"), ("Navy", "navy"), ("Deep", "deep")):
+        neutral, accent = (next(t for t in brand["tags"] if t["role"] == role)[mode] for role in ("Neutral", "Accent"))
+        lines.append(f"        tag{suffix}: {{ DEFAULT: '{neutral['bg']}', fg: '{neutral['text']}', accent: '{accent['bg']}', 'accent-fg': '{accent['text']}' }},")
+        lines.append(f"        focusStrong{suffix}: '{brand['focusRing'][mode]['color']}',")
     terminal = brand["terminal"]
     lines.extend(("        // Terminal — one dark surface, sixteen ANSI slots plus chrome.", "        terminal: {", f"          surface: '{terminal['surface']}',"))
     for item in terminal["ansi"]: lines.append(f"          ansi{item['slot']}: '{item['normal']}', ansi{item['slot'] + 8}: '{item['bright']}',   // {item['name']}")
@@ -216,6 +258,8 @@ def tailwind(brand: dict) -> str:
         lines.append(f"        {key}: ['{font['family']}', '{'monospace' if key == 'mono' else 'sans-serif'}'],   // {font['role']}")
     lines.extend(("      },", "      fontSize: {"))
     for item in brand["type"]: lines.append(f"        {camel(item['style'])}: ['{item['size']}px', {{ lineHeight: '{item['lh']}', fontWeight: '{item['weight']}' }}],")
+    ring = brand["focusRing"]
+    lines.extend(("      },", "      outlineWidth: {", f"        focus: '{ring['width']}',", "      },", "      outlineOffset: {", f"        focus: '{ring['offset']}',"))
     lines.extend(("      },", "      spacing: {", "        " + ", ".join(f"{i}: '{v}px'" for i, v in enumerate(brand["spacing"]["steps"], 1)) + ",", "      },", "      borderRadius: {"))
     for item in brand["radius"]: lines.append(f"        {item['name']}: '{item['value']}',   // {item['use']}")
     lines.extend(("      },", "      boxShadow: {"))
