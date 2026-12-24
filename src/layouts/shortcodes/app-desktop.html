@@ -1,0 +1,35 @@
+{{- /* App screen at 1440 x 900, shown at half size. Named parameters:
+       label  caption
+       tab    current entry of the sidebar: today, runs, library or more
+       mini   "true" shows the running activity
+       both   "true" shows the screen in light and in dark. Without it, the
+              screen follows the appearance of the site.
+     Leave out tab for a screen without a sidebar. */ -}}
+{{- $tab := .Get "tab" -}}
+{{- $mini := .Get "mini" -}}
+{{- $label := .Get "label" -}}
+{{- $inner := .Inner -}}
+{{- range cond (eq (.Get "both") "true") (slice "light" "dark") (slice "") }}
+{{- $caption := cond (eq . "") $label (printf "%s (%s)" $label .) }}
+<figure class="pj-app-desktop">
+  <div class="pja pja--adaptive"{{ with . }} data-theme="{{ . }}"{{ end }} role="group" aria-label="{{ $caption }}" inert>
+  {{- if $tab }}
+    <div class="pja-shell">
+      <div class="pja-side">
+        <div class="pja-bar"><span class="pja-switcher">{{ partial "app-icon.html" "arrows-exchange" }} My projects</span></div>
+        <div class="pja-tabs">
+          {{- range slice (slice "today" "Today" "home") (slice "runs" "Runs" "activity") (slice "library" "Library" "bookmark") (slice "more" "More" "settings") }}
+          <span class="pja-tab"{{ if eq (index . 0) $tab }} aria-current="page"{{ end }}>{{ partial "app-icon.html" (index . 2) }} {{ index . 1 }}</span>
+          {{- end }}
+        </div>
+        {{- if $mini }}
+        <div class="pja-mini"><div class="pja-mini__body"><div class="pja-row__title">Uploading report</div><div class="pja-caption">3 of 8 MB</div><span class="pja-mini__progress" style="width:38%"></span></div><button class="pja-icon-btn" type="button" aria-label="Cancel upload">{{ partial "app-icon.html" "x" }}</button></div>
+        {{- end }}
+      </div>
+      {{ $inner | safeHTML }}
+    </div>
+  {{- else }}{{ $inner | safeHTML }}{{ end }}
+  </div>
+  <figcaption>{{ $caption }}</figcaption>
+</figure>
+{{- end }}

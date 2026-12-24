@@ -1,0 +1,9 @@
+{{- /* Bare Tabler outline SVG for App specimens, called with an icon name. The
+       size comes from the App components, so there is no .ico wrapper. */ -}}
+{{- $name := . -}}
+{{- with resources.Get (printf "icons/app/%s.svg" $name) -}}
+{{- $inner := .Content | replaceRE `(?s)^.*?<svg[^>]*>` "" | replaceRE `(?s)</svg>\s*$` "" -}}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ $inner | safeHTML }}</svg>
+{{- else -}}
+{{- errorf "app icon %q not found in assets/icons/app" $name -}}
+{{- end -}}

@@ -5,3 +5,9 @@
   <link rel="stylesheet" href="{{ $site.RelPermalink }}"
     integrity="{{ $site.Data.Integrity }}" crossorigin="anonymous">
 {{- end -}}
+{{- /* App design system pages show the published downloads themselves, so a
+       specimen cannot differ from what a consumer gets. */ -}}
+{{- if .Params.appSpecimens -}}
+  <link rel="stylesheet" href="{{ "downloads/app/tokens.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "downloads/app/components.css" | relURL }}">
+{{- end -}}

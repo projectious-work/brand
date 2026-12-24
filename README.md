@@ -77,6 +77,7 @@ service. The release dropdown in the top bar switches between versions.
 | [Foundations](https://projectious-work.github.io/brand/docs/foundations/) | Colour, typography, spacing, shape, motion |
 | [Logo](https://projectious-work.github.io/brand/docs/logo/) | Lockups, clear space, minimum sizes, file formats |
 | [Interface](https://projectious-work.github.io/brand/docs/interface/) | Components, code, appearances, icons, forms |
+| [App design system](https://projectious-work.github.io/brand/docs/app/) | A second system for mobile apps and touch-first products |
 | [Media](https://projectious-work.github.io/brand/docs/media/) | Motion, audio, video, photography, presentations |
 | [Collateral](https://projectious-work.github.io/brand/docs/collateral/) | Business card, email signature, social and OG |
 | [Governance](https://projectious-work.github.io/brand/docs/governance/) | Licensing, trademark, legal assessment, provenance |
@@ -91,6 +92,7 @@ src/                Normative brand contract and Hugo site
 ├── assets/scss/    Site-owned, data-driven design-system specimens
 ├── layouts/        Layouts and the specimen shortcodes
 ├── data/brand.yaml Authoritative structured values
+├── data/app.yaml   Structured values of the App design system
 ├── static/         Public assets and generated token downloads
 └── go.mod          Pinned projectious.work Hugo theme release
 

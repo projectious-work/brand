@@ -18,6 +18,9 @@ generator produces three public formats from it:
 - [Design-token JSON](/downloads/tokens/tokens.json)
 - [Tailwind configuration](/downloads/tokens/tailwind.config.js)
 
+The [App design system](/docs/app/) has its own token files, described under
+[Use it in a product](/docs/app/implementation/).
+
 Do not edit a download. Change the structured source, regenerate all formats,
 and run the drift check so consumers never receive three different systems.
 

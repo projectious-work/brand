@@ -16,6 +16,7 @@
 - [Foundations]({{ "docs/foundations/index.md" | absURL }})
 - [Logo]({{ "docs/logo/index.md" | absURL }})
 - [Interface]({{ "docs/interface/index.md" | absURL }})
+- [App design system for mobile apps]({{ "docs/app/index.md" | absURL }})
 - [Media]({{ "docs/media/index.md" | absURL }})
 - [Collateral]({{ "docs/collateral/index.md" | absURL }})
 
@@ -32,4 +33,7 @@
 - [CSS tokens]({{ "downloads/tokens/variables.css" | absURL }})
 - [JSON tokens]({{ "downloads/tokens/tokens.json" | absURL }})
 - [Tailwind tokens]({{ "downloads/tokens/tailwind.config.js" | absURL }})
+- [App JSON tokens]({{ "downloads/app/tokens.json" | absURL }})
+- [App CSS tokens]({{ "downloads/app/tokens.css" | absURL }})
+- [App CSS components]({{ "downloads/app/components.css" | absURL }})
 - [Public contract manifest]({{ "downloads/brand-manifest.json" | absURL }})

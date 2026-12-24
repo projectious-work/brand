@@ -1,0 +1,9 @@
+{{- /* Measured App contrast pairs, rendered from data/app.yaml. */ -}}
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table class="pj-app-table">
+  <thead><tr><th>Foreground</th><th>Background</th><th>Minimum</th><th>Light</th><th>Dark</th></tr></thead>
+  <tbody>
+  {{- range hugo.Data.app.contrast }}
+  <tr><td><code>{{ .fg }}</code></td><td><code>{{ .bg }}</code>{{ with .over }} over <code>{{ . }}</code>{{ end }}</td><td>{{ .min }}:1</td><td>{{ printf "%.2f" (float .light) }}:1</td><td>{{ printf "%.2f" (float .dark) }}:1</td></tr>
+  {{- end }}
+  </tbody>
+</table></div>

@@ -6,7 +6,9 @@ description: The four breakpoints, how the 12-column grid collapses, touch-targe
 ---
 
 The rest of the foundations describe values that do not change with viewport
-width. This page describes the four points at which the layout does.
+width. This page describes the four points at which the layout does. It covers
+websites and consoles on small displays. For a mobile app, see the
+[App design system](/docs/app/).
 
 ## Breakpoints
 

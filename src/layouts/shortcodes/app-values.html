@@ -1,0 +1,26 @@
+{{- /* One App measure group from data/app.yaml: {{< app-values "radius" >}}
+       Groups: type, spacing, radius, size, motion, shadow. */ -}}
+{{- $group := .Get 0 -}}
+{{- $prefix := hugo.Data.app.prefix -}}
+{{- $items := index hugo.Data.app $group -}}
+{{- if eq $group "type" }}
+<div class="pja pj-app-type">
+  {{- range $items }}
+  <div class="pj-app-type__row">
+    <span class="pja-caption">{{ .name }} · {{ .size }}/{{ .lh }} · {{ .weight }}</span>
+    {{- $type := printf "%s-type-%s" $prefix .name }}
+    <span style="{{ printf "font:var(%s-weight) var(%s-size)/var(%s-lh) var(%s-font-%s)" $type $type $type $prefix .font | safeCSS }}">{{ .use }}</span>
+  </div>
+  {{- end }}
+</div>
+{{- else }}
+{{- $name := cond (eq $group "spacing") "space" $group }}
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table class="pj-app-table">
+  <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+  <tbody>
+  {{- range $items }}
+  <tr><td><code>{{ $prefix }}-{{ $name }}-{{ .name }}</code></td><td>{{ .value }}{{ if eq $group "spacing" }}px{{ end }}</td><td>{{ .use }}</td></tr>
+  {{- end }}
+  </tbody>
+</table></div>
+{{- end }}

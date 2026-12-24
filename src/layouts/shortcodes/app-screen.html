@@ -1,0 +1,12 @@
+{{- /* One complete App screen in a phone frame: {{< app-screen "Today" >}}
+       It follows the appearance of the site. A second argument "both" shows it
+       in light and in dark instead. */ -}}
+{{- $label := .Get 0 -}}
+{{- $inner := .Inner -}}
+{{- range cond (eq (.Get 1) "both") (slice "light" "dark") (slice "") }}
+{{- $caption := cond (eq . "") $label (printf "%s, %s" $label .) }}
+<figure class="pj-app-screen">
+  <div class="pja"{{ with . }} data-theme="{{ . }}"{{ end }} role="group" aria-label="{{ $caption }}">{{ $inner | safeHTML }}</div>
+  <figcaption>{{ $caption }}</figcaption>
+</figure>
+{{- end }}
