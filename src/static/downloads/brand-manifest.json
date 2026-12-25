@@ -756,7 +756,7 @@
       "appearance": "navy"
     },
     "--color-success-navy-fg": {
-      "value": "#6cc090",
+      "value": "#7ec89d",
       "role": "A completed, evidenced check",
       "appearance": "navy"
     },
@@ -771,7 +771,7 @@
       "appearance": "deep"
     },
     "--color-success-deep-fg": {
-      "value": "#6cc090",
+      "value": "#7ec89d",
       "role": "A completed, evidenced check",
       "appearance": "deep"
     },
@@ -801,7 +801,7 @@
       "appearance": "navy"
     },
     "--color-warning-navy-fg": {
-      "value": "#eda44a",
+      "value": "#eeab57",
       "role": "A condition to assess. Gold, never the accent",
       "appearance": "navy"
     },
@@ -816,7 +816,7 @@
       "appearance": "deep"
     },
     "--color-warning-deep-fg": {
-      "value": "#eda44a",
+      "value": "#eeab57",
       "role": "A condition to assess. Gold, never the accent",
       "appearance": "deep"
     },
@@ -846,7 +846,7 @@
       "appearance": "navy"
     },
     "--color-danger-navy-fg": {
-      "value": "#f08b80",
+      "value": "#fba0a0",
       "role": "A failure needing a next action",
       "appearance": "navy"
     },
@@ -861,7 +861,7 @@
       "appearance": "deep"
     },
     "--color-danger-deep-fg": {
-      "value": "#f08b80",
+      "value": "#fba0a0",
       "role": "A failure needing a next action",
       "appearance": "deep"
     },
@@ -891,7 +891,7 @@
       "appearance": "navy"
     },
     "--color-info-navy-fg": {
-      "value": "#8aacc8",
+      "value": "#93bfe4",
       "role": "Neutral context, no judgement",
       "appearance": "navy"
     },
@@ -906,7 +906,7 @@
       "appearance": "deep"
     },
     "--color-info-deep-fg": {
-      "value": "#8aacc8",
+      "value": "#93bfe4",
       "role": "Neutral context, no judgement",
       "appearance": "deep"
     },
@@ -983,6 +983,36 @@
     "--color-text-muted-deep": {
       "value": "#acbac6",
       "role": "Captions and low-emphasis text",
+      "appearance": "deep"
+    },
+    "--color-text-link-light": {
+      "value": "#3a5a82",
+      "role": "Links in running text",
+      "appearance": "light"
+    },
+    "--color-text-link-navy": {
+      "value": "#93bfe4",
+      "role": "Links in running text",
+      "appearance": "navy"
+    },
+    "--color-text-link-deep": {
+      "value": "#93bfe4",
+      "role": "Links in running text",
+      "appearance": "deep"
+    },
+    "--color-text-accent-light": {
+      "value": "#c04424",
+      "role": "Accent text, such as an outline button or a current item",
+      "appearance": "light"
+    },
+    "--color-text-accent-navy": {
+      "value": "#fba37c",
+      "role": "Accent text, such as an outline button or a current item",
+      "appearance": "navy"
+    },
+    "--color-text-accent-deep": {
+      "value": "#fba37c",
+      "role": "Accent text, such as an outline button or a current item",
       "appearance": "deep"
     },
     "--color-border-light": {

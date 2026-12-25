@@ -39,27 +39,37 @@ for scale in ("midnight", "orange", "slate"):
     for index, value in enumerate(brand["scales"][scale]["dark"], 1):
         check(f"{scale}-dark-{index}", value, f"scales.{scale}.dark[{index}]")
 
+dark_text_names = {
+    "--color-text-secondary": "text-secondary-dark",
+    "--color-text-muted": "text-secondary-dark",
+    "--color-text-link": "text-link-dark",
+    "--color-text-accent": "text-accent-dark",
+}
 for item in brand["surfaces"]:
-    if item["token"] in {"--color-text-secondary", "--color-text-muted"}:
+    if name := dark_text_names.get(item["token"]):
         for appearance in ("navy", "deep"):
-            check(
-                "text-secondary-dark",
-                item[appearance],
-                f"surfaces.{item['token']}.{appearance}",
-            )
+            check(name, item[appearance], f"surfaces.{item['token']}.{appearance}")
 
 semantic_names = {
     "Success": {
         "lightSolid": "success",
         "lightOnTint": "success-fg",
         "darkSolid": "success-dark",
+        "darkOnTint": "success-fg-dark",
     },
     "Warning": {
         "lightSolid": "warning",
         "lightOnTint": "warning-fg",
         "darkSolid": "warning-dark",
+        "darkOnTint": "warning-fg-dark",
     },
-    "Danger": {"lightSolid": "danger", "darkSolid": "danger-dark"},
+    "Danger": {
+        "lightSolid": "danger",
+        "lightOnTint": "danger-fg",
+        "darkSolid": "danger-dark",
+        "darkOnTint": "danger-fg-dark",
+    },
+    "Info": {"darkOnTint": "text-link-dark"},
 }
 for item in brand["semantic"]:
     for field, name in semantic_names.get(item["role"], {}).items():
@@ -112,21 +122,37 @@ def check_contrast(
 surfaces = {item["token"]: item for item in brand["surfaces"]}
 page = surfaces["--color-bg"]
 
-# Text sits on cards, popovers, and dialogs as well as on the page.
-for token in ("--color-text-primary", "--color-text-secondary", "--color-text-muted"):
-    text = surfaces[token]
+
+def check_elevations(where: str, appearance: str, color: str) -> None:
+    """Text sits on cards, popovers, and dialogs as well as on the page."""
+    levels = brand["elevationAppearances"][appearance]["surfaces"]
+    for level, surface in enumerate(levels):
+        ratio = contrast(color, surface)
+        if ratio < 4.5:
+            problems.append(
+                f"{where}.{appearance}: {ratio:.2f}:1 on elevation {level} "
+                "is below 4.5:1"
+            )
+
+
+for token, text in surfaces.items():
+    if not token.startswith("--color-text-"):
+        continue
     light_ratio, dark_ratio = text["contrast"].split(" / ")
     check_contrast(f"{token}.light", text["light"], page["light"], light_ratio, 4.5)
     check_contrast(f"{token}.deep", text["deep"], page["deep"], dark_ratio, 4.5)
     for appearance in ("light", "navy", "deep"):
-        levels = brand["elevationAppearances"][appearance]["surfaces"]
-        for level, surface in enumerate(levels):
-            ratio = contrast(text[appearance], surface)
-            if ratio < 4.5:
-                problems.append(
-                    f"{token}.{appearance}: {ratio:.2f}:1 on elevation {level} "
-                    "is below 4.5:1"
-                )
+        check_elevations(token, appearance, text[appearance])
+
+for item in brand["semantic"]:
+    where = f"semantic.{item['role']}"
+    for mode, appearances in (("light", ("light",)), ("dark", ("navy", "deep"))):
+        color = item[f"{mode}OnTint"]
+        check_contrast(
+            f"{where}.{mode}", color, item[f"{mode}Tint"], item[f"{mode}Contrast"], 4.5
+        )
+        for appearance in appearances:
+            check_elevations(where, appearance, color)
 
 for appearance in ("light", "navy", "deep"):
     for item in brand["tags"]:

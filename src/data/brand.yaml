@@ -91,51 +91,56 @@ core:
 
 # Semantic colours. Mode-specific by necessity: the light values are tuned for
 # dark text on a light tint and measure 2.6-3.7:1 as foregrounds on the dark app
-# surface. `onTint` is the foreground to use on the matching tint, where the
-# solid value does not clear AA. Ratios are measured against `tint`.
+# surface. `onTint` is the status text colour: it clears 4.5:1 on the matching tint
+# and on every elevation surface, where the solid value does not. Ratios are
+# measured against `tint`.
 semantic:
   - role: Success
     lightSolid: "#17945f"
     lightTint: "#d1ebe0"
     lightOnTint: "#17734c"
-    lightContrast: "5.03:1"
+    lightContrast: "4.64:1"
     darkSolid: "#6cc090"
     darkTint: "#16302a"
-    darkContrast: "6.43:1"
+    darkOnTint: "#7ec89d"
+    darkContrast: "7.14:1"
     use: A completed, evidenced check
   - role: Warning
     lightSolid: "#ef8b0b"
     lightTint: "#fff1e0"
     lightOnTint: "#b3520c"
-    lightContrast: "5.01:1"
+    lightContrast: "4.58:1"
     darkSolid: "#eda44a"
     darkTint: "#3a2611"
-    darkContrast: "6.81:1"
+    darkOnTint: "#eeab57"
+    darkContrast: "7.23:1"
     use: A condition to assess. Gold, never the accent
   - role: Danger
     lightSolid: "#d92d20"
     lightTint: "#fce8e8"
     lightOnTint: "#b3261e"
-    lightContrast: "5.32:1"
+    lightContrast: "5.56:1"
     darkSolid: "#f08b80"
     darkTint: "#3a1c19"
-    darkContrast: "6.40:1"
+    darkOnTint: "#fba0a0"
+    darkContrast: "7.82:1"
     use: A failure needing a next action
   - role: Info
     lightSolid: "#2563c9"
     lightTint: "#dae2ec"
     lightOnTint: "#2f5fa8"
-    lightContrast: "4.73:1"
+    lightContrast: "4.84:1"
     darkSolid: "#8aacc8"
     darkTint: "#1a2b3e"
-    darkContrast: "6.04:1"
+    darkOnTint: "#93bfe4"
+    darkContrast: "7.41:1"
     use: Neutral context, no judgement
 
 # App surface and text aliases. Every scale step is available on its own; these
 # name the handful a consumer reaches for first. Contrast is against the mode's
 # own `bg`; the dark ratio is the one for deep. Text has to clear 4.5:1 on every
-# elevation surface too. slate-dark 11 does not (3.71:1 on level 3), so the dark
-# supporting text is a value of its own.
+# elevation surface too. The dark steps 11 do not (3.71:1 to 4.08:1 on level 3), so
+# dark supporting text, links, and accent text are values of their own.
 surfaces:
   - token: --color-bg
     light: "#f8f9fb"
@@ -175,6 +180,22 @@ surfaces:
     step: slate 11 / between slate-dark 11 and 12
     contrast: "4.92:1 / 9.12:1"
     use: Captions and low-emphasis text
+  - token: --color-text-link
+    light: "#3a5a82"
+    navy: "#93bfe4"
+    deep: "#93bfe4"
+    dark: "#93bfe4"
+    step: midnight 11 / between midnight-dark 11 and 12
+    contrast: "6.72:1 / 9.30:1"
+    use: Links in running text
+  - token: --color-text-accent
+    light: "#c04424"
+    navy: "#fba37c"
+    deep: "#fba37c"
+    dark: "#fba37c"
+    step: orange 11 / between orange-dark 11 and 12
+    contrast: "4.87:1 / 9.15:1"
+    use: Accent text, such as an outline button or a current item
   - token: --color-border
     light: "#cdd0d5"
     navy: "#2e4b68"

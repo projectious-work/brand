@@ -125,6 +125,10 @@ $brand-secondary: $slate-9; // #546a82
 // Supporting and muted text in navy and deep. Lighter than slate-dark-11, which
 // is 3.71:1 on the dialog surface; this is 4.56:1. Source: src/data/brand.yaml.
 $text-secondary-dark: #acbac6;
+// Links and accent text in navy and deep, for the same reason: the steps 11 are
+// 3.80:1 and 4.08:1 there, these are 4.66:1 and 4.58:1.
+$text-link-dark: #93bfe4;
+$text-accent-dark: #fba37c;
 
 // -----------------------------------------------------------------------------
 // Bootstrap theme colors
@@ -157,6 +161,12 @@ $danger-fg: #b3261e;
 $success-dark: #6cc090; // 8.24:1
 $warning-dark: #eda44a;
 $danger-dark: #f08b80; // 7.49:1
+
+// Dark status text. The values above are fills and measure 3.75:1 to 4.31:1 on the
+// dialog surface; these clear 4.5:1 on it and on the matching tint.
+$success-fg-dark: #7ec89d;
+$warning-fg-dark: #eeab57;
+$danger-fg-dark: #fba0a0;
 $light: $midnight-1;
 $dark: $brand-primary-dark;
 
@@ -165,13 +175,13 @@ $dark: $brand-primary-dark;
 // which is how two of the examples ended up with tints the brand does not
 // define. Named here so every consumer of the scales gets the same four.
 // Contrast is stated for the foreground the interface pairs with each: the
-// `-fg` values above on light, the `-dark` values above on dark.
+// `-fg` values above on light, the `-fg-dark` values above on dark.
 $info-bg: #dae2ec; // $info 5.42:1
 $success-bg: #d1ebe0; // $success-fg 5.28:1
 $warning-bg: #fff1e0;
 $danger-bg: #fce8e8; // $danger 6.03:1
 
-$info-bg-dark: $midnight-dark-3; // $midnight-dark-11 6.04:1
-$success-bg-dark: #16302a; // $success-dark 6.43:1
+$info-bg-dark: $midnight-dark-3; // $text-link-dark 7.41:1
+$success-bg-dark: #16302a; // $success-fg-dark 7.14:1
 $warning-bg-dark: #3a2611;
-$danger-bg-dark: #3a1c19; // $danger-dark 6.40:1
+$danger-bg-dark: #3a1c19; // $danger-fg-dark 7.82:1

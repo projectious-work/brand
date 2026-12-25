@@ -22,6 +22,34 @@ minor release, not a patch, and it is listed under Changed.
 
 ## [Unreleased]
 
+### Added
+
+- `--color-text-link` and `--color-text-accent` for links and accent text in every
+  export. In navy and deep they are `#93bfe4` and `#fba37c`, at least 4.58:1 on
+  every elevation surface. Until now the guide used `midnight-dark-11`, `#8aacc8`,
+  and `orange-dark-10`, `#ea7558`, which measure 3.80:1 and 3.09:1 on a dialog.
+  The scales are unchanged.
+
+### Changed
+
+- The status text colours in navy and deep clear 4.5:1 on every elevation surface.
+  The solid colours and tints are unchanged:
+
+  | Token | Before | Now | On a dialog |
+  |---|---|---|---|
+  | `--color-success-fg` | `#6cc090` | `#7ec89d` | 4.12:1, now 4.58:1 |
+  | `--color-warning-fg` | `#eda44a` | `#eeab57` | 4.31:1, now 4.56:1 |
+  | `--color-danger-fg` | `#f08b80` | `#fba0a0` | 3.75:1, now 4.58:1 |
+  | `--color-info-fg` | `#8aacc8` | `#93bfe4` | 3.80:1, now 4.66:1 |
+
+- `scripts/check-tokens.sh` measures link, accent, and status text on every
+  elevation surface in all three appearances.
+
+### Fixed
+
+- The documented contrast of status text on its tint in light is the measured one.
+  The colours are unchanged.
+
 ## [v4.1.0] — 2026-12-25
 
 ### Changed
