@@ -39,6 +39,15 @@ for scale in ("midnight", "orange", "slate"):
     for index, value in enumerate(brand["scales"][scale]["dark"], 1):
         check(f"{scale}-dark-{index}", value, f"scales.{scale}.dark[{index}]")
 
+for item in brand["surfaces"]:
+    if item["token"] in {"--color-text-secondary", "--color-text-muted"}:
+        for appearance in ("navy", "deep"):
+            check(
+                "text-secondary-dark",
+                item[appearance],
+                f"surfaces.{item['token']}.{appearance}",
+            )
+
 semantic_names = {
     "Success": {
         "lightSolid": "success",
@@ -83,19 +92,42 @@ def luminance(color: str) -> float:
     return 0.2126 * red + 0.7152 * green + 0.0722 * blue
 
 
+def contrast(first: str, second: str) -> float:
+    """Return the WCAG contrast ratio of two `#rrggbb` colours."""
+    high, low = sorted((luminance(first), luminance(second)), reverse=True)
+    return (high + 0.05) / (low + 0.05)
+
+
 def check_contrast(
     where: str, first: str, second: str, stated: str, floor: float
 ) -> None:
     """The documented ratio is the measured one, and it clears the floor."""
-    high, low = sorted((luminance(first), luminance(second)), reverse=True)
-    ratio = (high + 0.05) / (low + 0.05)
+    ratio = contrast(first, second)
     if f"{ratio:.2f}:1" != stated:
         problems.append(f"{where}: brand.yaml states {stated}, measured {ratio:.2f}:1")
     if ratio < floor:
         problems.append(f"{where}: {ratio:.2f}:1 is below {floor}:1")
 
 
-page = next(item for item in brand["surfaces"] if item["token"] == "--color-bg")  # noqa: S105
+surfaces = {item["token"]: item for item in brand["surfaces"]}
+page = surfaces["--color-bg"]
+
+# Text sits on cards, popovers, and dialogs as well as on the page.
+for token in ("--color-text-primary", "--color-text-secondary", "--color-text-muted"):
+    text = surfaces[token]
+    light_ratio, dark_ratio = text["contrast"].split(" / ")
+    check_contrast(f"{token}.light", text["light"], page["light"], light_ratio, 4.5)
+    check_contrast(f"{token}.deep", text["deep"], page["deep"], dark_ratio, 4.5)
+    for appearance in ("light", "navy", "deep"):
+        levels = brand["elevationAppearances"][appearance]["surfaces"]
+        for level, surface in enumerate(levels):
+            ratio = contrast(text[appearance], surface)
+            if ratio < 4.5:
+                problems.append(
+                    f"{token}.{appearance}: {ratio:.2f}:1 on elevation {level} "
+                    "is below 4.5:1"
+                )
+
 for appearance in ("light", "navy", "deep"):
     for item in brand["tags"]:
         pair = item[appearance]

@@ -122,6 +122,9 @@ $brand-accent-dark: #b84228;
 // text. This measures 4.72:1. Source: src/data/brand.yaml.
 $brand-accent-solid: #cc4528;
 $brand-secondary: $slate-9; // #546a82
+// Supporting and muted text in navy and deep. Lighter than slate-dark-11, which
+// is 3.71:1 on the dialog surface; this is 4.56:1. Source: src/data/brand.yaml.
+$text-secondary-dark: #acbac6;
 
 // -----------------------------------------------------------------------------
 // Bootstrap theme colors
