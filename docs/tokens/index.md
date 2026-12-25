@@ -85,8 +85,9 @@ syntax, and terminal values remain shared with deep dark.
 
 Do not use step 9 as text: it is intentionally constant across appearances and
 does not clear text contrast on dark surfaces. Use `--color-text-*`, `--fg-*`,
-or steps 11–12. On a semantic tint, use the matching `-fg`; a solid status value
-is not automatically the correct foreground for its tint.
+or steps 11–12. In navy and deep, step 11 is too dark for a floating panel or a
+dialog, so use `--color-text-*` there. For status text, use the matching `-fg`; a
+solid status value is a fill.
 
 ## Light code and terminal companions
 

@@ -15,7 +15,7 @@ These are the named aliases most projects reach for first. They are shortcuts
 into the scales, not a separate palette.
 
 The light app background is `midnight-1` (`#f8f9fb`), not white. White is the
-raised surface. Links use `midnight-11`, never the accent. Colour carries
+raised surface. Links use `--color-text-link`, never the accent. Colour carries
 meaning: do not introduce bluish-purple gradients, rainbow categorisation, or
 decorative colour families.
 
@@ -140,6 +140,10 @@ Configuration for tmux, WezTerm, Kitty, Ghostty, iTerm2, and Zellij is on the
 - **Use `--color-text-secondary` or `--color-text-muted` for quiet text**, not
   `slate-11`. In navy and deep both are `#acbac6`, which clears 4.5:1 on every
   elevation surface. `slate-dark-11` measures 3.71:1 on a dialog.
+- **Use `--color-text-link` for links and `--color-text-accent` for accent text.**
+  In navy and deep they are `#93bfe4` and `#fba37c`, at least 4.58:1 on every
+  elevation surface. `midnight-dark-11` measures 3.80:1 on a dialog, and
+  `orange-dark-11` 4.08:1.
 
 ### Where an identity colour cannot carry text
 
@@ -154,10 +158,9 @@ adds a separate fill for that job:
 | `--color-accent-solid` | `#cc4528` | 4.72:1 — solid controls |
 | `--color-accent-dark` | `#b84228` | 5.46:1 — hover and pressed |
 
-The identity accent is never body text. Light-mode accent text uses
-`orange-11` (`#c04424`); dark-mode accent text uses `orange-dark-10`
-(`accent-light`, `#ea7558`). A solid control with a white label always uses
-`accent-solid`.
+The identity accent is never body text. Accent text uses `--color-text-accent`:
+`orange-11` (`#c04424`) in light and `#fba37c` in navy and deep. A solid control
+with a white label always uses `accent-solid`.
 
 The same principle produced the
 [`code-comment` token](/docs/interface/code/): when no existing
@@ -171,14 +174,15 @@ own set:
 
 {{< semantic-swatches >}}
 
-| Role | Light solid | Light tint foreground | Dark solid |
-|---|---|---|---|
-| Success | `#17945f` | `#17734c` on `#d1ebe0` | `#6cc090` |
-| Warning | `#ef8b0b` | `#b3520c` on `#fff1e0` | `#eda44a` |
-| Danger | `#d92d20` | `#b3261e` on `#fce8e8` | `#f08b80` |
-| Info | `#2563c9` | `#2f5fa8` on `#dae2ec` | `#8aacc8` |
+| Role | Light solid | Light text (`-fg`) | Dark solid | Dark text (`-fg`) |
+|---|---|---|---|---|
+| Success | `#17945f` | `#17734c` on `#d1ebe0` | `#6cc090` | `#7ec89d` on `#16302a` |
+| Warning | `#ef8b0b` | `#b3520c` on `#fff1e0` | `#eda44a` | `#eeab57` on `#3a2611` |
+| Danger | `#d92d20` | `#b3261e` on `#fce8e8` | `#f08b80` | `#fba0a0` on `#3a1c19` |
+| Info | `#2563c9` | `#2f5fa8` on `#dae2ec` | `#8aacc8` | `#93bfe4` on `#1a2b3e` |
 
-Use the matching `-fg` on a tint. Use `--on-solid-*` on a solid status fill:
+Use the matching `-fg` for status text, on a tint and on every elevation
+surface. The solid values are fills. Use `--on-solid-*` on a solid status fill:
 white in light, dark ink on the pale solids used by dark appearances. A muted
 page role is not automatically valid on a semantic tint.
 

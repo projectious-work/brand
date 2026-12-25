@@ -7,6 +7,7 @@ Published changes to the projectious.work brand system, documentation, tokens,
 and supporting assets.
 
 
+- [v4.2.0 — Readable links and status text on dark dialogs](https://projectious-work.github.io/brand/changelog/release-v4-2-0/index.md) — New tokens for links and accent text, and lighter status text in navy and deep.
 - [v4.1.0 — Readable secondary text and original fonts](https://projectious-work.github.io/brand/changelog/release-v4-1-0/index.md) — Lighter secondary text in navy and deep, and the original font files of Adobe and IBM.
 - [v4.0.0 — App design system and terminology](https://projectious-work.github.io/brand/changelog/release-v4-0-0/index.md) — A second design system for mobile apps, a terminology, and an MCP server with four tools.
 - [v3.0.2 — recovered design-system site](https://projectious-work.github.io/brand/changelog/release-v3-0-2/index.md) — Restores the complete revised documentation and visual specimens.
