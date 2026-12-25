@@ -22,6 +22,8 @@ minor release, not a patch, and it is listed under Changed.
 
 ## [Unreleased]
 
+## [v4.1.0] — 2026-12-25
+
 ### Changed
 
 - `--color-text-secondary` and `--color-text-muted` are `#acbac6`
@@ -654,7 +656,8 @@ around, and are encoded in the audits: **logotypes** (the wordmark sets "work"
 in the identity accent) and **inactive user-interface components** (the disabled
 control specification).
 
-[Unreleased]: https://github.com/projectious-work/brand/compare/v4.0.0...HEAD
+[Unreleased]: https://github.com/projectious-work/brand/compare/v4.1.0...HEAD
+[v4.1.0]: https://github.com/projectious-work/brand/compare/v4.0.0...v4.1.0
 [v4.0.0]: https://github.com/projectious-work/brand/compare/v3.0.2...v4.0.0
 [v3.0.2]: https://github.com/projectious-work/brand/compare/v3.0.0...v3.0.2
 [v3.0.0]: https://github.com/projectious-work/brand/compare/v2.1.1...v3.0.0
