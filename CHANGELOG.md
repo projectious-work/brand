@@ -12,7 +12,8 @@ token's value in a way that alters appearance, or withdrawing a component
 pattern are all breaking. Adding a token, adding a component, or correcting
 documentation are not. Neither is a small correction of a colour value that only
 brings text up to the documented contrast: the token keeps its name and role, and
-nobody has to change their implementation. It is listed under Fixed.
+nobody has to change their implementation. Because it is visible, it needs a
+minor release, not a patch, and it is listed under Changed.
 
 <!-- Add new entries under the [Unreleased] heading directly. Do not insert a
      second [Unreleased] section above a released one: scripts/release.sh
@@ -23,16 +24,16 @@ nobody has to change their implementation. It is listed under Fixed.
 
 ### Changed
 
-- `scripts/check-tokens.sh` measures primary, secondary, and muted text on every
-  elevation surface in all three appearances.
-
-### Fixed
-
 - `--color-text-secondary` and `--color-text-muted` are `#acbac6`
   in navy and deep instead of `#97a8b8`. The old value measured 3.71:1 on the
   dialog surface in both appearances and 4.44:1 on the floating surface in navy.
   The new one measures at least 4.56:1 on every elevation surface. Light, the
   slate scale, and the code and terminal colours are unchanged.
+- `scripts/check-tokens.sh` measures primary, secondary, and muted text on every
+  elevation surface in all three appearances.
+
+### Fixed
+
 - The licence file of Source Sans 3 names Adobe as the copyright holder, not
   Google, and the one of IBM Plex Mono names the reserved font name "Plex". The
   font files are unchanged.
