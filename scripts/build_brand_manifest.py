@@ -238,7 +238,8 @@ if args.check:
             "brand manifest is stale; run "
             "uv run --script scripts/build_brand_manifest.py"
         )
-    print("  public brand manifest matches source data")
+    count = len(manifest["resources"])
+    print(f"  public brand manifest matches source data, {count} resources")
 else:
     output.write_text(rendered)
     print(f"Wrote {output}")

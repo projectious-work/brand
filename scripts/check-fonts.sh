@@ -21,4 +21,4 @@ for licence in src/static/fonts/brand/licenses/*-OFL.txt; do
   test -s "${licence}"
 done
 
-echo "  four pinned WOFF2 files and three OFL licences verified"
+echo "  4 pinned WOFF2 files and 3 OFL licences verified"
