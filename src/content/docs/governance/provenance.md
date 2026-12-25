@@ -12,7 +12,10 @@ in the repository. Check it before adding an asset or shipping collateral.
 ## Fonts
 
 Self-hosted from Fontsource release **5.3.0**. Each file is a Latin WOFF2
-subset, used without modification, and ships with its SIL OFL 1.1 licence.
+subset, used without modification, and ships with its SIL OFL 1.1 licence. The
+copyright lines for Source Sans 3 and IBM Plex Mono come from Adobe and IBM,
+because Fontsource's licence files leave out the reserved font names, and name
+Google instead of Adobe.
 
 | File | SHA-256 | Source package |
 |---|---|---|

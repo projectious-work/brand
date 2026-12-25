@@ -29,6 +29,12 @@ documentation are not.
 - A security test of the MCP server is part of each release that changes it, and an
   open finding of severity medium or above blocks a release.
 
+### Fixed
+
+- The licence file of Source Sans 3 names Adobe as the copyright holder, not
+  Google, and the one of IBM Plex Mono names the reserved font name "Plex". The
+  font files are unchanged.
+
 ## [v4.0.0] — 2026-12-24
 
 ### Added
