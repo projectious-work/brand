@@ -19,6 +19,12 @@ documentation are not.
 
 ## [Unreleased]
 
+### Fixed
+
+- The licence file of Source Sans 3 names Adobe as the copyright holder, not
+  Google, and the one of IBM Plex Mono names the reserved font name "Plex". The
+  font files are unchanged.
+
 ## [v4.0.0] — 2026-12-24
 
 ### Added
