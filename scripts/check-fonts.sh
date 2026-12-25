@@ -21,4 +21,16 @@ for licence in src/static/fonts/brand/licenses/*-OFL.txt; do
   test -s "${licence}"
 done
 
+# Fontsource shortens these copyright lines, so a fresh copy of its licence files loses them.
+check_copyright() {
+  local file="src/static/fonts/brand/licenses/$1" expected="$2" line
+  IFS= read -r line < "${file}"
+  if [[ "${line}" != "Copyright "*"${expected}"* ]]; then
+    echo "${file}: the first line does not name \"${expected}\"." >&2
+    exit 1
+  fi
+}
+check_copyright source-sans-3-OFL.txt "Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'"
+check_copyright ibm-plex-mono-OFL.txt 'IBM Corp. with Reserved Font Name "Plex"'
+
 echo "  four pinned WOFF2 files and three OFL licences verified"
