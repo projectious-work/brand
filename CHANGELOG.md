@@ -22,6 +22,8 @@ minor release, not a patch, and it is listed under Changed.
 
 ## [Unreleased]
 
+## [v4.2.0] — 2026-12-26
+
 ### Added
 
 - `--color-text-link` and `--color-text-accent` for links and accent text in every
@@ -684,7 +686,8 @@ around, and are encoded in the audits: **logotypes** (the wordmark sets "work"
 in the identity accent) and **inactive user-interface components** (the disabled
 control specification).
 
-[Unreleased]: https://github.com/projectious-work/brand/compare/v4.1.0...HEAD
+[Unreleased]: https://github.com/projectious-work/brand/compare/v4.2.0...HEAD
+[v4.2.0]: https://github.com/projectious-work/brand/compare/v4.1.0...v4.2.0
 [v4.1.0]: https://github.com/projectious-work/brand/compare/v4.0.0...v4.1.0
 [v4.0.0]: https://github.com/projectious-work/brand/compare/v3.0.2...v4.0.0
 [v3.0.2]: https://github.com/projectious-work/brand/compare/v3.0.0...v3.0.2
