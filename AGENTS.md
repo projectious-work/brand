@@ -70,7 +70,9 @@ Chromium: run `uv run --with playwright playwright install chromium`, or set
 - After a change in `brand.yaml`, regenerate all three outputs in the same commit.
   The SCSS in `src/assets/scss` styles the site and has to match;
   `scripts/check-tokens.sh` compares the two.
-- Renaming or removing a token, or changing its value, is a breaking change.
+- Renaming or removing a token, or changing its value, is a breaking change. A
+  small colour correction that only restores the documented contrast is not, but
+  needs a minor release.
   `CHANGELOG.md` defines the term for this design system.
 - After a change to an MCP tool, run the last three MCP commands above in that
   order. A renamed tool or parameter is a breaking change.

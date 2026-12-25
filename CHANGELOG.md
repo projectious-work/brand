@@ -10,7 +10,10 @@ meaning: a change is breaking if a consumer who followed the documentation would
 have to change their implementation. Renaming or removing a token, changing a
 token's value in a way that alters appearance, or withdrawing a component
 pattern are all breaking. Adding a token, adding a component, or correcting
-documentation are not.
+documentation are not. Neither is a small correction of a colour value that only
+brings text up to the documented contrast: the token keeps its name and role, and
+nobody has to change their implementation. Because it is visible, it needs a
+minor release, not a patch, and it is listed under Changed.
 
 <!-- Add new entries under the [Unreleased] heading directly. Do not insert a
      second [Unreleased] section above a released one: scripts/release.sh
@@ -21,6 +24,13 @@ documentation are not.
 
 ### Changed
 
+- `--color-text-secondary` and `--color-text-muted` are `#acbac6`
+  in navy and deep instead of `#97a8b8`. The old value measured 3.71:1 on the
+  dialog surface in both appearances and 4.44:1 on the floating surface in navy.
+  The new one measures at least 4.56:1 on every elevation surface. Light, the
+  slate scale, and the code and terminal colours are unchanged.
+- `scripts/check-tokens.sh` measures primary, secondary, and muted text on every
+  elevation surface in all three appearances.
 - The repository follows the company standards v5.0.0.
 - `scripts/verify.sh` prints how many items each check selected and fails when a
   check selected none.

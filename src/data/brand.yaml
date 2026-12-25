@@ -133,7 +133,9 @@ semantic:
 
 # App surface and text aliases. Every scale step is available on its own; these
 # name the handful a consumer reaches for first. Contrast is against the mode's
-# own `bg`.
+# own `bg`; the dark ratio is the one for deep. Text has to clear 4.5:1 on every
+# elevation surface too. slate-dark 11 does not (3.71:1 on level 3), so the dark
+# supporting text is a value of its own.
 surfaces:
   - token: --color-bg
     light: "#f8f9fb"
@@ -159,19 +161,19 @@ surfaces:
     use: Body and heading text
   - token: --color-text-secondary
     light: "#546a82"
-    navy: "#97a8b8"
-    deep: "#97a8b8"
-    dark: "#97a8b8"
-    step: slate 9 / slate-dark 11
-    contrast: "5.30:1 / 7.41:1"
+    navy: "#acbac6"
+    deep: "#acbac6"
+    dark: "#acbac6"
+    step: slate 9 / between slate-dark 11 and 12
+    contrast: "5.30:1 / 9.12:1"
     use: Supporting text
   - token: --color-text-muted
     light: "#5c6f82"
-    navy: "#97a8b8"
-    deep: "#97a8b8"
-    dark: "#97a8b8"
-    step: slate 11 / slate-dark 11
-    contrast: "4.92:1 / 7.41:1"
+    navy: "#acbac6"
+    deep: "#acbac6"
+    dark: "#acbac6"
+    step: slate 11 / between slate-dark 11 and 12
+    contrast: "4.92:1 / 9.12:1"
     use: Captions and low-emphasis text
   - token: --color-border
     light: "#cdd0d5"
