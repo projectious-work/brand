@@ -89,7 +89,7 @@ for item in brand["semantic"]:
         values = {
             "": item["darkSolid"] if dark else item["lightSolid"],
             "-bg": item["darkTint"] if dark else item["lightTint"],
-            "-fg": item["darkSolid"] if dark else item["lightOnTint"],
+            "-fg": item["darkOnTint"] if dark else item["lightOnTint"],
         }
         for suffix, value in values.items():
             tokens[f"--color-{role}-{appearance}{suffix}"] = {

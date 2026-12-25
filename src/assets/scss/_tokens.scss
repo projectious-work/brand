@@ -123,7 +123,7 @@
   --pj-body-fg: #{$midnight-dark-12};
   --pj-heading-fg: #{$midnight-dark-12};
   --pj-muted-fg: #{$text-secondary-dark};
-  --pj-link-fg: #{$midnight-dark-11};
+  --pj-link-fg: #{$text-link-dark};
   --pj-nav-active-bg: #263f5a;
   --pj-nav-active-text: #{$midnight-dark-12};
   --pj-elevated-0: #132440;
@@ -141,13 +141,13 @@
   // Semantic colours, dark mode. The light-mode values are tuned for dark text
   // on tinted light backgrounds and fall to 2.6-3.7:1 as foregrounds on the
   // dark app surface. See the normative interface documentation.
-  --pj-success: #{$success-dark};
+  --pj-success: #{$success-fg-dark};
   --pj-success-bg: #{$success-bg-dark};
-  --pj-warning: #{$warning-dark};
+  --pj-warning: #{$warning-fg-dark};
   --pj-warning-bg: #{$warning-bg-dark};
-  --pj-danger: #{$danger-dark};
+  --pj-danger: #{$danger-fg-dark};
   --pj-danger-bg: #{$danger-bg-dark};
-  --pj-info: #{$midnight-dark-11};
+  --pj-info: #{$text-link-dark};
   --pj-info-bg: #{$info-bg-dark};
   --pj-on-solid-danger: #{$midnight-dark-1};
 }

@@ -110,7 +110,7 @@ def css(brand: dict[str, Any]) -> str:
             f"  --color-{key}-light: {item['lightSolid']};  --color-{key}-light-bg: {item['lightTint']};  --color-{key}-light-fg: {item['lightOnTint']};"
         )
         lines.append(
-            f"  --color-{key}-dark: {item['darkSolid']};  --color-{key}-dark-bg: {item['darkTint']};  --color-{key}-dark-fg: {item['darkSolid']};"
+            f"  --color-{key}-dark: {item['darkSolid']};  --color-{key}-dark-bg: {item['darkTint']};  --color-{key}-dark-fg: {item['darkOnTint']};"
         )
     for item in brand["surfaces"]:
         key = re.sub(r"^--color-", "", item["token"])
@@ -136,8 +136,8 @@ def css(brand: dict[str, Any]) -> str:
     lines.extend(
         (
             "",
-            "  /* Semantic colours. `-fg` is the foreground for the matching tint,",
-            "     where the solid value does not clear AA against it. */",
+            "  /* Semantic colours. `-fg` is the status text: it clears AA on the",
+            "     matching tint and on every elevation surface. */",
         )
     )
     for item in brand["semantic"]:
@@ -287,7 +287,7 @@ def css(brand: dict[str, Any]) -> str:
             (
                 f"  --color-{key}: {item['darkSolid']};",
                 f"  --color-{key}-bg: {item['darkTint']};",
-                f"  --color-{key}-fg: {item['darkSolid']};   /* {item['darkContrast']} on the tint */",
+                f"  --color-{key}-fg: {item['darkOnTint']};   /* {item['darkContrast']} on the tint */",
             )
         )
     dark.append("")
@@ -397,7 +397,7 @@ def token_json(brand: dict[str, Any]) -> str:
         dark_values = {
             "solid": value(item["darkSolid"]),
             "tint": value(item["darkTint"]),
-            "onTint": value(item["darkSolid"], f"{item['darkContrast']} on the tint"),
+            "onTint": value(item["darkOnTint"], f"{item['darkContrast']} on the tint"),
         }
         out["semantic"][item["role"].lower()] = {
             "$description": item["use"],
@@ -574,8 +574,8 @@ def tailwind(brand: dict[str, Any]) -> str:
         lines.extend(
             (
                 f"        {key}: {{ DEFAULT: '{item['lightSolid']}', bg: '{item['lightTint']}', fg: '{item['lightOnTint']}' }},",
-                f"        {key}Navy: {{ DEFAULT: '{item['darkSolid']}', bg: '{item['darkTint']}', fg: '{item['darkSolid']}' }},",
-                f"        {key}Deep: {{ DEFAULT: '{item['darkSolid']}', bg: '{item['darkTint']}', fg: '{item['darkSolid']}' }},",
+                f"        {key}Navy: {{ DEFAULT: '{item['darkSolid']}', bg: '{item['darkTint']}', fg: '{item['darkOnTint']}' }},",
+                f"        {key}Deep: {{ DEFAULT: '{item['darkSolid']}', bg: '{item['darkTint']}', fg: '{item['darkOnTint']}' }},",
             )
         )
     lines.append("        // Tag pairs and the strong focus ring.")

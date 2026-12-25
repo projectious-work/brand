@@ -9,14 +9,14 @@
         style="--semantic-light:{{ .lightSolid }};--semantic-dark:{{ .darkSolid }}"
         title="{{ .role }} solid"></div>
       <div class="pj-semantic-swatch__tint"
-        style="--semantic-tint-light:{{ .lightTint }};--semantic-fg-light:{{ .lightOnTint }};--semantic-tint-dark:{{ .darkTint }};--semantic-fg-dark:{{ .darkSolid }}">
+        style="--semantic-tint-light:{{ .lightTint }};--semantic-fg-light:{{ .lightOnTint }};--semantic-tint-dark:{{ .darkTint }};--semantic-fg-dark:{{ .darkOnTint }}">
         <span class="pj-semantic-swatch__ratio pj-semantic-swatch__ratio--light">{{ .lightContrast }}</span>
         <span class="pj-semantic-swatch__ratio pj-semantic-swatch__ratio--dark">{{ .darkContrast }}</span>
       </div>
     </div>
     <code class="pj-semantic-swatch__values">
       <span class="pj-semantic-swatch__values-light">{{ .lightSolid }} · {{ .lightTint }} · fg {{ .lightOnTint }}</span>
-      <span class="pj-semantic-swatch__values-dark">{{ .darkSolid }} · {{ .darkTint }}</span>
+      <span class="pj-semantic-swatch__values-dark">{{ .darkSolid }} · {{ .darkTint }} · fg {{ .darkOnTint }}</span>
     </code>
     <div class="pj-semantic-swatch__use">{{ .use }}</div>
   </div>
