@@ -28,9 +28,11 @@ a commercial launch.
 ## Fonts
 
 All three families are **SIL Open Font License 1.1** and self-hosted as pinned
-Fontsource 5.3.0 WOFF2 subsets. OFL permits commercial use, embedding, and
-redistribution; it forbids selling the fonts on their own and requires that any
-derivative font use a different name. The licence texts ship beside the files.
+WOFF2 files. OFL permits commercial use, embedding, and redistribution; it
+forbids selling the fonts on their own, and a modified font may not carry a
+reserved font name. Source Sans 3 and IBM Plex Mono have such names, so they
+ship as the unchanged files of Adobe and IBM. The licence texts ship beside the
+files.
 
 ## Icons — Tabler
 
