@@ -6,7 +6,7 @@ description: A versioned map from brand use cases to their normative documentati
 ---
 
 This page is the canonical guide for agents and other automated consumers of
-the projectious.work brand contract. The current release is **v4.0.0**.
+the projectious.work brand contract. The current release is **v4.1.0**.
 
 `src/content/docs/` is the normative human-readable authority and
 `src/data/brand.yaml` is the structured authority. The App design system has
@@ -88,21 +88,21 @@ For the current checkout, examples include:
 
 | URI | Content class |
 |---|---|
-| `brand://v4.0.0/identity` | Normative identity and voice guidance |
-| `brand://v4.0.0/terminology` | Normative preferred terms, banned terms, and glossary |
-| `brand://v4.0.0/foundations` | Normative colour, type, spacing, shape, and motion index |
-| `brand://v4.0.0/tokens-guide` | Normative token usage guidance |
-| `brand://v4.0.0/tokens-json` | Generated JSON token download |
-| `brand://v4.0.0/tokens-css` | Generated CSS custom properties |
-| `brand://v4.0.0/logo` | Normative logo guidance |
-| `brand://v4.0.0/components` | Normative component guidance |
-| `brand://v4.0.0/rendered-specimens` | Rendered code specimens used as examples |
-| `brand://v4.0.0/app-guide` | Normative App design system, with `app-foundations`, `app-components`, `app-screens`, `app-desktop`, and `app-implementation` |
-| `brand://v4.0.0/app-tokens-json` | Generated App token download |
-| `brand://v4.0.0/licensing` | Licence contract |
-| `brand://v4.0.0/trademark` | Trademark limits |
-| `brand://v4.0.0/provenance` | Third-party asset provenance |
-| `brand://v4.0.0/changelog` | Release history and migrations |
+| `brand://v4.1.0/identity` | Normative identity and voice guidance |
+| `brand://v4.1.0/terminology` | Normative preferred terms, banned terms, and glossary |
+| `brand://v4.1.0/foundations` | Normative colour, type, spacing, shape, and motion index |
+| `brand://v4.1.0/tokens-guide` | Normative token usage guidance |
+| `brand://v4.1.0/tokens-json` | Generated JSON token download |
+| `brand://v4.1.0/tokens-css` | Generated CSS custom properties |
+| `brand://v4.1.0/logo` | Normative logo guidance |
+| `brand://v4.1.0/components` | Normative component guidance |
+| `brand://v4.1.0/rendered-specimens` | Rendered code specimens used as examples |
+| `brand://v4.1.0/app-guide` | Normative App design system, with `app-foundations`, `app-components`, `app-screens`, `app-desktop`, and `app-implementation` |
+| `brand://v4.1.0/app-tokens-json` | Generated App token download |
+| `brand://v4.1.0/licensing` | Licence contract |
+| `brand://v4.1.0/trademark` | Trademark limits |
+| `brand://v4.1.0/provenance` | Third-party asset provenance |
+| `brand://v4.1.0/changelog` | Release history and migrations |
 
 Use MCP resource discovery rather than assuming this list is exhaustive. The
 public [brand manifest](/downloads/brand-manifest.json) is the
