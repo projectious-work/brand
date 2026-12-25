@@ -108,7 +108,10 @@ def main() -> None:
                 "docs/terminology is stale; run "
                 "uv run --script scripts/build_terminology.py"
             )
-        print("  terminology page matches src/data/brand.yaml")
+        count = sum(
+            len(part) for part in terminology.values() if isinstance(part, list)
+        )
+        print(f"  terminology page matches {count} entries in src/data/brand.yaml")
         return
     PAGE.write_text(expected)
     print(f"Wrote {PAGE.relative_to(ROOT)}")

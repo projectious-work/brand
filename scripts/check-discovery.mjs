@@ -70,13 +70,19 @@ try {
   rmSync(menuFixture, { recursive: true, force: true });
 }
 
+let pages = 0;
 // GitHub Pages sends no security headers, so every page has to carry the policy.
 for (const file of readdirSync(join(root, "public"), { recursive: true })) {
   if (!file.endsWith(".html")) continue;
+  pages += 1;
   const page = readFileSync(join(root, "public", file), "utf8");
   const redirect = /http-equiv="?refresh/i.test(page);
   if (!redirect && !page.includes("Content-Security-Policy")) {
     throw new Error(`${file} has no Content Security Policy`);
   }
 }
-console.log(`  discovery outputs verified for ${version}`);
+if (!pages || !manifest.resources.length) throw new Error("nothing to check");
+console.log(
+  `  discovery outputs verified for ${version}: ` +
+    `${pages} pages, ${manifest.resources.length} resources`,
+);

@@ -57,12 +57,14 @@ The repository follows *GitHub Flow* with *Conventional Commits*, as defined in
 4. After the owner approves, squash-merge and delete the branch. The approval can
    be on GitHub or an explicit statement in the active agent conversation.
 
-A feature that needs a contract starts with a specification in `spec/<slug>/v1/`,
+A feature that needs a contract starts with a specification in
+`docs/specs/<slug>/v1/`,
 as `.standards/specification-layout-and-lifecycle.md` describes. A fix does not.
 
 ## Verification
 
 `./scripts/verify.sh` runs every check below and is the gate for each pull request.
+It prints how many items each check selected, and a check that selected none fails.
 A release runs it again on the release commit. `uv.lock` pins the Python tools.
 
 | Check | Tool |
@@ -81,7 +83,7 @@ gives a model five real tasks. Put the result in the pull request.
 
 ### Security test plan
 
-A vulnerability of severity high or above blocks a release.
+An open finding of severity medium or above blocks a release.
 
 | Class | Method | Tool | Gate |
 |---|---|---|---|
@@ -104,12 +106,27 @@ These classes do not apply:
 - Containers: `.devcontainer/` is a development environment and is not published.
 - Gates that install or elevate: the scripts do neither.
 
+## Dependencies
+
+A new version waits seven days before it is used. `exclude-newer` in
+`pyproject.toml` and in the header of `mcp/brand_server.py` enforces this: set both to
+a date at least seven days ago, then run `uv lock` and
+`uv lock --script mcp/brand_server.py`. A security fix does not wait; the pull request
+names the advisory. Look up a new package in its registry before you install it, and
+record the result in the pull request.
+
 ## Releases
 
-1. Create `release/vX.Y.Z` from `main`. It holds one commit,
+1. Test the security of the external surface, the MCP server, as the skill
+   `s-security-test` describes. A person or an agent that did not write the change
+   does this. A major release, and at least one release every 12 months, covers all
+   tools and resources; any other release covers what changed. Put the tested commit,
+   the scope, and the findings by severity in the release pull request, or state that
+   the surface did not change.
+2. Create `release/vX.Y.Z` from `main`. It holds one commit,
    `chore(release): vX.Y.Z`, with the version metadata, the changelog, and the
    release page. Squash-merge it after the owner approves.
-2. From a clean, synchronized `main`, run `./scripts/release.sh vX.Y.Z`. It
+3. From a clean, synchronized `main`, run `./scripts/release.sh vX.Y.Z`. It
    verifies the site, tags the squash commit, creates the GitHub release, and
    publishes the versioned archive and the latest site.
 

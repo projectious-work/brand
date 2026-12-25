@@ -18,6 +18,10 @@ dev = [
 
 [tool.uv]
 package = false
+# Newer releases are ignored, also by the scripts. Before an update, set a date that
+# is at least seven days ago (SSC-031), here and in mcp/brand_server.py. For a
+# security fix, use exclude-newer-package and name the advisory in the pull request.
+exclude-newer = "2026-12-24T14:00:00Z"
 
 [tool.ruff]
 # The rules S (Bandit) are the static security analysis.

@@ -31,12 +31,25 @@ minor release, not a patch, and it is listed under Changed.
   slate scale, and the code and terminal colours are unchanged.
 - `scripts/check-tokens.sh` measures primary, secondary, and muted text on every
   elevation surface in all three appearances.
+- The repository follows the company standards v5.0.0.
+- `scripts/verify.sh` prints how many items each check selected and fails when a
+  check selected none.
+- New versions of Python packages wait seven days, except for security fixes.
+- The agent evaluation of the MCP server has limits for cost and tool calls.
+- A security test of the MCP server is part of each release that changes it, and an
+  open finding of severity medium or above blocks a release.
 
 ### Fixed
 
-- The licence file of Source Sans 3 names Adobe as the copyright holder, not
-  Google, and the one of IBM Plex Mono names the reserved font name "Plex". The
-  font files are unchanged.
+- Source Sans 3 and IBM Plex Mono are the complete, unchanged files of Adobe
+  (3.052R) and IBM (2.5.0) instead of Latin subsets, because a subset may not
+  carry the reserved font names "Source" and "Plex". The paths stay the same.
+  Source Sans 3 grows from 29 to 170 KB, each file of IBM Plex Mono from 15 to
+  about 50 KB. In native apps, the family name inside the Source Sans 3 file is
+  now `SourceSans3VF`. Its line height differs slightly where none is set.
+- The licence files of Source Sans 3 and IBM Plex Mono are the ones of Adobe and
+  IBM. Before, the first named Google as the copyright holder, and the second
+  left out the reserved font name "Plex".
 
 ## [v4.0.0] — 2026-12-24
 
