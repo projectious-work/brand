@@ -1,4 +1,4 @@
-# projectious.work brand — v4.0.0
+# projectious.work brand — v4.1.0
 
 > The normative, versioned brand and design-system contract for
 > projectious.work. Human documentation and clean Markdown are available

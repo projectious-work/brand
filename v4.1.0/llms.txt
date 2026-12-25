@@ -1,0 +1,39 @@
+# projectious.work brand — v4.1.0
+
+> The normative, versioned brand and design-system contract for
+> projectious.work. Human documentation and clean Markdown are available
+> without JavaScript.
+
+## Start
+
+- [AI consumer guide](https://projectious-work.github.io/brand/v4.1.0/docs/ai/)
+- [Documentation index](https://projectious-work.github.io/brand/v4.1.0/docs/index.md)
+- [Terminology: preferred terms, banned terms, glossary](https://projectious-work.github.io/brand/v4.1.0/docs/terminology/index.md)
+- [Token downloads](https://projectious-work.github.io/brand/v4.1.0/docs/tokens/index.md)
+
+## Foundations and use
+
+- [Foundations](https://projectious-work.github.io/brand/v4.1.0/docs/foundations/index.md)
+- [Logo](https://projectious-work.github.io/brand/v4.1.0/docs/logo/index.md)
+- [Interface](https://projectious-work.github.io/brand/v4.1.0/docs/interface/index.md)
+- [App design system for mobile apps](https://projectious-work.github.io/brand/v4.1.0/docs/app/index.md)
+- [Media](https://projectious-work.github.io/brand/v4.1.0/docs/media/index.md)
+- [Collateral](https://projectious-work.github.io/brand/v4.1.0/docs/collateral/index.md)
+
+## Governance
+
+- [Governance](https://projectious-work.github.io/brand/v4.1.0/docs/governance/index.md)
+- [Licensing](https://projectious-work.github.io/brand/v4.1.0/docs/governance/licensing/index.md)
+- [Trademark](https://projectious-work.github.io/brand/v4.1.0/docs/governance/trademark/index.md)
+- [Provenance](https://projectious-work.github.io/brand/v4.1.0/docs/governance/provenance/index.md)
+- [Changelog](https://github.com/projectious-work/brand/blob/main/CHANGELOG.md)
+
+## Machine-readable material
+
+- [CSS tokens](https://projectious-work.github.io/brand/v4.1.0/downloads/tokens/variables.css)
+- [JSON tokens](https://projectious-work.github.io/brand/v4.1.0/downloads/tokens/tokens.json)
+- [Tailwind tokens](https://projectious-work.github.io/brand/v4.1.0/downloads/tokens/tailwind.config.js)
+- [App JSON tokens](https://projectious-work.github.io/brand/v4.1.0/downloads/app/tokens.json)
+- [App CSS tokens](https://projectious-work.github.io/brand/v4.1.0/downloads/app/tokens.css)
+- [App CSS components](https://projectious-work.github.io/brand/v4.1.0/downloads/app/components.css)
+- [Public contract manifest](https://projectious-work.github.io/brand/v4.1.0/downloads/brand-manifest.json)

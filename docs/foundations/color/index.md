@@ -137,6 +137,9 @@ Configuration for tmux, WezTerm, Kitty, Ghostty, iTerm2, and Zellij is on the
 - **Body text targets 4.5:1**, large text (≥24px, or ≥18.66px bold) targets 3:1.
 - **Verify against the actual surface.** A step that passes on the app
   background may fail on an elevated panel.
+- **Use `--color-text-secondary` or `--color-text-muted` for quiet text**, not
+  `slate-11`. In navy and deep both are `#acbac6`, which clears 4.5:1 on every
+  elevation surface. `slate-dark-11` measures 3.71:1 on a dialog.
 
 ### Where an identity colour cannot carry text
 

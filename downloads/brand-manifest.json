@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "identity": "projectious.work brand",
-  "version": "v4.0.0",
+  "version": "v4.1.0",
   "authority": {
     "documentation": "src/content/docs/",
     "structuredTokens": "src/data/brand.yaml",
@@ -961,12 +961,12 @@
       "appearance": "light"
     },
     "--color-text-secondary-navy": {
-      "value": "#97a8b8",
+      "value": "#acbac6",
       "role": "Supporting text",
       "appearance": "navy"
     },
     "--color-text-secondary-deep": {
-      "value": "#97a8b8",
+      "value": "#acbac6",
       "role": "Supporting text",
       "appearance": "deep"
     },
@@ -976,12 +976,12 @@
       "appearance": "light"
     },
     "--color-text-muted-navy": {
-      "value": "#97a8b8",
+      "value": "#acbac6",
       "role": "Captions and low-emphasis text",
       "appearance": "navy"
     },
     "--color-text-muted-deep": {
-      "value": "#97a8b8",
+      "value": "#acbac6",
       "role": "Captions and low-emphasis text",
       "appearance": "deep"
     },

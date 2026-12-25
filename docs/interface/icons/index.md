@@ -26,7 +26,7 @@ on the same grid with the same stroke, caps, joins, and single-colour outline.
 
 ## Colour and state
 
-- Default icons use the secondary foreground (`slate-11`).
+- Default icons use the secondary foreground (`--color-text-secondary`).
 - Active or selected icons use the primary foreground (`midnight-9` on light).
 - Danger uses the danger token only when danger is the icon's meaning.
 - Colour never decorates an otherwise neutral list of categories.
