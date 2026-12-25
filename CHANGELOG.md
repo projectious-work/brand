@@ -19,11 +19,20 @@ documentation are not.
 
 ## [Unreleased]
 
+### Changed
+
+- Source Sans 3 and IBM Plex Mono are the complete, unchanged files of Adobe
+  (3.052R) and IBM (2.5.0) instead of Latin subsets, because a subset may not
+  carry the reserved font names "Source" and "Plex". The paths stay the same.
+  Source Sans 3 grows from 29 to 170 KB, each file of IBM Plex Mono from 15 to
+  about 50 KB. In native apps, the family name inside the Source Sans 3 file is
+  now `SourceSans3VF`. Its line height differs slightly where none is set.
+
 ### Fixed
 
-- The licence file of Source Sans 3 names Adobe as the copyright holder, not
-  Google, and the one of IBM Plex Mono names the reserved font name "Plex". The
-  font files are unchanged.
+- The licence files of Source Sans 3 and IBM Plex Mono are the ones of Adobe and
+  IBM. Before, the first named Google as the copyright holder, and the second
+  left out the reserved font name "Plex".
 
 ## [v4.0.0] — 2026-12-24
 
