@@ -2,6 +2,9 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = ["mcp==2.4.1"]
+#
+# [tool.uv]
+# exclude-newer = "2026-12-24T14:00:00Z" # see pyproject.toml
 # ///
 """Read-only MCP server for the released projectious.work brand contract.
 

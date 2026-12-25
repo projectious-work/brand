@@ -22,4 +22,4 @@ e07fd1167c2aaaa6fb965dd66e1e73b13c9c95b76b2d648b6e938780f30b37af  src/static/fon
 7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da  src/static/fonts/brand/licenses/ibm-plex-mono-OFL.txt
 EOF
 
-echo "  four WOFF2 files and three OFL licences match their pinned hashes"
+echo "  4 pinned WOFF2 files and 3 OFL licences match their hashes"

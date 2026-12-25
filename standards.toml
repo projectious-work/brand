@@ -18,3 +18,4 @@ system = "github-issues"
 [agents]
 models = { default = "claude-opus-5-6" }
 ai_services = ["Anthropic API (Claude Code)"]
+service_data_class = { "Anthropic API (Claude Code)" = "internal" }

@@ -19,6 +19,16 @@ documentation are not.
 
 ## [Unreleased]
 
+### Changed
+
+- The repository follows the company standards v5.0.0.
+- `scripts/verify.sh` prints how many items each check selected and fails when a
+  check selected none.
+- New versions of Python packages wait seven days, except for security fixes.
+- The agent evaluation of the MCP server has limits for cost and tool calls.
+- A security test of the MCP server is part of each release that changes it, and an
+  open finding of severity medium or above blocks a release.
+
 ### Fixed
 
 - Source Sans 3 and IBM Plex Mono are the complete, unchanged files of Adobe
