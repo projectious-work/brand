@@ -18,6 +18,14 @@ All files located in folders designated for brand identity (e.g., `/assets`, `/b
 ## 2a. Document Templates (Proprietary / Source-Available)
 All files located in template directories (e.g., `/brand/templates`) — including LaTeX (`.tex`) and Typst (`.typ`) files — contain embedded brand identity (colors, fonts, tagline) and are governed by the same terms as Brand Assets in Section 2 above. You may use them as structural reference for your own templates, but you may **not** reproduce or distribute them with projectious.work brand elements intact without prior written consent.
 
+## 2b. Theme for Generated Standards Pages
+The folder `src/static/downloads/standards-theme/` contains logo files, typefaces, and color values for the HTML pages that the tool of `projectious-work/standards` generates.
+
+* **Repositories of the Owner:** Repositories that belong to projectious.work, public ones included, may copy and distribute this folder unmodified and may publish pages generated with it.
+* **Everyone else:** Section 2 applies to the logo files. This includes copies that are obtained from such a repository, for example a fork.
+* **Color values** in `theme.toml` are under the MIT License of Section 3.
+* **Typefaces** are third-party software under the SIL Open Font License 1.1. Its text is in `licenses/` and must stay with the font files.
+
 ## 3. Software, Scripts, and AI Files (MIT License)
 All source code, automation scripts, and AI-related configuration files (e.g., `.py`, `.js`, `.sh`, `.json`, `.yaml`) are provided under the **MIT License**:
 

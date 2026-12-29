@@ -26,6 +26,11 @@ embed brand identity (colours, fonts, tagline). You may use them as structural
 reference for your own templates, but not redistribute them with projectious.work
 branding intact.
 
+The [theme for generated standards pages](/docs/themes/standards/) contains the
+logo. Repositories of projectious.work may copy its folder unchanged, also when they
+are public. For everyone else, and for forks of such a repository, the logo stays
+reserved.
+
 ## Code, scripts, and tokens — MIT
 
 Source code, automation scripts, and configuration files (`.py`, `.js`, `.sh`,

@@ -27,6 +27,15 @@ For mobile apps and other touch-first products. See
 | [App components, CSS](/downloads/app/components.css) | Ready-made components, needs the token file |
 | [App tokens, JSON](/downloads/app/tokens.json) | Native apps, generators, and design tools |
 
+## Theme for generated standards pages
+
+For repositories of projectious.work that use the company standards. See
+[Generated standards pages](/docs/themes/standards/).
+
+| Download | Use |
+|---|---|
+| [Theme file, TOML](/downloads/standards-theme/theme.toml) | Colours, fonts, radius, and logo paths. Copy the whole folder, not only this file |
+
 ## Marks
 
 SVG is the default for interfaces, documents, slides, and the web. Use PNG only

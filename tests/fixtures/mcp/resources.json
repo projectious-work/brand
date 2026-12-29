@@ -133,5 +133,15 @@
     "mimeType": "text/css",
     "name": "app-components-css",
     "uri": "brand://VERSION/app-components-css"
+  },
+  {
+    "mimeType": "text/markdown",
+    "name": "standards-theme-guide",
+    "uri": "brand://VERSION/standards-theme-guide"
+  },
+  {
+    "mimeType": "text/plain",
+    "name": "standards-theme",
+    "uri": "brand://VERSION/standards-theme"
   }
 ]

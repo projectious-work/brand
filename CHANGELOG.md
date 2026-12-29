@@ -24,6 +24,12 @@ minor release, not a patch, and it is listed under Changed.
 
 ### Added
 
+- A theme for the HTML pages that the tool of `projectious-work/standards` generates,
+  in `src/static/downloads/standards-theme/`: colours, fonts with their licences, and
+  logo. It is generated from the brand tokens. See
+  [Generated standards pages](https://projectious-work.github.io/brand/docs/themes/standards/).
+- `LICENSE.md`, section 2b: repositories of projectious.work may copy this folder
+  unchanged, also when they are public. For everyone else the logo stays reserved.
 - `--border-strong` has a light value, `#7490b2`, and is in every export. It is the
   boundary of inputs and neutral buttons. `--color-border` stays for cards and
   dividers.
