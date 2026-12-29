@@ -53,6 +53,9 @@ minor release, not a patch, and it is listed under Changed.
   measures at least 5.30:1 and 3.23:1.
 - `scripts/check-tokens.sh` measures the strong border and the chart series on the
   page and on a card in all three appearances.
+- The repository follows the company standards v5.3.0.
+- `scripts/release.sh` needs a file with the approved release description and
+  publishes it as the GitHub release, instead of the bare tag message.
 
 ### Fixed
 

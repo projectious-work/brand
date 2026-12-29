@@ -125,10 +125,14 @@ record the result in the pull request.
    the surface did not change.
 2. Create `release/vX.Y.Z` from `main`. It holds one commit,
    `chore(release): vX.Y.Z`, with the version metadata, the changelog, and the
-   release page. Squash-merge it after the owner approves.
-3. From a clean, synchronized `main`, run `./scripts/release.sh vX.Y.Z`. It
-   verifies the site, tags the squash commit, creates the GitHub release, and
-   publishes the versioned archive and the latest site.
+   release page. Its pull request contains the title and the full description of the
+   GitHub release with the sections of `DOC-061`; a link to the changelog is not
+   enough. Squash-merge it after the owner approves.
+3. Save the approved description as a file outside the repository, with the title as
+   its first line, `# <title>`. From a clean, synchronized `main`, run
+   `./scripts/release.sh vX.Y.Z <file>`. It verifies the site, tags the squash
+   commit, creates the GitHub release with this description, and publishes the
+   versioned archive and the latest site.
 
 `gh-pages` holds generated output only. Never develop on it.
 
