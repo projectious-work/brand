@@ -41,7 +41,7 @@ Five variants, three sizes. Plus Jakarta Sans 500, 6px radius, 200ms transitions
 | **Primary** | `midnight-9` | none | white | 12.75:1 | Default action |
 | **Accent** | `accent-solid` `#cc4528` | none | white | 4.72:1 | The single most important action |
 | **Outline** | transparent | 1.5px `orange-9` | `orange-11` | 5.13:1 | Secondary action |
-| **Ghost** | transparent | 1px border | `slate-9` | — | Tertiary, toolbars |
+| **Ghost** | transparent | 1.5px `--border-strong` | `slate-9` | — | Tertiary, toolbars |
 | **Danger** | `--color-danger` | none | `--on-solid-danger` | Appearance-specific | Destructive action |
 
 {{% callout title="Accent buttons fill with accent-solid, not step 9" type="warning" %}}
@@ -70,8 +70,8 @@ action.
 
 ## Inputs
 
-Default height 40px (sm 32, lg 48). Source Sans 3 at 14px, a 1.5px semantic
-border, and the accent at 12% as the 3px focus halo.
+Default height 40px (sm 32, lg 48). Source Sans 3 at 14px, a 1.5px
+`--border-strong` border, and the accent at 12% as the 3px focus halo.
 
 {{< demo label="Text, textarea, select" variant="grid" >}}
 <div class="pj-field">
@@ -92,7 +92,7 @@ border, and the accent at 12% as the 3px focus halo.
 <div class="pj-field">
   <span class="pj-field__label">Default</span>
   <input class="pj-input" type="text" value="agents/auditor" readonly>
-  <span class="pj-field__hint">semantic border</span>
+  <span class="pj-field__hint">strong border</span>
 </div>
 <div class="pj-field">
   <span class="pj-field__label">Focus</span>

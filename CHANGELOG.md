@@ -22,6 +22,31 @@ minor release, not a patch, and it is listed under Changed.
 
 ## [Unreleased]
 
+### Added
+
+- `--border-strong` has a light value, `#7490b2`, and is in every export. It is the
+  boundary of inputs and neutral buttons. `--color-border` stays for cards and
+  dividers.
+- `--chart-1`, `--chart-2`, and `--chart-3` for the three chart series in every
+  export. Light keeps `midnight-9`, `orange-9`, and `slate-9`. Navy and deep use
+  `#c5daf0`, `#e05232`, and `#627a92`, because `midnight-9` measures at most 1.42:1
+  there. There is still no fourth series.
+
+### Changed
+
+- `--border-strong` is `#627a92` in navy and deep instead of `#4d7098` and
+  `#3a5c7e`, which measured down to 2.80:1 and 2.41:1. It now clears 3:1 on the page
+  and on a card.
+- Inputs, ghost buttons, and page buttons in the guide use `--border-strong`.
+- `scripts/check-tokens.sh` measures the strong border and the chart series on the
+  page and on a card in all three appearances.
+
+### Fixed
+
+- Plus Jakarta Sans is the complete, unchanged file of its publisher (version
+  2.071) instead of a Latin subset, with the publisher's licence text. The path
+  stays the same, and the file grows from 27 to 61 KB. All fonts are now originals.
+
 ## [v4.2.0] — 2026-12-26
 
 ### Added

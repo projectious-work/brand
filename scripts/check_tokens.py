@@ -144,6 +144,30 @@ for token, text in surfaces.items():
     for appearance in ("light", "navy", "deep"):
         check_elevations(token, appearance, text[appearance])
 
+strong = surfaces["--border-strong"]
+light_ratio, dark_ratio = strong["contrast"].split(" / ")
+check_contrast("--border-strong.light", strong["light"], page["light"], light_ratio, 3)
+check_contrast("--border-strong.deep", strong["deep"], page["deep"], dark_ratio, 3)
+
+for appearance in ("light", "navy", "deep"):
+    grounds = (page[appearance], surfaces["--color-surface"][appearance])
+    marks = {"--border-strong": strong[appearance]}
+    for item in brand["charts"]:
+        series = item[appearance]
+        marks[item["token"]] = series["color"]
+        weakest = min(grounds, key=lambda ground: contrast(series["color"], ground))
+        check_contrast(
+            f"{item['token']}.{appearance}",
+            series["color"],
+            weakest,
+            series["contrast"],
+            3,
+        )
+    for token, color in marks.items():
+        for ground in grounds:
+            if contrast(color, ground) < 3:
+                problems.append(f"{token}.{appearance}: below 3:1 on {ground}")
+
 for item in brand["semantic"]:
     where = f"semantic.{item['role']}"
     for mode, appearances in (("light", ("light",)), ("dark", ("navy", "deep"))):

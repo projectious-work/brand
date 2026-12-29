@@ -38,6 +38,10 @@
   --pj-surface: #ffffff;
   --pj-surface-subtle: #{$midnight-2};
   --pj-border: #{$slate-5}; // 1.55:1 — a divider you can see, still not a line you read
+  --pj-border-strong: #{$midnight-8}; // 3.13:1 — the boundary of a control
+  --pj-chart-1: #{$midnight-9};
+  --pj-chart-2: #{$orange-9};
+  --pj-chart-3: #{$slate-9};
   --pj-text-muted: #{$slate-9};
   --pj-focus: #{$orange-10};
   // Constant in every appearance, like the solid action fill it names.
@@ -115,6 +119,10 @@
   --pj-surface: #1a2b3e;
   --pj-surface-subtle: #20354d;
   --pj-border: #2e4b68;
+  --pj-border-strong: #{$slate-dark-10};
+  --pj-chart-1: #{$midnight-dark-12};
+  --pj-chart-2: #{$orange-dark-9};
+  --pj-chart-3: #{$slate-dark-10};
   --pj-text-muted: #{$text-secondary-dark};
   --pj-focus: #{$orange-dark-11};
   --pj-action: #{$orange-10};

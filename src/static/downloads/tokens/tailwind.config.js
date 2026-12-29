@@ -74,12 +74,18 @@ module.exports = {
         info: { DEFAULT: '#2563c9', bg: '#dae2ec', fg: '#2f5fa8' },
         infoNavy: { DEFAULT: '#8aacc8', bg: '#1a2b3e', fg: '#93bfe4' },
         infoDeep: { DEFAULT: '#8aacc8', bg: '#1a2b3e', fg: '#93bfe4' },
-        // Tag pairs and the strong focus ring.
+        // Tag pairs, chart series, control border, and the strong focus ring.
         tag: { DEFAULT: '#dae2ec', fg: '#1d3352', accent: '#fde0d5', 'accent-fg': '#6e2714' },
+        chart: { 1: '#1d3352', 2: '#e05232', 3: '#546a82' },
+        borderStrong: '#7490b2',
         focusStrong: '#1d3352',
         tagNavy: { DEFAULT: '#20354d', fg: '#c5daf0', accent: '#3d1e13', 'accent-fg': '#f09878' },
+        chartNavy: { 1: '#c5daf0', 2: '#e05232', 3: '#627a92' },
+        borderStrongNavy: '#627a92',
         focusStrongNavy: '#c5daf0',
         tagDeep: { DEFAULT: '#1a2b3e', fg: '#c5daf0', accent: '#3d1e13', 'accent-fg': '#f09878' },
+        chartDeep: { 1: '#c5daf0', 2: '#e05232', 3: '#627a92' },
+        borderStrongDeep: '#627a92',
         focusStrongDeep: '#c5daf0',
         // Terminal — one dark surface, sixteen ANSI slots plus chrome.
         terminal: {

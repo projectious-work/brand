@@ -53,13 +53,17 @@ def ramp(scale: dict[str, Any], appearance: str) -> list[str]:
 
 
 def role_css(brand: dict[str, Any], appearance: str) -> list[str]:
-    """Tag pairs and the strong focus ring for one appearance."""
+    """Tag pairs, chart series, and the strong focus ring for one appearance."""
     lines = []
     for item in brand["tags"]:
         pair = item[appearance]
         lines.append(
             f"  {item['bgToken']}: {pair['bg']};  {item['textToken']}: {pair['text']};   /* {pair['contrast']} */"
         )
+    lines.extend(
+        f"  {item['token']}: {item[appearance]['color']};   /* {item[appearance]['contrast']} */"
+        for item in brand["charts"]
+    )
     ring = brand["focusRing"]
     lines.append(
         f"  {ring['token']}: {ring[appearance]['color']};   /* {ring[appearance]['contrast']} on --color-bg */"
@@ -113,9 +117,11 @@ def css(brand: dict[str, Any]) -> str:
             f"  --color-{key}-dark: {item['darkSolid']};  --color-{key}-dark-bg: {item['darkTint']};  --color-{key}-dark-fg: {item['darkOnTint']};"
         )
     for item in brand["surfaces"]:
-        key = re.sub(r"^--color-", "", item["token"])
         lines.append(
-            f"  --color-{key}-light: {item['light']};  --color-{key}-navy: {item['navy']};  --color-{key}-deep: {item['deep']};"
+            "  "
+            + "  ".join(
+                f"{item['token']}-{mode}: {item[mode]};" for mode in APPEARANCES
+            )
         )
     for item in brand["tags"]:
         for token, field in ((item["bgToken"], "bg"), (item["textToken"], "text")):
@@ -125,6 +131,13 @@ def css(brand: dict[str, Any]) -> str:
                     f"{token}-{mode}: {item[mode][field]};" for mode in APPEARANCES
                 )
             )
+    lines.extend(
+        "  "
+        + "  ".join(
+            f"{item['token']}-{mode}: {item[mode]['color']};" for mode in APPEARANCES
+        )
+        for item in brand["charts"]
+    )
     ring_token = brand["focusRing"]["token"]
     lines.append(
         "  "
@@ -159,7 +172,11 @@ def css(brand: dict[str, Any]) -> str:
         lines.append(f"  {item['token']}: {item['light']};{note}")
     ring = brand["focusRing"]
     lines.extend(
-        ("", "  /* Tag pairs and the strong focus ring */", *role_css(brand, "light"))
+        (
+            "",
+            "  /* Tag pairs, chart series, and the strong focus ring */",
+            *role_css(brand, "light"),
+        )
     )
     lines.append(
         f"  {ring['token']}-width: {ring['width']};  {ring['token']}-offset: {ring['offset']};"
@@ -298,7 +315,7 @@ def css(brand: dict[str, Any]) -> str:
             else ""
         )
         dark.append(f"  {item['token']}: {item['navy']};{note}")
-    dark.extend(("  --surface-2: #20354d;", "  --border-strong: #4d7098;"))
+    dark.append("  --surface-2: #20354d;")
     dark.extend(role_css(brand, "navy"))
     for i, surface in enumerate(brand["elevationAppearances"]["navy"]["surfaces"]):
         dark.append(f"  --elevated-{i}: {surface};")
@@ -341,7 +358,6 @@ def css(brand: dict[str, Any]) -> str:
             "  --color-surface: #131e2b;",
             "  --color-border: #263f5a;",
             "  --surface-2: #1a2b3e;",
-            "  --border-strong: #3a5c7e;",
             *role_css(brand, "deep"),
             *deep_elevation,
             "}",
@@ -365,6 +381,7 @@ def token_json(brand: dict[str, Any]) -> str:
         "semantic": {},
         "surface": {},
         "tag": {},
+        "chart": {},
         "focusRing": {},
         "font": {},
         "type": {},
@@ -433,6 +450,14 @@ def token_json(brand: dict[str, Any]) -> str:
                 }
                 for mode in APPEARANCES
             },
+        }
+    for item in brand["charts"]:
+        out["chart"][str(item["series"])] = {
+            mode: value(
+                item[mode]["color"],
+                f"{item[mode]['step']}, at least {item[mode]['contrast']} on page and card",
+            )
+            for mode in APPEARANCES
         }
     ring = brand["focusRing"]
     out["focusRing"]["strong"] = {
@@ -578,7 +603,10 @@ def tailwind(brand: dict[str, Any]) -> str:
                 f"        {key}Deep: {{ DEFAULT: '{item['darkSolid']}', bg: '{item['darkTint']}', fg: '{item['darkOnTint']}' }},",
             )
         )
-    lines.append("        // Tag pairs and the strong focus ring.")
+    strong = {item["token"]: item for item in brand["surfaces"]}["--border-strong"]
+    lines.append(
+        "        // Tag pairs, chart series, control border, and the strong focus ring."
+    )
     for suffix, mode in (("", "light"), ("Navy", "navy"), ("Deep", "deep")):
         neutral, accent = (
             next(t for t in brand["tags"] if t["role"] == role)[mode]
@@ -587,6 +615,11 @@ def tailwind(brand: dict[str, Any]) -> str:
         lines.append(
             f"        tag{suffix}: {{ DEFAULT: '{neutral['bg']}', fg: '{neutral['text']}', accent: '{accent['bg']}', 'accent-fg': '{accent['text']}' }},"
         )
+        series = ", ".join(
+            f"{item['series']}: '{item[mode]['color']}'" for item in brand["charts"]
+        )
+        lines.append(f"        chart{suffix}: {{ {series} }},")
+        lines.append(f"        borderStrong{suffix}: '{strong[mode]}',")
         lines.append(
             f"        focusStrong{suffix}: '{brand['focusRing'][mode]['color']}',"
         )

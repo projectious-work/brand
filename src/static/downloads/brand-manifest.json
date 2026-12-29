@@ -1017,17 +1017,77 @@
     },
     "--color-border-light": {
       "value": "#cdd0d5",
-      "role": "Dividers and component borders",
+      "role": "Dividers and card borders",
       "appearance": "light"
     },
     "--color-border-navy": {
       "value": "#2e4b68",
-      "role": "Dividers and component borders",
+      "role": "Dividers and card borders",
       "appearance": "navy"
     },
     "--color-border-deep": {
       "value": "#263f5a",
-      "role": "Dividers and component borders",
+      "role": "Dividers and card borders",
+      "appearance": "deep"
+    },
+    "--border-strong-light": {
+      "value": "#7490b2",
+      "role": "Boundary of inputs and neutral buttons",
+      "appearance": "light"
+    },
+    "--border-strong-navy": {
+      "value": "#627a92",
+      "role": "Boundary of inputs and neutral buttons",
+      "appearance": "navy"
+    },
+    "--border-strong-deep": {
+      "value": "#627a92",
+      "role": "Boundary of inputs and neutral buttons",
+      "appearance": "deep"
+    },
+    "--chart-1-light": {
+      "value": "#1d3352",
+      "role": "Chart series 1 of 3",
+      "appearance": "light"
+    },
+    "--chart-1-navy": {
+      "value": "#c5daf0",
+      "role": "Chart series 1 of 3",
+      "appearance": "navy"
+    },
+    "--chart-1-deep": {
+      "value": "#c5daf0",
+      "role": "Chart series 1 of 3",
+      "appearance": "deep"
+    },
+    "--chart-2-light": {
+      "value": "#e05232",
+      "role": "Chart series 2 of 3",
+      "appearance": "light"
+    },
+    "--chart-2-navy": {
+      "value": "#e05232",
+      "role": "Chart series 2 of 3",
+      "appearance": "navy"
+    },
+    "--chart-2-deep": {
+      "value": "#e05232",
+      "role": "Chart series 2 of 3",
+      "appearance": "deep"
+    },
+    "--chart-3-light": {
+      "value": "#546a82",
+      "role": "Chart series 3 of 3",
+      "appearance": "light"
+    },
+    "--chart-3-navy": {
+      "value": "#627a92",
+      "role": "Chart series 3 of 3",
+      "appearance": "navy"
+    },
+    "--chart-3-deep": {
+      "value": "#627a92",
+      "role": "Chart series 3 of 3",
       "appearance": "deep"
     },
     "--tag-bg-light": {

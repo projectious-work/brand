@@ -99,11 +99,18 @@ for item in brand["semantic"]:
             }
 
 for item in brand["surfaces"]:
-    name = item["token"].removeprefix("--color-")
     for appearance in ("light", "navy", "deep"):
-        tokens[f"--color-{name}-{appearance}"] = {
+        tokens[f"{item['token']}-{appearance}"] = {
             "value": item[appearance],
             "role": item["use"],
+            "appearance": appearance,
+        }
+
+for item in brand["charts"]:
+    for appearance in ("light", "navy", "deep"):
+        tokens[f"{item['token']}-{appearance}"] = {
+            "value": item[appearance]["color"],
+            "role": f"Chart series {item['series']} of 3",
             "appearance": appearance,
         }
 
