@@ -38,6 +38,10 @@
   --pj-surface: #ffffff;
   --pj-surface-subtle: #{$midnight-2};
   --pj-border: #{$slate-5}; // 1.55:1 — a divider you can see, still not a line you read
+  --pj-border-strong: #{$midnight-8}; // 3.13:1 — the boundary of a control
+  --pj-chart-1: #{$midnight-9};
+  --pj-chart-2: #{$orange-9};
+  --pj-chart-3: #{$slate-9};
   --pj-text-muted: #{$slate-9};
   --pj-focus: #{$orange-10};
   // Constant in every appearance, like the solid action fill it names.
@@ -57,9 +61,13 @@
   --pj-elevated-1: #ffffff;
   --pj-elevated-2: #ffffff;
   --pj-elevated-3: #ffffff;
-  --pj-rim-1: none;
-  --pj-rim-2: none;
-  --pj-rim-3: none;
+  --pj-shadow-1: 0 1px 3px rgba(0,0,0,0.06);
+  --pj-shadow-2: 0 4px 12px rgba(0,0,0,0.08);
+  --pj-shadow-3: 0 8px 24px rgba(0,0,0,0.12);
+  --pj-toggle-off: #{$slate-9};
+  --pj-rim-1: 0 0 0 0 transparent; // `none` would void a box-shadow list
+  --pj-rim-2: 0 0 0 0 transparent; // `none` would void a box-shadow list
+  --pj-rim-3: 0 0 0 0 transparent; // `none` would void a box-shadow list
 
   // Motion (generated from src/data/brand.yaml)
   --pj-duration-micro: 100ms;
@@ -115,6 +123,10 @@
   --pj-surface: #1a2b3e;
   --pj-surface-subtle: #20354d;
   --pj-border: #2e4b68;
+  --pj-border-strong: #{$slate-dark-10};
+  --pj-chart-1: #{$midnight-dark-12};
+  --pj-chart-2: #{$orange-dark-9};
+  --pj-chart-3: #{$slate-dark-10};
   --pj-text-muted: #{$text-secondary-dark};
   --pj-focus: #{$orange-dark-11};
   --pj-action: #{$orange-10};
@@ -130,6 +142,10 @@
   --pj-elevated-1: #1a2b3e;
   --pj-elevated-2: #263f5a;
   --pj-elevated-3: #2e4b68;
+  --pj-shadow-1: 0 1px 3px rgba(0,0,0,0.40);
+  --pj-shadow-2: 0 4px 12px rgba(0,0,0,0.50);
+  --pj-shadow-3: 0 8px 24px rgba(0,0,0,0.60);
+  --pj-toggle-off: #{$slate-dark-10};
   --pj-rim-1: inset 0 1px 0 rgba(255, 255, 255, .05);
   --pj-rim-2: inset 0 1px 0 rgba(255, 255, 255, .09);
   --pj-rim-3: inset 0 1px 0 rgba(255, 255, 255, .14);

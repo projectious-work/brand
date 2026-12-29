@@ -36,12 +36,13 @@ scripts/check-tokens.sh
 | Identity | Midnight, orange, and slate shortcuts; accent-solid for white-labelled controls |
 | Scales | Three twelve-step ramps, pinned separately for light, navy, and deep |
 | Semantics | Success, warning, danger, and info as solid, tint, and on-tint foreground |
-| Surfaces | Page, raised surface, subtle surface, border, and three text levels per appearance |
+| Surfaces | Page, raised surface, subtle surface, border, strong border for controls, and text levels per appearance |
+| Charts | Three categorical series per appearance |
 | Tags | Neutral and accent pairs of background and text per appearance |
 | Focus | Strong focus ring colour per appearance, 2px width, and 2px offset |
 | Type | Three font roles, eleven scalable type roles, weights, line heights, and tracking |
 | Layout | Nine spacing steps, four breakpoints, 1100px container, 65ch measure, and 44px touch floor |
-| Shape and depth | Five radii, four shadows, dark-surface elevation steps, and rims |
+| Shape and depth | Five radii, four shadows with values per appearance, dark-surface elevation steps, and rims |
 | Motion | Four durations and two easing curves |
 | Syntax | Ten dark-panel roles plus ten separately measured light-panel roles |
 | Terminal | Dark-default and optional-light sixteen-slot ANSI palettes plus chrome |

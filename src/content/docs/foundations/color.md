@@ -196,15 +196,19 @@ when colour stops being the right tool.
 
 ### Categorical: three series
 
-| Series | Token | Hex | On white |
-|---|---|---|---|
-| 1 | `--midnight-9` | `#1d3352` | 12.75:1 |
-| 2 | `--orange-9` | `#e05232` | 3.87:1 |
-| 3 | `--slate-9` | `#546a82` | 5.58:1 |
+| Series | Token | Light | On white | Navy and deep | On a card, navy / deep |
+|---|---|---|---|---|---|
+| 1 | `--chart-1` | `midnight-9` `#1d3352` | 12.75:1 | `midnight-12` `#c5daf0` | 10.05:1 / 11.74:1 |
+| 2 | `--chart-2` | `orange-9` `#e05232` | 3.87:1 | `orange-9` `#e05232` | 3.72:1 / 4.34:1 |
+| 3 | `--chart-3` | `slate-9` `#546a82` | 5.58:1 | `slate-10` `#627a92` | 3.23:1 / 3.78:1 |
 
-One step-9 solid per family, in that order. All three clear the **3:1 non-text
-contrast floor** against a white plot area, so a bar or a line is visible
-without a border.
+One colour per family, in that order. In light all three are step 9. In navy and
+deep, `midnight-9` measures at most 1.42:1 and `slate-9` falls to 2.58:1 on a navy
+card, so series 1 and 3 take a lighter step of the same family. All three clear
+the **3:1 non-text contrast floor** on the page and on a card in every appearance,
+so a bar or a line is visible without a border. Do not place a chart on a floating
+panel or a dialog in navy or deep: series 2 and 3 fall below 3:1 on at least one
+of these surfaces.
 
 Assign them in order and keep the assignment stable across every chart in a
 deck or a dashboard: if midnight is "cloud" on slide four, it is "cloud" on
@@ -213,14 +217,14 @@ than a fourth series would have gained them.
 
 {{< demo label="Three-series grouped bars — the whole categorical palette" variant="stack" >}}
 <div style="display:flex;align-items:flex-end;gap:1.5rem;height:132px;padding:0 .25rem;border-bottom:1px solid var(--pj-slate-4)">
-  <div style="display:flex;align-items:flex-end;gap:3px;height:100%"><span style="width:18px;height:78%;background:var(--pj-midnight-9);display:block"></span><span style="width:18px;height:52%;background:var(--pj-orange-9);display:block"></span><span style="width:18px;height:35%;background:var(--pj-slate-9);display:block"></span></div>
-  <div style="display:flex;align-items:flex-end;gap:3px;height:100%"><span style="width:18px;height:61%;background:var(--pj-midnight-9);display:block"></span><span style="width:18px;height:70%;background:var(--pj-orange-9);display:block"></span><span style="width:18px;height:28%;background:var(--pj-slate-9);display:block"></span></div>
-  <div style="display:flex;align-items:flex-end;gap:3px;height:100%"><span style="width:18px;height:44%;background:var(--pj-midnight-9);display:block"></span><span style="width:18px;height:38%;background:var(--pj-orange-9);display:block"></span><span style="width:18px;height:66%;background:var(--pj-slate-9);display:block"></span></div>
+  <div style="display:flex;align-items:flex-end;gap:3px;height:100%"><span style="width:18px;height:78%;background:var(--pj-chart-1);display:block"></span><span style="width:18px;height:52%;background:var(--pj-chart-2);display:block"></span><span style="width:18px;height:35%;background:var(--pj-chart-3);display:block"></span></div>
+  <div style="display:flex;align-items:flex-end;gap:3px;height:100%"><span style="width:18px;height:61%;background:var(--pj-chart-1);display:block"></span><span style="width:18px;height:70%;background:var(--pj-chart-2);display:block"></span><span style="width:18px;height:28%;background:var(--pj-chart-3);display:block"></span></div>
+  <div style="display:flex;align-items:flex-end;gap:3px;height:100%"><span style="width:18px;height:44%;background:var(--pj-chart-1);display:block"></span><span style="width:18px;height:38%;background:var(--pj-chart-2);display:block"></span><span style="width:18px;height:66%;background:var(--pj-chart-3);display:block"></span></div>
 </div>
 <div style="display:flex;gap:1rem;margin-top:.625rem;font-size:.75rem;color:var(--pj-muted-fg)">
-  <span><span style="display:inline-block;width:9px;height:9px;background:var(--pj-midnight-9);margin-right:.3rem"></span>Cloud</span>
-  <span><span style="display:inline-block;width:9px;height:9px;background:var(--pj-orange-9);margin-right:.3rem"></span>Agentic AI</span>
-  <span><span style="display:inline-block;width:9px;height:9px;background:var(--pj-slate-9);margin-right:.3rem"></span>Agile</span>
+  <span><span style="display:inline-block;width:9px;height:9px;background:var(--pj-chart-1);margin-right:.3rem"></span>Cloud</span>
+  <span><span style="display:inline-block;width:9px;height:9px;background:var(--pj-chart-2);margin-right:.3rem"></span>Agentic AI</span>
+  <span><span style="display:inline-block;width:9px;height:9px;background:var(--pj-chart-3);margin-right:.3rem"></span>Agile</span>
 </div>
 {{< /demo >}}
 
@@ -228,10 +232,10 @@ than a fourth series would have gained them.
 `orange-9` against `slate-9` measures **1.44:1**. On screen they are easy to
 tell apart — orange against blue-grey is also one of the safest pairs for the
 common colour-vision deficiencies. Printed in greyscale, or on a projector with
-the colour turned down, they merge.
+the colour turned down, they merge. In navy and deep the pair measures 1.15:1.
 
-So when exactly two series are being compared, use **midnight-9 and orange-9**
-(3.29:1) and leave slate for the third. And direct-label every series — the
+So when exactly two series are being compared, use **series 1 and 2** (3.29:1 in
+light, 2.70:1 in navy and deep) and leave slate for the third. And direct-label every series — the
 legend is the fallback, not the mechanism.
 {{% /callout %}}
 

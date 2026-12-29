@@ -132,7 +132,7 @@ $input-btn-padding-x: 0.875rem;
 // slate-7 is a divider, not a control edge: it measures 2.13:1 on white, which
 // leaves an input with no perceivable boundary. Controls whose border *is* the
 // affordance take the strong border step. See --pj-border-strong.
-$input-border-color: $slate-9;
+$input-border-color: $midnight-8;
 $input-focus-border-color: $orange-9;
 $input-btn-focus-width: 3px;
 $input-btn-focus-color: rgba($orange-9, 0.12);
