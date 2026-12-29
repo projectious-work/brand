@@ -39,6 +39,13 @@ for scale in ("midnight", "orange", "slate"):
     for index, value in enumerate(brand["scales"][scale]["dark"], 1):
         check(f"{scale}-dark-{index}", value, f"scales.{scale}.dark[{index}]")
 
+site_tokens = (ROOT / "src/assets/scss/_tokens.scss").read_text()
+for item in brand["elevation"]:
+    if "dark" in item:
+        found = re.findall(rf"--pj-{item['name']}: (.+);", site_tokens)
+        if found != [item["value"], item["dark"]]:
+            problems.append(f"elevation.{item['name']}: _tokens.scss has {found}")
+
 dark_text_names = {
     "--color-text-secondary": "text-secondary-dark",
     "--color-text-muted": "text-secondary-dark",
@@ -143,6 +150,30 @@ for token, text in surfaces.items():
     check_contrast(f"{token}.deep", text["deep"], page["deep"], dark_ratio, 4.5)
     for appearance in ("light", "navy", "deep"):
         check_elevations(token, appearance, text[appearance])
+
+strong = surfaces["--border-strong"]
+light_ratio, dark_ratio = strong["contrast"].split(" / ")
+check_contrast("--border-strong.light", strong["light"], page["light"], light_ratio, 3)
+check_contrast("--border-strong.deep", strong["deep"], page["deep"], dark_ratio, 3)
+
+for appearance in ("light", "navy", "deep"):
+    grounds = (page[appearance], surfaces["--color-surface"][appearance])
+    marks = {"--border-strong": strong[appearance]}
+    for item in brand["charts"]:
+        series = item[appearance]
+        marks[item["token"]] = series["color"]
+        weakest = min(grounds, key=lambda ground: contrast(series["color"], ground))
+        check_contrast(
+            f"{item['token']}.{appearance}",
+            series["color"],
+            weakest,
+            series["contrast"],
+            3,
+        )
+    for token, color in marks.items():
+        for ground in grounds:
+            if contrast(color, ground) < 3:
+                problems.append(f"{token}.{appearance}: below 3:1 on {ground}")
 
 for item in brand["semantic"]:
     where = f"semantic.{item['role']}"

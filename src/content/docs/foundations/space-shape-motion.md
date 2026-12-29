@@ -44,12 +44,12 @@ card is correct; a 13px control inside a 6px card is not.
 Four levels. Shadows are soft and low-contrast; the system leans on borders and
 surface tint before it reaches for shadow.
 
-| Token | Value | Applied to |
-|---|---|---|
-| `--shadow-0` | `none` | Flat surfaces, default |
-| `--shadow-1` | `0 1px 3px rgba(0,0,0,0.06)` | Cards under hover |
-| `--shadow-2` | `0 4px 12px rgba(0,0,0,0.08)` | Popovers, dropdowns |
-| `--shadow-3` | `0 8px 24px rgba(0,0,0,0.12)` | Modals |
+| Token | Light | Navy and deep | Applied to |
+|---|---|---|---|
+| `--shadow-0` | `none` | `none` | Flat surfaces, default |
+| `--shadow-1` | `0 1px 3px rgba(0,0,0,0.06)` | `0 1px 3px rgba(0,0,0,0.40)` | Cards under hover |
+| `--shadow-2` | `0 4px 12px rgba(0,0,0,0.08)` | `0 4px 12px rgba(0,0,0,0.50)` | Popovers, dropdowns |
+| `--shadow-3` | `0 8px 24px rgba(0,0,0,0.12)` | `0 8px 24px rgba(0,0,0,0.60)` | Modals |
 
 There are no inner, glow, or coloured shadows. Most surfaces remain level 0;
 cards do not need a resting shadow when surface and border already establish
@@ -57,7 +57,8 @@ their edge.
 
 In both dark appearances, elevation is expressed first by *lightening the
 surface*. The ladder climbs midnight steps 1 → 2 → 4 → 6, adds a subtle top rim,
-and deepens the shadow only to seat the panel. Adjacent steps are too close to
+and deepens the shadow only to seat the panel. The shadow tokens change with the
+appearance, so a component uses the same name everywhere. Adjacent steps are too close to
 carry the hierarchy; a shadow alone is invisible against a dark page.
 
 ## Motion
@@ -90,9 +91,9 @@ Things slide into place. They do not bounce.
 
 {{< demo label="Elevation — shadow-0 through shadow-3" >}}
 <div class="pj-demo-item"><span style="width:72px;height:48px;background:var(--pj-elevated-0);border:1px solid var(--pj-border);border-radius:9px;display:block"></span><span class="pj-cap">level 0 · flat</span></div>
-<div class="pj-demo-item"><span style="width:72px;height:48px;background:var(--pj-elevated-1);border-radius:9px;box-shadow:0 1px 3px rgba(0,0,0,.18),var(--pj-rim-1);display:block"></span><span class="pj-cap">level 1 · card</span></div>
-<div class="pj-demo-item"><span style="width:72px;height:48px;background:var(--pj-elevated-2);border-radius:9px;box-shadow:0 4px 12px rgba(0,0,0,.28),var(--pj-rim-2);display:block"></span><span class="pj-cap">level 2 · popover</span></div>
-<div class="pj-demo-item"><span style="width:72px;height:48px;background:var(--pj-elevated-3);border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.38),var(--pj-rim-3);display:block"></span><span class="pj-cap">level 3 · modal</span></div>
+<div class="pj-demo-item"><span style="width:72px;height:48px;background:var(--pj-elevated-1);border-radius:9px;box-shadow:var(--pj-shadow-1),var(--pj-rim-1);display:block"></span><span class="pj-cap">level 1 · card</span></div>
+<div class="pj-demo-item"><span style="width:72px;height:48px;background:var(--pj-elevated-2);border-radius:9px;box-shadow:var(--pj-shadow-2),var(--pj-rim-2);display:block"></span><span class="pj-cap">level 2 · popover</span></div>
+<div class="pj-demo-item"><span style="width:72px;height:48px;background:var(--pj-elevated-3);border-radius:9px;box-shadow:var(--pj-shadow-3),var(--pj-rim-3);display:block"></span><span class="pj-cap">level 3 · modal</span></div>
 {{< /demo >}}
 
 {{< demo label="Motion — slides into place, never bounces" variant="stack" >}}

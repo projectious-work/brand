@@ -120,7 +120,7 @@
   &--ghost {
     background: transparent;
     color: var(--pj-text-muted);
-    border-color: var(--pj-border);
+    border-color: var(--pj-border-strong);
     &:hover { color: var(--pj-midnight-11); }
   }
 
@@ -142,7 +142,7 @@
 // On the midnight specimen surface, outline/ghost take dark-surface steps.
 .pj-demo__body--dark {
   .pj-btn--outline { color: $brand-accent-light; border-color: $brand-accent-light; }
-  .pj-btn--ghost { color: $slate-dark-11; border-color: rgba(255, 255, 255, 0.18); }
+  .pj-btn--ghost { color: $slate-dark-11; border-color: $slate-dark-10; }
 }
 
 // -----------------------------------------------------------------------------
@@ -178,7 +178,7 @@
 .pj-input {
   height: 40px;
   border-radius: $border-radius;
-  border: 1.5px solid var(--pj-border);
+  border: 1.5px solid var(--pj-border-strong);
   background: var(--pj-surface);
   color: var(--color-text-primary);
   padding: 0 0.75rem;
@@ -236,7 +236,7 @@ select.pj-input { cursor: pointer; }
     width: 36px;
     height: 20px;
     border-radius: 9999px;
-    background: var(--pj-slate-7);
+    background: var(--pj-toggle-off);
     position: relative;
     transition: background var(--pj-duration-standard) var(--pj-ease-out);
   }
@@ -269,7 +269,7 @@ select.pj-input { cursor: pointer; }
   border-radius: $border-radius-lg;
   background: var(--pj-surface);
   overflow: hidden;
-  box-shadow: $box-shadow-sm;
+  box-shadow: var(--pj-shadow-1);
   max-width: 280px;
 
   &__img {
@@ -445,7 +445,7 @@ select.pj-input { cursor: pointer; }
     min-width: 32px;
     height: 32px;
     border-radius: $border-radius;
-    border: 1px solid var(--pj-border);
+    border: 1px solid var(--pj-border-strong);
     background: transparent;
     color: var(--pj-text-muted);
     font-family: $headings-font-family;
@@ -562,7 +562,7 @@ select.pj-input { cursor: pointer; }
   border-radius: $border-radius-xl;
   background: var(--pj-surface);
   border: 1px solid var(--pj-border);
-  box-shadow: $box-shadow-lg;
+  box-shadow: var(--pj-shadow-3);
   max-width: 320px;
   overflow: hidden;
 
@@ -588,7 +588,7 @@ select.pj-input { cursor: pointer; }
   border-radius: $border-radius-lg;
   border: 1px solid var(--pj-border);
   background: var(--pj-surface);
-  box-shadow: $box-shadow;
+  box-shadow: var(--pj-shadow-2);
   min-width: 160px;
   padding: 0.25rem;
 
@@ -1190,7 +1190,7 @@ select.pj-input { cursor: pointer; }
     flex: 1 1 180px;
     min-width: 140px;
     border-radius: $border-radius;
-    border: 1.5px solid var(--pj-slate-7);
+    border: 1.5px solid var(--pj-border-strong);
     background: var(--pj-surface);
     color: var(--color-text-primary);
     padding: 0 0.625rem;
@@ -1469,7 +1469,7 @@ select.pj-input { cursor: pointer; }
   color: var(--pj-body-fg);
   border: 1px solid var(--pj-border);
   border-radius: $border-radius;
-  box-shadow: $box-shadow-sm;
+  box-shadow: var(--pj-shadow-1);
   padding: 1rem;
 
   strong { color: var(--pj-heading-fg); }
