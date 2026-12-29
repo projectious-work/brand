@@ -139,8 +139,8 @@ passed" means here:
 ### Releasing
 
 ```bash
-./scripts/release.sh v1.2.0 --dry-run   # show what would happen
-./scripts/release.sh v1.2.0             # verify, stamp, tag, push, publish
+./scripts/release.sh v1.2.0 notes.md --dry-run   # show what would happen
+./scripts/release.sh v1.2.0 notes.md             # verify, stamp, tag, push, publish
 ```
 
 Prepare version metadata and the changelog on `release/vX.Y.Z`, review and

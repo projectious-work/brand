@@ -3,8 +3,11 @@ set -euo pipefail
 
 # Cut a release: validate, stamp the version, tag, and publish the docs.
 #
-#   ./scripts/release.sh v1.0.0            # full release
-#   ./scripts/release.sh v1.0.0 --dry-run  # show what would happen
+#   ./scripts/release.sh v1.0.0 notes.md            # full release
+#   ./scripts/release.sh v1.0.0 notes.md --dry-run  # show what would happen
+#
+# notes.md is the description from the approved release pull request. Its first
+# line is "# " and the title of the GitHub release (DOC-061).
 #
 # There is no CI. This script is the release process: it runs the same checks a
 # pipeline would, then builds and pushes the site from this machine.
@@ -21,8 +24,9 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${ROOT_DIR}"
 
 VERSION="${1:-}"
+NOTES_FILE="${2:-}"
 DRY_RUN="false"
-[[ "${2:-}" == "--dry-run" ]] && DRY_RUN="true"
+[[ "${3:-}" == "--dry-run" ]] && DRY_RUN="true"
 
 BASE_URL="https://projectious-work.github.io/brand/"
 MAIN_BRANCH="main"
@@ -36,9 +40,14 @@ run() {
 # --- 1. preconditions ---------------------------------------------------------
 step "Checking preconditions"
 
-[[ -n "${VERSION}" ]] || die "usage: $0 vX.Y.Z [--dry-run]"
+[[ -n "${VERSION}" ]] || die "usage: $0 vX.Y.Z <notes.md> [--dry-run]"
 [[ "${VERSION}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] \
   || die "version must be semver with a leading v, e.g. v1.0.0"
+
+[[ -f "${NOTES_FILE}" ]] || die "no release description: '${NOTES_FILE}' is not a file"
+RELEASE_TITLE="$(sed -n '1s/^# //p' "${NOTES_FILE}")"
+[[ "${RELEASE_TITLE}" == *"${VERSION}"* ]] \
+  || die "the first line of ${NOTES_FILE} must be '# <title>' and name ${VERSION}"
 
 BRANCH="$(git rev-parse --abbrev-ref HEAD)"
 [[ "${BRANCH}" == "${MAIN_BRANCH}" ]] \
@@ -76,7 +85,13 @@ grep -q "^## \[${VERSION}\]" CHANGELOG.md \
 step "Tagging and publishing the GitHub Release"
 run "git tag -a '${VERSION}' -m 'Release ${VERSION}'"
 run "git push origin '${VERSION}'"
-run "gh release create '${VERSION}' --title '${VERSION}' --notes-from-tag"
+# Not through run: the title is free text and must not reach eval.
+if [[ "${DRY_RUN}" == "true" ]]; then
+  echo "   [dry-run] gh release create ${VERSION}, titled: ${RELEASE_TITLE}"
+else
+  tail -n +2 "${NOTES_FILE}" |
+    gh release create "${VERSION}" --title "${RELEASE_TITLE}" --notes-file -
+fi
 
 # --- 5. publish ---------------------------------------------------------------
 # One invocation, one commit, one push. Publishing the archive and the root as

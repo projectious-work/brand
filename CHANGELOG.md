@@ -22,6 +22,12 @@ minor release, not a patch, and it is listed under Changed.
 
 ## [Unreleased]
 
+### Changed
+
+- The repository follows the company standards v5.3.0.
+- `scripts/release.sh` needs a file with the approved release description and
+  publishes it as the GitHub release, instead of the bare tag message.
+
 ## [v4.2.0] — 2026-12-26
 
 ### Added
