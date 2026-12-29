@@ -1581,13 +1581,58 @@
       "value": "0 1px 3px rgba(0,0,0,0.06)",
       "role": "Cards under hover"
     },
+    "--shadow-1-light": {
+      "value": "0 1px 3px rgba(0,0,0,0.06)",
+      "role": "Cards under hover",
+      "appearance": "light"
+    },
+    "--shadow-1-navy": {
+      "value": "0 1px 3px rgba(0,0,0,0.40)",
+      "role": "Cards under hover",
+      "appearance": "navy"
+    },
+    "--shadow-1-deep": {
+      "value": "0 1px 3px rgba(0,0,0,0.40)",
+      "role": "Cards under hover",
+      "appearance": "deep"
+    },
     "--shadow-2": {
       "value": "0 4px 12px rgba(0,0,0,0.08)",
       "role": "Popovers and dropdowns"
     },
+    "--shadow-2-light": {
+      "value": "0 4px 12px rgba(0,0,0,0.08)",
+      "role": "Popovers and dropdowns",
+      "appearance": "light"
+    },
+    "--shadow-2-navy": {
+      "value": "0 4px 12px rgba(0,0,0,0.50)",
+      "role": "Popovers and dropdowns",
+      "appearance": "navy"
+    },
+    "--shadow-2-deep": {
+      "value": "0 4px 12px rgba(0,0,0,0.50)",
+      "role": "Popovers and dropdowns",
+      "appearance": "deep"
+    },
     "--shadow-3": {
       "value": "0 8px 24px rgba(0,0,0,0.12)",
       "role": "Modals"
+    },
+    "--shadow-3-light": {
+      "value": "0 8px 24px rgba(0,0,0,0.12)",
+      "role": "Modals",
+      "appearance": "light"
+    },
+    "--shadow-3-navy": {
+      "value": "0 8px 24px rgba(0,0,0,0.60)",
+      "role": "Modals",
+      "appearance": "navy"
+    },
+    "--shadow-3-deep": {
+      "value": "0 8px 24px rgba(0,0,0,0.60)",
+      "role": "Modals",
+      "appearance": "deep"
     },
     "--duration-micro": {
       "value": "100ms",

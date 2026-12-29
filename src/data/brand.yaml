@@ -368,18 +368,22 @@ radius:
     value: 9999px
     use: Pills, avatars
 
+# `dark` is for navy and deep: the light values hardly show on a dark page.
 elevation:
   - name: shadow-0
     value: none
     use: Flat surfaces, default
   - name: shadow-1
     value: 0 1px 3px rgba(0,0,0,0.06)
+    dark: 0 1px 3px rgba(0,0,0,0.40)
     use: Cards under hover
   - name: shadow-2
     value: 0 4px 12px rgba(0,0,0,0.08)
+    dark: 0 4px 12px rgba(0,0,0,0.50)
     use: Popovers and dropdowns
   - name: shadow-3
     value: 0 8px 24px rgba(0,0,0,0.12)
+    dark: 0 8px 24px rgba(0,0,0,0.60)
     use: Modals
 
 elevationAppearances:

@@ -42,7 +42,7 @@ scripts/check-tokens.sh
 | Focus | Strong focus ring colour per appearance, 2px width, and 2px offset |
 | Type | Three font roles, eleven scalable type roles, weights, line heights, and tracking |
 | Layout | Nine spacing steps, four breakpoints, 1100px container, 65ch measure, and 44px touch floor |
-| Shape and depth | Five radii, four shadows, dark-surface elevation steps, and rims |
+| Shape and depth | Five radii, four shadows with values per appearance, dark-surface elevation steps, and rims |
 | Motion | Four durations and two easing curves |
 | Syntax | Ten dark-panel roles plus ten separately measured light-panel roles |
 | Terminal | Dark-default and optional-light sixteen-slot ANSI palettes plus chrome |

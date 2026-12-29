@@ -31,6 +31,9 @@ minor release, not a patch, and it is listed under Changed.
   export. Light keeps `midnight-9`, `orange-9`, and `slate-9`. Navy and deep use
   `#c5daf0`, `#e05232`, and `#627a92`, because `midnight-9` measures at most 1.42:1
   there. There is still no fourth series.
+- `--shadow-1`, `--shadow-2`, and `--shadow-3` have values for navy and deep with
+  40%, 50%, and 60% black. Until now every export carried only the light values, which
+  hardly show on a dark page. The light values are unchanged.
 
 ### Changed
 
@@ -38,11 +41,16 @@ minor release, not a patch, and it is listed under Changed.
   `#3a5c7e`, which measured down to 2.80:1 and 2.41:1. It now clears 3:1 on the page
   and on a card.
 - Inputs, ghost buttons, and page buttons in the guide use `--border-strong`.
+- Cards, menus, and dialogs in the guide use the dark shadows in navy and deep.
+- The track of a toggle that is off is `slate-9` in light and `slate-10` in navy and
+  deep instead of `slate-7`. It measured 2.02:1 in light and 1.85:1 in navy, and now
+  measures at least 5.30:1 and 3.23:1.
 - `scripts/check-tokens.sh` measures the strong border and the chart series on the
   page and on a card in all three appearances.
 
 ### Fixed
 
+- The elevation example in the guide shows its shadows in light again.
 - Plus Jakarta Sans is the complete, unchanged file of its publisher (version
   2.071) instead of a Latin subset, with the publisher's licence text. The path
   stays the same, and the file grows from 27 to 61 KB. All fonts are now originals.

@@ -39,6 +39,13 @@ for scale in ("midnight", "orange", "slate"):
     for index, value in enumerate(brand["scales"][scale]["dark"], 1):
         check(f"{scale}-dark-{index}", value, f"scales.{scale}.dark[{index}]")
 
+site_tokens = (ROOT / "src/assets/scss/_tokens.scss").read_text()
+for item in brand["elevation"]:
+    if "dark" in item:
+        found = re.findall(rf"--pj-{item['name']}: (.+);", site_tokens)
+        if found != [item["value"], item["dark"]]:
+            problems.append(f"elevation.{item['name']}: _tokens.scss has {found}")
+
 dark_text_names = {
     "--color-text-secondary": "text-secondary-dark",
     "--color-text-muted": "text-secondary-dark",

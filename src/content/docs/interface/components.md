@@ -122,6 +122,11 @@ Default height 40px (sm 32, lg 48). Source Sans 3 at 14px, a 1.5px
 <input class="pj-range" type="range" value="60" style="max-width:160px">
 {{< /demo >}}
 
+A toggle that is off has a `slate-9` track in light and a `slate-10` track in navy
+and deep. The track clears 3:1 against the page and a card, and so does the white
+thumb against the track. The position of the thumb shows the state too, not only
+the colour.
+
 Full rules — labels, validation, focus — are on
 [Forms](/docs/interface/forms/).
 

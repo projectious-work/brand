@@ -150,8 +150,14 @@ module.exports = {
       boxShadow: {
         0: 'none',   // Flat surfaces, default
         1: '0 1px 3px rgba(0,0,0,0.06)',   // Cards under hover
+        '1Navy': '0 1px 3px rgba(0,0,0,0.40)',
+        '1Deep': '0 1px 3px rgba(0,0,0,0.40)',
         2: '0 4px 12px rgba(0,0,0,0.08)',   // Popovers and dropdowns
+        '2Navy': '0 4px 12px rgba(0,0,0,0.50)',
+        '2Deep': '0 4px 12px rgba(0,0,0,0.50)',
         3: '0 8px 24px rgba(0,0,0,0.12)',   // Modals
+        '3Navy': '0 8px 24px rgba(0,0,0,0.60)',
+        '3Deep': '0 8px 24px rgba(0,0,0,0.60)',
       },
       transitionDuration: {
         micro: '100ms',

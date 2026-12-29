@@ -198,6 +198,13 @@ for item in brand["radius"]:
     tokens[f"--radius-{item['name']}"] = {"value": item["value"], "role": item["use"]}
 for item in brand["elevation"]:
     tokens[f"--{item['name']}"] = {"value": item["value"], "role": item["use"]}
+    if "dark" in item:
+        for appearance in ("light", "navy", "deep"):
+            tokens[f"--{item['name']}-{appearance}"] = {
+                "value": item["value" if appearance == "light" else "dark"],
+                "role": item["use"],
+                "appearance": appearance,
+            }
 for item in brand["motion"]["durations"]:
     tokens[f"--duration-{item['name']}"] = {"value": item["value"], "role": item["use"]}
 for item in brand["motion"]["easing"]:

@@ -225,6 +225,15 @@ def css(brand: dict[str, Any]) -> str:
         f"  --{item['name']}: {item['value']};   /* {item['use']} */"
         for item in brand["elevation"]
     )
+    lines.extend(
+        "  "
+        + "  ".join(
+            f"--{item['name']}-{mode}: {item['value' if mode == 'light' else 'dark']};"
+            for mode in APPEARANCES
+        )
+        for item in brand["elevation"]
+        if "dark" in item
+    )
     for i, surface in enumerate(brand["elevationAppearances"]["light"]["surfaces"]):
         lines.append(f"  --elevated-{i}: {surface};")
     for i, rim in enumerate(brand["elevationAppearances"]["light"]["rims"][1:], 1):
@@ -317,6 +326,11 @@ def css(brand: dict[str, Any]) -> str:
         dark.append(f"  {item['token']}: {item['navy']};{note}")
     dark.append("  --surface-2: #20354d;")
     dark.extend(role_css(brand, "navy"))
+    dark.extend(
+        f"  --{item['name']}: {item['dark']};"
+        for item in brand["elevation"]
+        if "dark" in item
+    )
     for i, surface in enumerate(brand["elevationAppearances"]["navy"]["surfaces"]):
         dark.append(f"  --elevated-{i}: {surface};")
     for i, rim in enumerate(brand["elevationAppearances"]["navy"]["rims"][1:], 1):
@@ -503,6 +517,14 @@ def token_json(brand: dict[str, Any]) -> str:
         out["elevation"]["appearance"][appearance] = {
             "surface": {str(i): value(v) for i, v in enumerate(values["surfaces"])},
             "rim": {str(i): value(v) for i, v in enumerate(values["rims"])},
+            "shadow": {
+                item["name"].replace("shadow-", ""): value(
+                    item["value"]
+                    if appearance == "light"
+                    else item.get("dark", item["value"])
+                )
+                for item in brand["elevation"]
+            },
         }
     for item in brand["motion"]["durations"]:
         out["motion"]["duration"][item["name"]] = value(item["value"], item["use"])
@@ -685,6 +707,12 @@ def tailwind(brand: dict[str, Any]) -> str:
         lines.append(
             f"        {item['name'].replace('shadow-', '')}: '{item['value']}',   // {item['use']}"
         )
+        if "dark" in item:
+            level = item["name"].replace("shadow-", "")
+            lines.extend(
+                f"        '{level}{mode}': '{item['dark']}',"
+                for mode in ("Navy", "Deep")
+            )
     lines.extend(("      },", "      transitionDuration: {"))
     for item in brand["motion"]["durations"]:
         lines.append(f"        {item['name']}: '{item['value']}',")
