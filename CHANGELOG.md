@@ -22,6 +22,8 @@ minor release, not a patch, and it is listed under Changed.
 
 ## [Unreleased]
 
+## [v4.3.0] — 2026-12-29
+
 ### Added
 
 - A theme for the HTML pages that the tool of `projectious-work/standards` generates,
@@ -728,7 +730,8 @@ around, and are encoded in the audits: **logotypes** (the wordmark sets "work"
 in the identity accent) and **inactive user-interface components** (the disabled
 control specification).
 
-[Unreleased]: https://github.com/projectious-work/brand/compare/v4.2.0...HEAD
+[Unreleased]: https://github.com/projectious-work/brand/compare/v4.3.0...HEAD
+[v4.3.0]: https://github.com/projectious-work/brand/compare/v4.2.0...v4.3.0
 [v4.2.0]: https://github.com/projectious-work/brand/compare/v4.1.0...v4.2.0
 [v4.1.0]: https://github.com/projectious-work/brand/compare/v4.0.0...v4.1.0
 [v4.0.0]: https://github.com/projectious-work/brand/compare/v3.0.2...v4.0.0
