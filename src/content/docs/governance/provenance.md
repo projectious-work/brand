@@ -21,6 +21,9 @@ licences.
 | `ibm-plex-mono-latin-400.woff2` | `ba204497f16b6d334cee9d1e963a831b73e3a56e1d6300a8489d18df7214b350` | `fonts/complete/woff2/IBMPlexMono-Regular.woff2` in `@ibm/plex-mono@2.5.0` |
 | `ibm-plex-mono-latin-500.woff2` | `33faf307fa6031fb4062276d7320a6d632de890cbb347576fd80cfa01077bc25` | `fonts/complete/woff2/IBMPlexMono-Medium.woff2` in `@ibm/plex-mono@2.5.0` |
 
+The [theme for generated standards pages](/docs/themes/standards/) contains unchanged
+copies of the first three files and their licences.
+
 **Do not subset Source Sans 3 or IBM Plex Mono.** Adobe reserves the font name
 "Source" and IBM the name "Plex". Under the OFL, a subset is a modified version
 and may not carry a reserved name without written permission. Both files are

@@ -22,6 +22,15 @@ minor release, not a patch, and it is listed under Changed.
 
 ## [Unreleased]
 
+### Added
+
+- A theme for the HTML pages that the tool of `projectious-work/standards` generates,
+  in `src/static/downloads/standards-theme/`: colours, fonts with their licences, and
+  logo. It is generated from the brand tokens. See
+  [Generated standards pages](https://projectious-work.github.io/brand/docs/themes/standards/).
+- `LICENSE.md`, section 2b: repositories of projectious.work may copy this folder
+  unchanged, also when they are public. For everyone else the logo stays reserved.
+
 ## [v4.2.0] — 2026-12-26
 
 ### Added

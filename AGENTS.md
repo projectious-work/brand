@@ -53,6 +53,7 @@ pinned in `src/go.mod`. Fix a theme problem there, not with an override here.
 ./scripts/build-docs.sh                              # production build into public/
 ./scripts/verify.sh                                  # all checks; run before every PR
 uv run --script scripts/build_tokens.py              # regenerate the token downloads
+uv run --script scripts/build_standards_theme.py     # regenerate the standards theme
 uv run --script scripts/build_terminology.py         # regenerate the terminology tables
 uv run --script scripts/build_brand_manifest.py      # regenerate the manifest
 UPDATE_FIXTURES=1 uv run pytest -k golden            # accept a changed MCP interface
@@ -67,7 +68,8 @@ Chromium: run `uv run --with playwright playwright install chromium`, or set
 
 ## Working rules
 
-- After a change in `brand.yaml`, regenerate all three outputs in the same commit.
+- After a change in `brand.yaml`, regenerate the tokens, the standards
+  theme, the terminology, and the manifest in the same commit.
   The SCSS in `src/assets/scss` styles the site and has to match;
   `scripts/check-tokens.sh` compares the two.
 - Renaming or removing a token, or changing its value, is a breaking change. A

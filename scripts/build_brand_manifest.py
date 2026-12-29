@@ -51,6 +51,8 @@ resource_rows = (
     ("app-tokens-json", "download", "src/static/downloads/app/tokens.json"),
     ("app-tokens-css", "download", "src/static/downloads/app/tokens.css"),
     ("app-components-css", "download", "src/static/downloads/app/components.css"),
+    ("standards-theme-guide", "normative", "src/content/docs/themes/standards.md"),
+    ("standards-theme", "download", "src/static/downloads/standards-theme/theme.toml"),
 )
 resources = [
     {"id": identifier, "kind": kind, "path": path}
