@@ -61,13 +61,11 @@ COLORS: dict[str, tuple[str, str]] = {
     "code-ground": ("scale.midnight.deep.2", "scale.midnight.deep.2"),
     "code-ink": ("syntax.dark.plain", "syntax.dark.plain"),
     "link": ("surface.textLink.light", "surface.textLink.navy"),
-    # The three chart series. Midnight 9 and slate 9 are too dark on navy.
-    "series-1": ("scale.midnight.light.9", "scale.midnight.navy.12"),
-    "series-2": ("scale.orange.light.9", "scale.orange.navy.9"),
-    "series-3": ("scale.slate.light.9", "scale.slate.navy.10"),
+    "series-1": ("chart.1.light", "chart.1.navy"),
+    "series-2": ("chart.2.light", "chart.2.navy"),
+    "series-3": ("chart.3.light", "chart.3.navy"),
 }
-# Family token, weights in the file, file. Unchanged originals: Source Sans 3 and
-# IBM Plex Mono have reserved font names, so a subset may not carry them.
+# Family token, weights in the file, file. All three are unchanged originals.
 TYPEFACES = (
     ("heading", "200 800", "plus-jakarta-sans-latin-variable.woff2"),
     ("body", "200 900", "source-sans-3-latin-variable.woff2"),

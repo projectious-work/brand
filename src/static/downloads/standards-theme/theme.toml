@@ -37,9 +37,9 @@ bad-soft = ["#fce8e8", "#3a1c19"]   # semantic.danger.light.tint, semantic.dange
 code-ground = ["#131e2b", "#131e2b"]   # scale.midnight.deep.2, scale.midnight.deep.2
 code-ink = ["#c5daf0", "#c5daf0"]   # syntax.dark.plain, syntax.dark.plain
 link = ["#3a5a82", "#93bfe4"]   # surface.textLink.light, surface.textLink.navy
-series-1 = ["#1d3352", "#c5daf0"]   # scale.midnight.light.9, scale.midnight.navy.12
-series-2 = ["#e05232", "#e05232"]   # scale.orange.light.9, scale.orange.navy.9
-series-3 = ["#546a82", "#627a92"]   # scale.slate.light.9, scale.slate.navy.10
+series-1 = ["#1d3352", "#c5daf0"]   # chart.1.light, chart.1.navy
+series-2 = ["#e05232", "#e05232"]   # chart.2.light, chart.2.navy
+series-3 = ["#546a82", "#627a92"]   # chart.3.light, chart.3.navy
 
 [[typeface]]
 family = "Plus Jakarta Sans"

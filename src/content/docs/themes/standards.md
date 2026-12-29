@@ -47,8 +47,8 @@ These choices are specific to the theme:
 |---|---|---|
 | Dark | Navy | The format has one dark appearance, and navy is the default |
 | `accent-soft` | Neutral tag colours | The pages fill rows and boxes with it, and orange is not for large fills |
-| `series-1` to `series-3` in dark | `midnight-12`, `orange-9`, `slate-10` | `midnight-9` and `slate-9` stay below 3:1 on navy surfaces |
+| `series-1` to `series-3` | `--chart-1` to `--chart-3` | The three chart series of the brand |
 | Logo | The mark without the wordmark | The wordmark is never a static image |
-| Fonts | Complete original files | Source Sans 3 and IBM Plex Mono may not be subset under their names |
+| Fonts | Complete original files | The brand does not subset fonts, because two of the names are reserved |
 
-The fonts are embedded in every page and add about 330 KB to it.
+The fonts are embedded in every page and add about 375 KB to it.

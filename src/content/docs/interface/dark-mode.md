@@ -11,11 +11,11 @@ they do not permit component-specific colour forks. The
 system with its own light and dark values, and a product uses either one or the
 other.
 
-| Appearance | Selector | Page | Raised | Subtle | Border |
-|---|---|---|---|---|---|
-| Light | `data-theme="light"` | `#f8f9fb` | `#ffffff` | `#f0f3f8` | `#cdd0d5` |
-| Navy dark, default dark | `data-theme="dark"` | `#132440` | `#1a2b3e` | `#20354d` | `#2e4b68` |
-| Deep dark | `data-theme="dark" data-surface="deep"` | `#0e1720` | `#131e2b` | `#1a2b3e` | `#263f5a` |
+| Appearance | Selector | Page | Raised | Subtle | Border | Strong border |
+|---|---|---|---|---|---|---|
+| Light | `data-theme="light"` | `#f8f9fb` | `#ffffff` | `#f0f3f8` | `#cdd0d5` | `#7490b2` |
+| Navy dark, default dark | `data-theme="dark"` | `#132440` | `#1a2b3e` | `#20354d` | `#2e4b68` | `#627a92` |
+| Deep dark | `data-theme="dark" data-surface="deep"` | `#0e1720` | `#131e2b` | `#1a2b3e` | `#263f5a` | `#627a92` |
 
 With no explicit mode, the interface follows `prefers-color-scheme`. A dark
 preference resolves to navy dark. Deep dark is an explicit choice.

@@ -101,11 +101,18 @@ for item in brand["semantic"]:
             }
 
 for item in brand["surfaces"]:
-    name = item["token"].removeprefix("--color-")
     for appearance in ("light", "navy", "deep"):
-        tokens[f"--color-{name}-{appearance}"] = {
+        tokens[f"{item['token']}-{appearance}"] = {
             "value": item[appearance],
             "role": item["use"],
+            "appearance": appearance,
+        }
+
+for item in brand["charts"]:
+    for appearance in ("light", "navy", "deep"):
+        tokens[f"{item['token']}-{appearance}"] = {
+            "value": item[appearance]["color"],
+            "role": f"Chart series {item['series']} of 3",
             "appearance": appearance,
         }
 
@@ -193,6 +200,13 @@ for item in brand["radius"]:
     tokens[f"--radius-{item['name']}"] = {"value": item["value"], "role": item["use"]}
 for item in brand["elevation"]:
     tokens[f"--{item['name']}"] = {"value": item["value"], "role": item["use"]}
+    if "dark" in item:
+        for appearance in ("light", "navy", "deep"):
+            tokens[f"--{item['name']}-{appearance}"] = {
+                "value": item["value" if appearance == "light" else "dark"],
+                "role": item["use"],
+                "appearance": appearance,
+            }
 for item in brand["motion"]["durations"]:
     tokens[f"--duration-{item['name']}"] = {"value": item["value"], "role": item["use"]}
 for item in brand["motion"]["easing"]:
