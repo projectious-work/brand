@@ -45,6 +45,7 @@ echo
 
 check "tokens — source and downloads" "SCSS values" bash "${ROOT_DIR}/scripts/check-tokens.sh"
 check "App system — tokens and contrast" "contrast pairs" uv run --script "${ROOT_DIR}/scripts/build_app_tokens.py" --check
+check "standards theme — source parity" "theme files" uv run --script "${ROOT_DIR}/scripts/build_standards_theme.py" --check
 check "fonts — local and pinned" "pinned WOFF2 files" bash "${ROOT_DIR}/scripts/check-fonts.sh"
 check "terminology — page and source" "entries" uv run --script "${ROOT_DIR}/scripts/build_terminology.py" --check
 check "brand manifest — source parity" "resources" uv run --script "${ROOT_DIR}/scripts/build_brand_manifest.py" --check

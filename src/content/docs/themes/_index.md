@@ -12,6 +12,7 @@ language for each tool.
 {{< cards >}}
   {{< card title="Hugo" subtitle="The supported v0.3.2 documentation theme, extension contract, outputs, and upgrade checks." link="/docs/themes/hugo/" >}}
   {{< card title="Terminal" subtitle="Shell, multiplexer, editor, and terminal chrome in both dark and light treatments." link="/docs/themes/terminal/" >}}
+  {{< card title="Standards pages" subtitle="Theme for the approval pages, git graph, and model charts of the company standards tool." link="/docs/themes/standards/" >}}
 {{< /cards >}}
 
 ## Shared implementation rule

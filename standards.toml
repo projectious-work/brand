@@ -19,3 +19,6 @@ system = "github-issues"
 models = { default = "claude-opus-5-6" }
 ai_services = ["Anthropic API (Claude Code)"]
 service_data_class = { "Anthropic API (Claude Code)" = "internal" }
+
+[theme]
+file = "src/static/downloads/standards-theme/theme.toml"

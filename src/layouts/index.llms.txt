@@ -36,4 +36,5 @@
 - [App JSON tokens]({{ "downloads/app/tokens.json" | absURL }})
 - [App CSS tokens]({{ "downloads/app/tokens.css" | absURL }})
 - [App CSS components]({{ "downloads/app/components.css" | absURL }})
+- [Theme for generated standards pages]({{ "downloads/standards-theme/theme.toml" | absURL }})
 - [Public contract manifest]({{ "downloads/brand-manifest.json" | absURL }})

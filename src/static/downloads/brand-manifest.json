@@ -155,6 +155,16 @@
       "id": "app-components-css",
       "kind": "download",
       "path": "src/static/downloads/app/components.css"
+    },
+    {
+      "id": "standards-theme-guide",
+      "kind": "normative",
+      "path": "src/content/docs/themes/standards.md"
+    },
+    {
+      "id": "standards-theme",
+      "kind": "download",
+      "path": "src/static/downloads/standards-theme/theme.toml"
     }
   ],
   "tokens": {
