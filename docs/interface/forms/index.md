@@ -23,13 +23,20 @@ All inputs are set in **Source Sans 3 at 14px**.
 
 | State | Treatment |
 |---|---|
-| Default | 1.5px `--border` on `--surface` |
+| Default | 1.5px `--border-strong` on `--color-surface` |
 | Focus | Accent border + **3px `--tint-accent-active` halo** |
 | Error | Danger border, danger tint, and matching danger foreground |
-| Disabled | `--surface-2`, muted text, semantic border, `cursor: not-allowed` |
+| Disabled | `--surface-2`, muted text, `--color-border`, `cursor: not-allowed` |
+
+`--border-strong` marks the boundary of inputs and neutral buttons. It measures at
+least **3:1** on the page and on a card in every appearance: 3.13:1 in light,
+3.23:1 in navy, and 3.78:1 in deep at the weakest point. `--color-border` is for
+cards and dividers and stays below 2:1, so it cannot carry a control. On a
+floating panel or a dialog, keep the `--color-surface` fill of the input: there
+the border reaches 3:1 against the fill, not against the panel.
 
 {{< demo label="Every state" variant="grid" >}}
-<div class="pj-field"><span class="pj-field__label">Default</span><input class="pj-input" placeholder="semantic border"></div>
+<div class="pj-field"><span class="pj-field__label">Default</span><input class="pj-input" placeholder="strong border"></div>
 <div class="pj-field"><span class="pj-field__label">Focus</span><input class="pj-input" value="accent focus" readonly style="border-color:var(--pj-orange-9);box-shadow:0 0 0 3px rgba(224,82,50,.12)"></div>
 <div class="pj-field"><span class="pj-field__label">Error</span><input class="pj-input pj-input--error" value="invalid" readonly><span class="pj-field__error">Describe the problem in words.</span></div>
 <div class="pj-field"><span class="pj-field__label">Disabled</span><input class="pj-input" value="locked" disabled></div>
