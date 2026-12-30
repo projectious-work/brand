@@ -786,7 +786,7 @@
       "appearance": "deep"
     },
     "--on-solid-success-light": {
-      "value": "#0e1720",
+      "value": "#ffffff",
       "role": "Text on a fill in the solid success colour",
       "appearance": "light"
     },
@@ -796,7 +796,7 @@
       "appearance": "navy and deep"
     },
     "--color-warning-light": {
-      "value": "#ef8b0b",
+      "value": "#d97e0a",
       "role": "A condition to assess. Gold, never the accent",
       "appearance": "light"
     },
@@ -841,7 +841,7 @@
       "appearance": "deep"
     },
     "--on-solid-warning-light": {
-      "value": "#0e1720",
+      "value": "#ffffff",
       "role": "Text on a fill in the solid warning colour",
       "appearance": "light"
     },

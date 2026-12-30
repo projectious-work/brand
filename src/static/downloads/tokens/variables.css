@@ -135,10 +135,10 @@
   --slate-dark-12: #d5dee8;
   --color-success-light: #17945f;  --color-success-light-bg: #d1ebe0;  --color-success-light-fg: #17734c;
   --color-success-dark: #6cc090;  --color-success-dark-bg: #16302a;  --color-success-dark-fg: #7ec89d;
-  --on-solid-success-light: #0e1720;  --on-solid-success-dark: #0e1720;
-  --color-warning-light: #ef8b0b;  --color-warning-light-bg: #fff1e0;  --color-warning-light-fg: #b3520c;
+  --on-solid-success-light: #ffffff;  --on-solid-success-dark: #0e1720;
+  --color-warning-light: #d97e0a;  --color-warning-light-bg: #fff1e0;  --color-warning-light-fg: #b3520c;
   --color-warning-dark: #eda44a;  --color-warning-dark-bg: #3a2611;  --color-warning-dark-fg: #eeab57;
-  --on-solid-warning-light: #0e1720;  --on-solid-warning-dark: #0e1720;
+  --on-solid-warning-light: #ffffff;  --on-solid-warning-dark: #0e1720;
   --color-danger-light: #d92d20;  --color-danger-light-bg: #fce8e8;  --color-danger-light-fg: #b3261e;
   --color-danger-dark: #f08b80;  --color-danger-dark-bg: #3a1c19;  --color-danger-dark-fg: #fba0a0;
   --on-solid-danger-light: #ffffff;  --on-solid-danger-dark: #0e1720;
@@ -169,7 +169,7 @@
   --color-success: #17945f;
   --color-success-bg: #d1ebe0;
   --color-success-fg: #17734c;   /* 4.64:1 on the tint */
-  --color-warning: #ef8b0b;
+  --color-warning: #d97e0a;
   --color-warning-bg: #fff1e0;
   --color-warning-fg: #b3520c;   /* 4.58:1 on the tint */
   --color-danger: #d92d20;
@@ -197,8 +197,8 @@
   --chart-1: #1d3352;   /* 12.10:1 */
   --chart-2: #e05232;   /* 3.68:1 */
   --chart-3: #546a82;   /* 5.30:1 */
-  --on-solid-success: #0e1720;   /* 4.68:1 on the solid */
-  --on-solid-warning: #0e1720;   /* 7.20:1 on the solid */
+  --on-solid-success: #ffffff;   /* 3.86:1 on the solid */
+  --on-solid-warning: #ffffff;   /* 3.03:1 on the solid */
   --on-solid-danger: #ffffff;   /* 4.83:1 on the solid */
   --on-solid-info: #ffffff;   /* 5.67:1 on the solid */
   --focus-ring-strong: #1d3352;   /* 12.10:1 on --color-bg */
@@ -500,7 +500,7 @@
   --color-success: #17945f;
   --color-success-bg: #d1ebe0;
   --color-success-fg: #17734c;
-  --color-warning: #ef8b0b;
+  --color-warning: #d97e0a;
   --color-warning-bg: #fff1e0;
   --color-warning-fg: #b3520c;
   --color-danger: #d92d20;
@@ -526,8 +526,8 @@
   --chart-1: #1d3352;
   --chart-2: #e05232;
   --chart-3: #546a82;
-  --on-solid-success: #0e1720;
-  --on-solid-warning: #0e1720;
+  --on-solid-success: #ffffff;
+  --on-solid-warning: #ffffff;
   --on-solid-danger: #ffffff;
   --on-solid-info: #ffffff;
   --focus-ring-strong: #1d3352;
