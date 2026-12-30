@@ -94,15 +94,18 @@ core:
 # surface. `onTint` is the status text colour: it clears 4.5:1 on the matching tint
 # and on every elevation surface, where the solid value does not. Ratios are
 # measured against `tint`. `onSolid` is the text on a fill in the solid colour, with
-# its ratio measured there: white on light danger and info, ink everywhere else.
+# its ratio measured there: white in light, ink in navy and deep. White on light
+# success and warning clears 3:1, the floor for large text, not 4.5:1. The owner chose
+# it by eye over ink; small text there goes on the tint.
 semantic:
   - role: Success
     lightSolid: "#17945f"
     lightTint: "#d1ebe0"
     lightOnTint: "#17734c"
     lightContrast: "4.64:1"
-    lightOnSolid: "#0e1720"
-    lightOnSolidContrast: "4.68:1"
+    lightOnSolid: "#ffffff"
+    lightOnSolidContrast: "3.86:1"
+    lightOnSolidFloor: 3
     darkSolid: "#6cc090"
     darkTint: "#16302a"
     darkOnTint: "#7ec89d"
@@ -111,12 +114,13 @@ semantic:
     darkOnSolidContrast: "8.24:1"
     use: A completed, evidenced check
   - role: Warning
-    lightSolid: "#ef8b0b"
+    lightSolid: "#d97e0a"
     lightTint: "#fff1e0"
     lightOnTint: "#b3520c"
     lightContrast: "4.58:1"
-    lightOnSolid: "#0e1720"
-    lightOnSolidContrast: "7.20:1"
+    lightOnSolid: "#ffffff"
+    lightOnSolidContrast: "3.03:1"
+    lightOnSolidFloor: 3
     darkSolid: "#eda44a"
     darkTint: "#3a2611"
     darkOnTint: "#eeab57"

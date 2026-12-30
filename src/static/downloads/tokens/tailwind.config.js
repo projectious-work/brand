@@ -63,10 +63,10 @@ module.exports = {
         },
         // Semantic. `fg` is the foreground for the matching `bg` tint,
         // `onSolid` the text on the solid colour.
-        success: { DEFAULT: '#17945f', bg: '#d1ebe0', fg: '#17734c', onSolid: '#0e1720' },
+        success: { DEFAULT: '#17945f', bg: '#d1ebe0', fg: '#17734c', onSolid: '#ffffff' },
         successNavy: { DEFAULT: '#6cc090', bg: '#16302a', fg: '#7ec89d', onSolid: '#0e1720' },
         successDeep: { DEFAULT: '#6cc090', bg: '#16302a', fg: '#7ec89d', onSolid: '#0e1720' },
-        warning: { DEFAULT: '#ef8b0b', bg: '#fff1e0', fg: '#b3520c', onSolid: '#0e1720' },
+        warning: { DEFAULT: '#d97e0a', bg: '#fff1e0', fg: '#b3520c', onSolid: '#ffffff' },
         warningNavy: { DEFAULT: '#eda44a', bg: '#3a2611', fg: '#eeab57', onSolid: '#0e1720' },
         warningDeep: { DEFAULT: '#eda44a', bg: '#3a2611', fg: '#eeab57', onSolid: '#0e1720' },
         danger: { DEFAULT: '#d92d20', bg: '#fce8e8', fg: '#b3261e', onSolid: '#ffffff' },

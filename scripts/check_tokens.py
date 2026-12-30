@@ -192,7 +192,7 @@ for item in brand["semantic"]:
             item[f"{mode}OnSolid"],
             item[f"{mode}Solid"],
             item[f"{mode}OnSolidContrast"],
-            4.5,
+            item.get(f"{mode}OnSolidFloor", 4.5),
         )
 
 panel = brand["syntaxScopes"]["surface"]
