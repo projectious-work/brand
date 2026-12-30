@@ -124,15 +124,22 @@ record the result in the pull request.
    the scope, and the findings by severity in the release pull request, or state that
    the surface did not change.
 2. Create `release/vX.Y.Z` from `main`. It holds one commit,
-   `chore(release): vX.Y.Z`, with the version metadata, the changelog, and the
-   release page. Its pull request contains the title and the full description of the
+   `chore(release): vX.Y.Z`, with the version metadata, the changelog, the
+   release page, and the release description in `docs/releases/vX.Y.Z.md`. The first
+   line of that file is the title, `# <title>`. The pull request contains the title and the full description of the
    GitHub release with the sections of `DOC-061`; a link to the changelog is not
    enough. Squash-merge it after the owner approves.
-3. Save the approved description as a file outside the repository, with the title as
-   its first line, `# <title>`. From a clean, synchronized `main`, run
-   `./scripts/release.sh vX.Y.Z <file>`. It verifies the site, tags the squash
-   commit, creates the GitHub release with this description, and publishes the
-   versioned archive and the latest site.
+3. In any clone with the script, run `./scripts/publish-release.sh vX.Y.Z`. It runs
+   the agent evaluation, tags the squash commit, and creates the GitHub release with
+   the approved description. It works in a temporary folder and leaves your files
+   alone.
+4. Deploy the site from the tag:
+   `DOCS_VERSIONS='vX.Y.Z main' ./scripts/deploy-docs.sh`.
+
+On a machine with Hugo, Node.js, and Chromium, one command can replace steps 3 and 4.
+Run the agent evaluation yourself first. Then, from a clean, synchronized `main`, run
+`./scripts/release.sh vX.Y.Z docs/releases/vX.Y.Z.md`. It verifies the site, tags,
+publishes the release, and deploys.
 
 `gh-pages` holds generated output only. Never develop on it.
 

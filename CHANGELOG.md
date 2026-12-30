@@ -39,6 +39,8 @@ minor release, not a patch, and it is listed under Changed.
   measures 3.03:1 instead of 2.51:1 and so clears the 3:1 for large text.
 - The guide limits white text on a solid success or warning fill in light to large
   text. Smaller status text belongs on the tint, with the matching `-fg`.
+- `scripts/publish-release.sh` tags and publishes an approved release from any clone.
+  The release description is part of the release commit, in `docs/releases/`.
 - `scripts/check-tokens.sh` checks that an explicit appearance wins over the system
   preference, that rims combine with shadows, that the guide names only exported
   tokens, and the contrast of code colours and of text on solid status fills.

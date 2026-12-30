@@ -139,14 +139,14 @@ passed" means here:
 ### Releasing
 
 ```bash
-./scripts/release.sh v1.2.0 notes.md --dry-run   # show what would happen
-./scripts/release.sh v1.2.0 notes.md             # verify, stamp, tag, push, publish
+./scripts/publish-release.sh v1.2.0 --dry-run   # show what would be published
+./scripts/publish-release.sh v1.2.0             # evaluate, tag, publish the release
 ```
 
 Prepare version metadata and the changelog on `release/vX.Y.Z`, review and
-squash-merge it, then run `release.sh` from clean `main`. It verifies the
-merged release, creates the tag and GitHub Release, and publishes the archived
-snapshot plus the latest root in one Pages push. See [`CHANGELOG.md`](CHANGELOG.md).
+squash-merge it, then run `publish-release.sh` in a clone. It creates the tag and the
+GitHub release; `deploy-docs.sh` then publishes the site. `release.sh` does both on a
+machine with the full toolchain. See [`CONTRIBUTING.md`](CONTRIBUTING.md#releases).
 
 To regenerate the screenshots in this README:
 

@@ -6,7 +6,7 @@ set -euo pipefail
 #   ./scripts/release.sh v1.0.0 notes.md            # full release
 #   ./scripts/release.sh v1.0.0 notes.md --dry-run  # show what would happen
 #
-# notes.md is the description from the approved release pull request. Its first
+# notes.md is docs/releases/vX.Y.Z.md from the approved release pull request. Its first
 # line is "# " and the title of the GitHub release (DOC-061).
 #
 # There is no CI. This script is the release process: it runs the same checks a
