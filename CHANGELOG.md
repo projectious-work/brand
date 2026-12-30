@@ -22,8 +22,24 @@ minor release, not a patch, and it is listed under Changed.
 
 ## [Unreleased]
 
+### Added
+
+- `--syntax-plain`, `--syntax-keyword`, and the other eight colours for code on the
+  dark panel are in `variables.css` and the Tailwind configuration. Until now only the
+  JSON export and the MCP server had them.
+- `--surface-2` has a light value, `#f0f3f8`, and is in every export.
+- `--on-solid-success`, `--on-solid-warning`, `--on-solid-danger`, and
+  `--on-solid-info` for text on a solid status fill in every export, and
+  `--fixed-control-text` for white text on `--color-accent-solid` in `variables.css`.
+  The guide already named them.
+
 ### Changed
 
+- Text on a solid success or warning fill in light is `#0e1720`. The guide said white,
+  which measures 3.86:1 and 2.51:1 there; the new value measures 4.68:1 and 7.20:1.
+- `scripts/check-tokens.sh` checks that an explicit appearance wins over the system
+  preference, that rims combine with shadows, that the guide names only exported
+  tokens, and the contrast of code colours and of text on solid status fills.
 - The site uses theme v0.7.0 instead of v0.4.1. Its pages load the complete original
   font files instead of Latin subsets, and the theme's own parts, such as links,
   search, and menus, follow the colours of brand v4.3.0.
@@ -31,6 +47,14 @@ minor release, not a patch, and it is listed under Changed.
 
 ### Fixed
 
+- `data-theme="light"` in `variables.css` now wins over a dark system preference.
+  Before, such a page stayed navy, although the guide promised the opposite.
+- `--rim-1`, `--rim-2`, and `--rim-3` are a transparent shadow in light instead of
+  `none`, which made the browser drop a `box-shadow` that combines them with a shadow.
+- The guide names the exported tokens instead of `--bg`, `--fg-1`, and others that no
+  export has, and gives the scrim behind dialogs its exported 72% instead of 40%.
+- The stated contrast of numbers and comments in code is the measured one: 7.91:1 and
+  5.12:1. The colours are unchanged.
 - The paired code examples no longer make the page Code scroll sideways on a phone or
   tablet. Long lines scroll inside their block.
 - On a phone, the text of each release on the Change log page uses the full width.

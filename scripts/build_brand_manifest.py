@@ -99,6 +99,12 @@ for item in brand["semantic"]:
                 "role": item["use"],
                 "appearance": appearance,
             }
+    for mode in ("light", "dark"):
+        tokens[f"--on-solid-{role}-{mode}"] = {
+            "value": item[f"{mode}OnSolid"],
+            "role": f"Text on a fill in the solid {role} colour",
+            "appearance": "light" if mode == "light" else "navy and deep",
+        }
 
 for item in brand["surfaces"]:
     for appearance in ("light", "navy", "deep"):
@@ -138,20 +144,8 @@ for field in ("width", "offset"):
         "role": f"Strong focus ring {field}",
     }
 
-syntax_names = (
-    "plain",
-    "keyword",
-    "type",
-    "function",
-    "string",
-    "number",
-    "macro",
-    "operator",
-    "comment",
-    "invalid",
-)
-for name, item in zip(syntax_names, brand["syntax"], strict=True):
-    tokens[f"--syntax-{name}"] = {
+for item in brand["syntax"]:
+    tokens[item["css"]] = {
         "value": item["hex"],
         "role": item["token"],
         "appearance": "dark panel",

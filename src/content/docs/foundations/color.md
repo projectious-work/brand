@@ -184,9 +184,18 @@ own set:
 | Info | `#2563c9` | `#2f5fa8` on `#dae2ec` | `#8aacc8` | `#93bfe4` on `#1a2b3e` |
 
 Use the matching `-fg` for status text, on a tint and on every elevation
-surface. The solid values are fills. Use `--on-solid-*` on a solid status fill:
-white in light, dark ink on the pale solids used by dark appearances. A muted
-page role is not automatically valid on a semantic tint.
+surface. The solid values are fills. Use `--on-solid-*` for text on a solid status
+fill. White is legible only on danger and info in light; every other solid takes dark
+ink:
+
+| Token | Light | On the solid | Navy and deep | On the solid |
+|---|---|---|---|---|
+| `--on-solid-success` | `#0e1720` | 4.68:1 | `#0e1720` | 8.24:1 |
+| `--on-solid-warning` | `#0e1720` | 7.20:1 | `#0e1720` | 8.61:1 |
+| `--on-solid-danger` | `#ffffff` | 4.83:1 | `#0e1720` | 7.49:1 |
+| `--on-solid-info` | `#ffffff` | 5.67:1 | `#0e1720` | 7.59:1 |
+
+A muted page role is not automatically valid on a semantic tint.
 
 ## Data visualisation
 

@@ -6,8 +6,9 @@ weight: 85
 
 ## Build from roles, not screenshots
 
-Start with semantic roles such as `--bg`, `--surface`, `--fg-1`, `--border`,
-`--tag-bg`, and the semantic status triples. Primitive scale steps support
+Start with semantic roles such as `--color-bg`, `--color-surface`,
+`--color-text-primary`, `--color-border`, `--tag-bg`, and the semantic status
+colours. Primitive scale steps support
 those roles. A screenshot is verification evidence, not a source file.
 
 ## Select the appearance explicitly

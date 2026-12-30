@@ -51,6 +51,11 @@ magenta, that a syntax theme needs and the three interface scales do not have.
 
 {{< syntax-scopes >}}
 
+The tokens are `--syntax-plain`, `--syntax-keyword`, `--syntax-type`,
+`--syntax-function`, `--syntax-macro`, `--syntax-string`, `--syntax-number`,
+`--syntax-operator`, `--syntax-comment`, and `--syntax-invalid`, in the order of the
+table. They belong on `--code-panel-surface` and do not change with the page.
+
 ### Optional light-panel companion
 
 Use a light code panel only when the surrounding artifact specifically needs a
@@ -109,7 +114,7 @@ Comments are the one syntax role with no scale step available to it. Steps 8–1
 are border and solid-surface roles and are not held to text thresholds; step 11
 is already spoken for by operators.
 
-So `code-comment` (`#7d90a3`, **5.19:1**) exists as a dedicated syntax token —
+So `code-comment` (`#7d90a3`, **5.12:1**) exists as a dedicated syntax token —
 the dimmest value that clears AA while staying visibly below operators. It is
 not a scale step and should not be treated as one.
 
