@@ -53,7 +53,7 @@ def ramp(scale: dict[str, Any], appearance: str) -> list[str]:
 
 
 def role_css(brand: dict[str, Any], appearance: str) -> list[str]:
-    """Tag pairs, chart series, and the strong focus ring for one appearance."""
+    """Tag pairs, charts, text on solid fills, and focus ring for one appearance."""
     lines = []
     for item in brand["tags"]:
         pair = item[appearance]
@@ -64,11 +64,21 @@ def role_css(brand: dict[str, Any], appearance: str) -> list[str]:
         f"  {item['token']}: {item[appearance]['color']};   /* {item[appearance]['contrast']} */"
         for item in brand["charts"]
     )
+    mode = "light" if appearance == "light" else "dark"
+    lines.extend(
+        f"  --on-solid-{item['role'].lower()}: {item[f'{mode}OnSolid']};   /* {item[f'{mode}OnSolidContrast']} on the solid */"
+        for item in brand["semantic"]
+    )
     ring = brand["focusRing"]
     lines.append(
         f"  {ring['token']}: {ring[appearance]['color']};   /* {ring[appearance]['contrast']} on --color-bg */"
     )
     return lines
+
+
+def declarations(lines: list[str]) -> dict[str, str]:
+    """Return the custom properties that the given CSS lines declare."""
+    return dict(re.findall(r"(--[\w-]+): ([^;]+);", "\n".join(lines)))
 
 
 def css(brand: dict[str, Any]) -> str:
@@ -115,6 +125,9 @@ def css(brand: dict[str, Any]) -> str:
         )
         lines.append(
             f"  --color-{key}-dark: {item['darkSolid']};  --color-{key}-dark-bg: {item['darkTint']};  --color-{key}-dark-fg: {item['darkOnTint']};"
+        )
+        lines.append(
+            f"  --on-solid-{key}-light: {item['lightOnSolid']};  --on-solid-{key}-dark: {item['darkOnSolid']};"
         )
     for item in brand["surfaces"]:
         lines.append(
@@ -174,7 +187,7 @@ def css(brand: dict[str, Any]) -> str:
     lines.extend(
         (
             "",
-            "  /* Tag pairs, chart series, and the strong focus ring */",
+            "  /* Tag pairs, chart series, text on solid fills, and the strong focus ring */",
             *role_css(brand, "light"),
         )
     )
@@ -203,6 +216,7 @@ def css(brand: dict[str, Any]) -> str:
             "  --measure: 65ch;",
             "  --scrim: rgba(20,36,56,0.72);",
             "  --code-panel-surface: #131e2b;",
+            "  --fixed-control-text: #ffffff;   /* On --color-accent-solid, every appearance */",
         )
     )
     for item in brand["type"]:
@@ -283,6 +297,9 @@ def css(brand: dict[str, Any]) -> str:
     lines.extend(
         (
             "",
+            "  /* Code on --code-panel-surface, dark in every appearance */",
+            *(f"  {item['css']}: {item['hex']};" for item in brand["syntax"]),
+            "",
             "  /* Optional light code and terminal companions */",
             f"  --syntax-light-surface: {brand['syntaxLight']['surface']};",
         )
@@ -300,6 +317,7 @@ def css(brand: dict[str, Any]) -> str:
         f"  --terminal-light-{slug(key)}: {value};"
         for key, value in light_terminal["chrome"].items()
     )
+    light = declarations(lines)
     lines.append("}")
     dark: list[str] = []
     for name in SCALES:
@@ -324,7 +342,6 @@ def css(brand: dict[str, Any]) -> str:
             else ""
         )
         dark.append(f"  {item['token']}: {item['navy']};{note}")
-    dark.append("  --surface-2: #20354d;")
     dark.extend(role_css(brand, "navy"))
     dark.extend(
         f"  --{item['name']}: {item['dark']};"
@@ -356,9 +373,19 @@ def css(brand: dict[str, Any]) -> str:
         )
         if deep != navy
     ]
+    deep_surfaces = [
+        f"  {item['token']}: {item['deep']};"
+        for item in brand["surfaces"]
+        if item["deep"] != item["navy"]
+    ]
     lines.extend(
         (
             "  }",
+            "}",
+            "",
+            "/* An explicit light choice wins over a dark system preference. */",
+            '[data-theme="light"] {',
+            *(f"  {name}: {light[name]};" for name in declarations(dark)),
             "}",
             "",
             '[data-theme="dark"] {',
@@ -368,10 +395,7 @@ def css(brand: dict[str, Any]) -> str:
             "/* Deep dark overrides exactly the low ramp and aliases derived from it. */",
             '[data-theme="dark"][data-surface="deep"] {',
             *deep_ramp,
-            "  --color-bg: #0e1720;",
-            "  --color-surface: #131e2b;",
-            "  --color-border: #263f5a;",
-            "  --surface-2: #1a2b3e;",
+            *deep_surfaces,
             *role_css(brand, "deep"),
             *deep_elevation,
             "}",
@@ -429,6 +453,9 @@ def token_json(brand: dict[str, Any]) -> str:
             "solid": value(item["darkSolid"]),
             "tint": value(item["darkTint"]),
             "onTint": value(item["darkOnTint"], f"{item['darkContrast']} on the tint"),
+            "onSolid": value(
+                item["darkOnSolid"], f"{item['darkOnSolidContrast']} on the solid"
+            ),
         }
         out["semantic"][item["role"].lower()] = {
             "$description": item["use"],
@@ -437,6 +464,9 @@ def token_json(brand: dict[str, Any]) -> str:
                 "tint": value(item["lightTint"]),
                 "onTint": value(
                     item["lightOnTint"], f"{item['lightContrast']} on the tint"
+                ),
+                "onSolid": value(
+                    item["lightOnSolid"], f"{item['lightOnSolidContrast']} on the solid"
                 ),
             },
             "navy": dark_values,
@@ -613,21 +643,25 @@ def tailwind(brand: dict[str, Any]) -> str:
                 "        },",
             )
         )
-    lines.append(
-        "        // Semantic. `fg` is the foreground for the matching `bg` tint."
+    lines.extend(
+        (
+            "        // Semantic. `fg` is the foreground for the matching `bg` tint,",
+            "        // `onSolid` the text on the solid colour.",
+        )
     )
     for item in brand["semantic"]:
         key = item["role"].lower()
         lines.extend(
             (
-                f"        {key}: {{ DEFAULT: '{item['lightSolid']}', bg: '{item['lightTint']}', fg: '{item['lightOnTint']}' }},",
-                f"        {key}Navy: {{ DEFAULT: '{item['darkSolid']}', bg: '{item['darkTint']}', fg: '{item['darkOnTint']}' }},",
-                f"        {key}Deep: {{ DEFAULT: '{item['darkSolid']}', bg: '{item['darkTint']}', fg: '{item['darkOnTint']}' }},",
+                f"        {key}: {{ DEFAULT: '{item['lightSolid']}', bg: '{item['lightTint']}', fg: '{item['lightOnTint']}', onSolid: '{item['lightOnSolid']}' }},",
+                f"        {key}Navy: {{ DEFAULT: '{item['darkSolid']}', bg: '{item['darkTint']}', fg: '{item['darkOnTint']}', onSolid: '{item['darkOnSolid']}' }},",
+                f"        {key}Deep: {{ DEFAULT: '{item['darkSolid']}', bg: '{item['darkTint']}', fg: '{item['darkOnTint']}', onSolid: '{item['darkOnSolid']}' }},",
             )
         )
-    strong = {item["token"]: item for item in brand["surfaces"]}["--border-strong"]
+    surfaces = {item["token"]: item for item in brand["surfaces"]}
+    strong, subtle = surfaces["--border-strong"], surfaces["--surface-2"]
     lines.append(
-        "        // Tag pairs, chart series, control border, and the strong focus ring."
+        "        // Tag pairs, charts, subtle surface, control border, and strong focus ring."
     )
     for suffix, mode in (("", "light"), ("Navy", "navy"), ("Deep", "deep")):
         neutral, accent = (
@@ -641,10 +675,17 @@ def tailwind(brand: dict[str, Any]) -> str:
             f"{item['series']}: '{item[mode]['color']}'" for item in brand["charts"]
         )
         lines.append(f"        chart{suffix}: {{ {series} }},")
+        lines.append(f"        surface2{suffix}: '{subtle[mode]}',")
         lines.append(f"        borderStrong{suffix}: '{strong[mode]}',")
         lines.append(
             f"        focusStrong{suffix}: '{brand['focusRing'][mode]['color']}',"
         )
+    lines.append("        // Code on the dark panel, the same in every appearance.")
+    roles = ", ".join(
+        f"{item['css'].removeprefix('--syntax-')}: '{item['hex']}'"
+        for item in brand["syntax"]
+    )
+    lines.append(f"        syntax: {{ {roles} }},")
     terminal = brand["terminal"]
     lines.extend(
         (

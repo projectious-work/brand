@@ -35,18 +35,18 @@ scripts/check-tokens.sh
 |---|---|
 | Identity | Midnight, orange, and slate shortcuts; accent-solid for white-labelled controls |
 | Scales | Three twelve-step ramps, pinned separately for light, navy, and deep |
-| Semantics | Success, warning, danger, and info as solid, tint, and on-tint foreground |
+| Semantics | Success, warning, danger, and info as solid, tint, on-tint foreground, and text on the solid |
 | Surfaces | Page, raised surface, subtle surface, border, strong border for controls, and text levels per appearance |
 | Charts | Three categorical series per appearance |
 | Tags | Neutral and accent pairs of background and text per appearance |
 | Focus | Strong focus ring colour per appearance, 2px width, and 2px offset |
-| Type | Three font roles, eleven scalable type roles, weights, line heights, and tracking |
+| Type | Three font roles, eleven scalable type roles, weights, and line heights |
 | Layout | Nine spacing steps, four breakpoints, 1100px container, 65ch measure, and 44px touch floor |
 | Shape and depth | Five radii, four shadows with values per appearance, dark-surface elevation steps, and rims |
 | Motion | Four durations and two easing curves |
 | Syntax | Ten dark-panel roles plus ten separately measured light-panel roles |
 | Terminal | Dark-default and optional-light sixteen-slot ANSI palettes plus chrome |
-| Accessibility | Font scale, strong focus, contrast, link, motion, transparency, and spacing hooks |
+| Accessibility | Font scale, strong focus ring, and touch floor |
 
 ## Select an appearance
 
@@ -82,22 +82,31 @@ syntax, and terminal values remain shared with deep dark.
 
 .button--accent {
   background: var(--color-accent-solid);
-  color: var(--fixed-control-text, #fff);
+  color: var(--fixed-control-text);
 }
 ```
 
 Do not use step 9 as text: it is intentionally constant across appearances and
-does not clear text contrast on dark surfaces. Use `--color-text-*`, `--fg-*`,
-or steps 11–12. In navy and deep, step 11 is too dark for a floating panel or a
-dialog, so use `--color-text-*` there. For status text, use the matching `-fg`; a
-solid status value is a fill.
+does not clear text contrast on dark surfaces. Use `--color-text-*` or
+steps 11–12. In navy and deep, step 11 is too dark for a floating panel or a
+dialog, so use `--color-text-*` there. For status text, use the matching `-fg`. A
+solid status value is a fill, and its text is `--on-solid-*`.
+
+Every shadow from level 1 combines with the rim of its level in all appearances:
+`box-shadow: var(--shadow-2), var(--rim-2)`. In light the rim is transparent.
 
 ## Light code and terminal companions
 
 Code and terminal surfaces are dark by default in all three page appearances.
-The exports also carry complete light companions for deliberate light panels:
+The ten syntax roles, such as `--syntax-keyword`, sit on `--code-panel-surface`. The
+exports also carry complete light companions for deliberate light panels:
 
 ```css
+.code {
+  background: var(--code-panel-surface);
+  color: var(--syntax-plain);
+}
+
 .code--light {
   background: var(--syntax-light-surface);
   color: var(--syntax-plain-light);

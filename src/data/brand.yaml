@@ -93,47 +93,64 @@ core:
 # dark text on a light tint and measure 2.6-3.7:1 as foregrounds on the dark app
 # surface. `onTint` is the status text colour: it clears 4.5:1 on the matching tint
 # and on every elevation surface, where the solid value does not. Ratios are
-# measured against `tint`.
+# measured against `tint`. `onSolid` is the text on a fill in the solid colour, with
+# its ratio measured there: white on light danger and info, ink everywhere else.
 semantic:
   - role: Success
     lightSolid: "#17945f"
     lightTint: "#d1ebe0"
     lightOnTint: "#17734c"
     lightContrast: "4.64:1"
+    lightOnSolid: "#0e1720"
+    lightOnSolidContrast: "4.68:1"
     darkSolid: "#6cc090"
     darkTint: "#16302a"
     darkOnTint: "#7ec89d"
     darkContrast: "7.14:1"
+    darkOnSolid: "#0e1720"
+    darkOnSolidContrast: "8.24:1"
     use: A completed, evidenced check
   - role: Warning
     lightSolid: "#ef8b0b"
     lightTint: "#fff1e0"
     lightOnTint: "#b3520c"
     lightContrast: "4.58:1"
+    lightOnSolid: "#0e1720"
+    lightOnSolidContrast: "7.20:1"
     darkSolid: "#eda44a"
     darkTint: "#3a2611"
     darkOnTint: "#eeab57"
     darkContrast: "7.23:1"
+    darkOnSolid: "#0e1720"
+    darkOnSolidContrast: "8.61:1"
     use: A condition to assess. Gold, never the accent
   - role: Danger
     lightSolid: "#d92d20"
     lightTint: "#fce8e8"
     lightOnTint: "#b3261e"
     lightContrast: "5.56:1"
+    lightOnSolid: "#ffffff"
+    lightOnSolidContrast: "4.83:1"
     darkSolid: "#f08b80"
     darkTint: "#3a1c19"
     darkOnTint: "#fba0a0"
     darkContrast: "7.82:1"
+    darkOnSolid: "#0e1720"
+    darkOnSolidContrast: "7.49:1"
     use: A failure needing a next action
   - role: Info
     lightSolid: "#2563c9"
     lightTint: "#dae2ec"
     lightOnTint: "#2f5fa8"
     lightContrast: "4.84:1"
+    lightOnSolid: "#ffffff"
+    lightOnSolidContrast: "5.67:1"
     darkSolid: "#8aacc8"
     darkTint: "#1a2b3e"
     darkOnTint: "#93bfe4"
     darkContrast: "7.41:1"
+    darkOnSolid: "#0e1720"
+    darkOnSolidContrast: "7.59:1"
     use: Neutral context, no judgement
 
 # App surface and text aliases. Every scale step is available on its own; these
@@ -156,6 +173,13 @@ surfaces:
     dark: "#131e2b"
     step: white / midnight-dark 2
     use: Cards, panels, elevated surfaces
+  - token: --surface-2
+    light: "#f0f3f8"
+    navy: "#20354d"
+    deep: "#1a2b3e"
+    dark: "#1a2b3e"
+    step: midnight 2 / midnight-dark 3
+    use: Subtle surface, such as a disabled input
   - token: --color-text-primary
     light: "#142438"
     navy: "#c5daf0"
@@ -389,7 +413,8 @@ elevation:
 elevationAppearances:
   light:
     surfaces: ["#f8f9fb", "#ffffff", "#ffffff", "#ffffff"]
-    rims: [none, none, none, none]
+    # `none` would void a box-shadow list that combines a shadow with a rim.
+    rims: [none, 0 0 0 0 transparent, 0 0 0 0 transparent, 0 0 0 0 transparent]
   navy:
     surfaces: ["#132440", "#1a2b3e", "#263f5a", "#2e4b68"]
     rims: [none, "inset 0 1px 0 rgba(255,255,255,0.05)", "inset 0 1px 0 rgba(255,255,255,0.09)", "inset 0 1px 0 rgba(255,255,255,0.14)"]
@@ -433,52 +458,64 @@ fonts:
     role: Code, terminal output, data
     license: SIL OFL 1.1
 
+# The default code palette, on the dark panel in every appearance. Contrast is
+# measured against `--code-panel-surface`.
 syntax:
   - token: Plain
+    css: --syntax-plain
     step: syntax-plain
     hex: "#c5daf0"
     contrast: "11.74:1"
   - token: Keywords
+    css: --syntax-keyword
     step: terminal bright magenta
     hex: "#d491b4"
-    contrast: "7.32:1"
+    contrast: "6.82:1"
     weight: 700
   - token: Types and classes
+    css: --syntax-type
     step: success-dark
     hex: "#6cc090"
-    contrast: "8.24:1"
+    contrast: "7.67:1"
     weight: 600
   - token: Functions
+    css: --syntax-function
     step: midnight-dark-11
     hex: "#8aacc8"
-    contrast: "7.59:1"
+    contrast: "7.06:1"
     weight: 500
   - token: Strings
+    css: --syntax-string
     step: accent-light
     hex: "#ea7558"
     contrast: "5.76:1"
   - token: Numbers
+    css: --syntax-number
     step: warning-dark
     hex: "#e0a92a"
-    contrast: "8.50:1"
+    contrast: "7.91:1"
   - token: Macros and decorators
+    css: --syntax-macro
     step: terminal bright cyan
     hex: "#74c0c9"
-    contrast: "8.71:1"
+    contrast: "8.11:1"
     style: italic
   - token: Operators
+    css: --syntax-operator
     step: slate-11
     hex: "#97a8b8"
     contrast: "6.90:1"
   - token: Comments
+    css: --syntax-comment
     step: code-comment
     hex: "#7d90a3"
-    contrast: "5.19:1"
+    contrast: "5.12:1"
     style: italic
   - token: Invalid and deprecated
+    css: --syntax-invalid
     step: terminal red
     hex: "#e55b5b"
-    contrast: "5.15:1"
+    contrast: "4.79:1"
     weight: 600
 
 # Optional light-panel companion. Real code and terminal chrome remain dark by
@@ -741,7 +778,7 @@ syntaxScopes:
         expression inside stays readable as code.
     - role: Numbers and constants
       hex: "#e0a92a"
-      contrast: "8.50:1"
+      contrast: "7.91:1"
       step: warning-dark
       lsp: number · regexp
       textmate: constant.numeric · constant.language · constant.character
@@ -757,7 +794,7 @@ syntaxScopes:
       note: Present but recessive — structure you read past, not at.
     - role: Comments
       hex: "#7d90a3"
-      contrast: "5.19:1"
+      contrast: "5.12:1"
       step: code-comment
       lsp: comment
       textmate: comment.line · comment.block · comment.block.documentation

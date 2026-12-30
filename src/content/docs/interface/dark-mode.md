@@ -48,8 +48,8 @@ terminal, and syntax roles remain the same.
 - `orange-9` stays constant as the identity accent, but it is never body text.
 - Light application pages use `midnight-1`, not white. White is raised.
 - Elevation in dark uses an elevated surface step as well as a shadow.
-- Solid status fills use `--on-solid-*`; the dark solids are light tints and
-  cannot carry white text.
+- Text on a solid status fill uses `--on-solid-*`; the dark solids are light tints
+  and cannot carry white text.
 - Code remains on `#131e2b` and terminal output on `#0e1720` in every page
   appearance.
 

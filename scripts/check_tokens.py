@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 import yaml
-from build_tokens import css, tailwind, token_json
+from build_tokens import css, declarations, tailwind, token_json
 
 ROOT = Path(__file__).resolve().parents[1]
 brand = yaml.safe_load((ROOT / "src/data/brand.yaml").read_text())
@@ -185,6 +185,25 @@ for item in brand["semantic"]:
         for appearance in appearances:
             check_elevations(where, appearance, color)
 
+for item in brand["semantic"]:
+    for mode in ("light", "dark"):
+        check_contrast(
+            f"semantic.{item['role']}.{mode}OnSolid",
+            item[f"{mode}OnSolid"],
+            item[f"{mode}Solid"],
+            item[f"{mode}OnSolidContrast"],
+            4.5,
+        )
+
+panel = brand["syntaxScopes"]["surface"]
+for item in (*brand["syntax"], *brand["syntaxScopes"]["roles"]):
+    name = item.get("css") or f"syntaxScopes.{item['role']}"
+    check_contrast(name, item["hex"], panel, item["contrast"], 4.5)
+if {item["hex"] for item in brand["syntax"]} != {
+    item["hex"] for item in brand["syntaxScopes"]["roles"]
+}:
+    problems.append("syntax and syntaxScopes: the colours differ")
+
 for appearance in ("light", "navy", "deep"):
     for item in brand["tags"]:
         pair = item[appearance]
@@ -224,8 +243,44 @@ for name, expected in generated.items():
             "uv run --script scripts/build_tokens.py"
         )
 
+exported = css(brand)
+head, *rest = re.split(r"(?m)^(?=@media|\[data-theme)", exported)
+root = declarations([head])
+blocks = {text.split(" {")[0]: declarations([text]) for text in rest}
+system_dark = blocks["@media (prefers-color-scheme: dark)"]
+explicit_dark = blocks['[data-theme="dark"]']
+explicit_light = blocks.get('[data-theme="light"]', {})
+if explicit_dark != system_dark:
+    problems.append("variables.css: explicit dark differs from the system's dark")
+if explicit_light != {name: root.get(name) for name in system_dark}:
+    problems.append("variables.css: explicit light does not undo the system's dark")
+problems.extend(
+    f"variables.css: {name}: none voids a combined box-shadow"
+    for name, value in root.items()
+    if name.startswith("--rim-") and value == "none"
+)
+
+# The guide may name only custom properties that a download exports. A trailing `-`
+# comes from a pattern such as `--color-text-*`, and `N` stands for a level.
+downloads = ROOT / "src/static/downloads"
+app = "".join(path.read_text() for path in (downloads / "app").glob("*.css"))
+known = {*declarations([exported, app])}
+# Class modifiers of the App system and a command-line option in an example.
+options = {"--block", "--danger", "--ghost", "--secondary", "--legacy-gate"}
+guide = sorted((ROOT / "src/content/docs").rglob("*.md"))
+for path in guide:
+    named = re.findall(r"(?:var\(|`)(--[a-z][\w-]*)(?=[`*,)])", path.read_text())
+    for name in sorted({*named} - options):
+        stem = re.sub(r"N$", "", name)
+        if name in known or name.startswith("--pj-"):
+            continue
+        if stem.endswith("-") and any(other.startswith(stem) for other in known):
+            continue
+        problems.append(f"{path.relative_to(ROOT)}: no download exports {name}")
+
 if problems:
     print("\n".join(problems), file=sys.stderr)
     raise SystemExit(1)
 
 print("  public token downloads match src/data/brand.yaml")
+print(f"  the guide names only exported tokens ({len(guide)} pages checked)")
