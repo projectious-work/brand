@@ -22,6 +22,8 @@ minor release, not a patch, and it is listed under Changed.
 
 ## [Unreleased]
 
+## [v4.4.0] — 2026-12-30
+
 ### Added
 
 - `--syntax-plain`, `--syntax-keyword`, and the other eight colours for code on the
@@ -778,7 +780,8 @@ around, and are encoded in the audits: **logotypes** (the wordmark sets "work"
 in the identity accent) and **inactive user-interface components** (the disabled
 control specification).
 
-[Unreleased]: https://github.com/projectious-work/brand/compare/v4.3.0...HEAD
+[Unreleased]: https://github.com/projectious-work/brand/compare/v4.4.0...HEAD
+[v4.4.0]: https://github.com/projectious-work/brand/compare/v4.3.0...v4.4.0
 [v4.3.0]: https://github.com/projectious-work/brand/compare/v4.2.0...v4.3.0
 [v4.2.0]: https://github.com/projectious-work/brand/compare/v4.1.0...v4.2.0
 [v4.1.0]: https://github.com/projectious-work/brand/compare/v4.0.0...v4.1.0
