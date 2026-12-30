@@ -24,10 +24,10 @@ minor release, not a patch, and it is listed under Changed.
 
 ### Changed
 
-- The site uses theme v0.6.1 instead of v0.4.1. Its pages load the complete original
+- The site uses theme v0.7.0 instead of v0.4.1. Its pages load the complete original
   font files instead of Latin subsets, and the theme's own parts, such as links,
   search, and menus, follow the colours of brand v4.3.0.
-- The Hugo guide targets theme v0.6.1 and names Hugo 0.158.0 as the minimum.
+- The Hugo guide targets theme v0.7.0 and names Hugo 0.158.0 as the minimum.
 
 ### Fixed
 
@@ -38,7 +38,7 @@ minor release, not a patch, and it is listed under Changed.
 
 ### Security
 
-- Theme v0.6.1 closes several gaps of v0.4.1. On this site, a link to the search page
+- The new theme closes several gaps of v0.4.1. On this site, a link to the search page
   with a repeated term no longer crashes the browser tab, and Markdown links with
   `javascript:`, `vbscript:`, or `data:` are blocked.
 
