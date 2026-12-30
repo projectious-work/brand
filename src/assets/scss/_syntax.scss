@@ -152,6 +152,8 @@ html[data-code] body .prose .highlight { @include pj-syntax-theme; }
 // follow the page colour mode. Every role is separately measured on #f4f5f7.
 .pj-code-pair {
   display: grid;
+  // Long code lines scroll inside their block instead of widening the page.
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   margin-bottom: 1.5rem;
 }

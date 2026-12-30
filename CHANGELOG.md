@@ -29,6 +29,13 @@ minor release, not a patch, and it is listed under Changed.
   search, and menus, follow the colours of brand v4.3.0.
 - The Hugo guide targets theme v0.6.1 and names Hugo 0.158.0 as the minimum.
 
+### Fixed
+
+- The paired code examples no longer make the page Code scroll sideways on a phone or
+  tablet. Long lines scroll inside their block.
+- On a phone, the text of each release on the Change log page uses the full width.
+  Before, it was squeezed into a narrow column and ran over the timeline.
+
 ### Security
 
 - Theme v0.6.1 closes several gaps of v0.4.1. On this site, a link to the search page
