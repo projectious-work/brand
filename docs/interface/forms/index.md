@@ -24,7 +24,7 @@ All inputs are set in **Source Sans 3 at 14px**.
 | State | Treatment |
 |---|---|
 | Default | 1.5px `--border-strong` on `--color-surface` |
-| Focus | Accent border + **3px `--tint-accent-active` halo** |
+| Focus | Accent border + **3px halo** in `--color-accent` at 12% alpha |
 | Error | Danger border, danger tint, and matching danger foreground |
 | Disabled | `--surface-2`, muted text, `--color-border`, `cursor: not-allowed` |
 

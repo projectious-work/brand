@@ -375,8 +375,9 @@ variety to neutral content.
 
 ## Modals and overlays
 
-Modal radius 13px with `shadow-3`; scrim is midnight at 40% alpha. Focus is
-trapped while open and restored to the trigger on close; `Esc` always closes.
+Modal radius 13px with `shadow-3`; the scrim is `--scrim`, midnight at
+72% alpha. Focus is trapped while open and restored to the trigger on close;
+`Esc` always closes.
 
 {{< demo label="Dialog, dropdown, tooltip" variant="grid" >}}
 <div class="pj-modal">

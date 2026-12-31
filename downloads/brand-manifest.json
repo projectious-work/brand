@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "identity": "projectious.work brand",
-  "version": "v4.3.0",
+  "version": "v4.4.0",
   "authority": {
     "documentation": "src/content/docs/",
     "structuredTokens": "src/data/brand.yaml",
@@ -785,8 +785,18 @@
       "role": "A completed, evidenced check",
       "appearance": "deep"
     },
+    "--on-solid-success-light": {
+      "value": "#ffffff",
+      "role": "Text on a fill in the solid success colour",
+      "appearance": "light"
+    },
+    "--on-solid-success-dark": {
+      "value": "#0e1720",
+      "role": "Text on a fill in the solid success colour",
+      "appearance": "navy and deep"
+    },
     "--color-warning-light": {
-      "value": "#ef8b0b",
+      "value": "#d97e0a",
       "role": "A condition to assess. Gold, never the accent",
       "appearance": "light"
     },
@@ -829,6 +839,16 @@
       "value": "#eeab57",
       "role": "A condition to assess. Gold, never the accent",
       "appearance": "deep"
+    },
+    "--on-solid-warning-light": {
+      "value": "#ffffff",
+      "role": "Text on a fill in the solid warning colour",
+      "appearance": "light"
+    },
+    "--on-solid-warning-dark": {
+      "value": "#0e1720",
+      "role": "Text on a fill in the solid warning colour",
+      "appearance": "navy and deep"
     },
     "--color-danger-light": {
       "value": "#d92d20",
@@ -875,6 +895,16 @@
       "role": "A failure needing a next action",
       "appearance": "deep"
     },
+    "--on-solid-danger-light": {
+      "value": "#ffffff",
+      "role": "Text on a fill in the solid danger colour",
+      "appearance": "light"
+    },
+    "--on-solid-danger-dark": {
+      "value": "#0e1720",
+      "role": "Text on a fill in the solid danger colour",
+      "appearance": "navy and deep"
+    },
     "--color-info-light": {
       "value": "#2563c9",
       "role": "Neutral context, no judgement",
@@ -920,6 +950,16 @@
       "role": "Neutral context, no judgement",
       "appearance": "deep"
     },
+    "--on-solid-info-light": {
+      "value": "#ffffff",
+      "role": "Text on a fill in the solid info colour",
+      "appearance": "light"
+    },
+    "--on-solid-info-dark": {
+      "value": "#0e1720",
+      "role": "Text on a fill in the solid info colour",
+      "appearance": "navy and deep"
+    },
     "--color-bg-light": {
       "value": "#f8f9fb",
       "role": "Page canvas",
@@ -948,6 +988,21 @@
     "--color-surface-deep": {
       "value": "#131e2b",
       "role": "Cards, panels, elevated surfaces",
+      "appearance": "deep"
+    },
+    "--surface-2-light": {
+      "value": "#f0f3f8",
+      "role": "Subtle surface, such as a disabled input",
+      "appearance": "light"
+    },
+    "--surface-2-navy": {
+      "value": "#20354d",
+      "role": "Subtle surface, such as a disabled input",
+      "appearance": "navy"
+    },
+    "--surface-2-deep": {
+      "value": "#1a2b3e",
+      "role": "Subtle surface, such as a disabled input",
       "appearance": "deep"
     },
     "--color-text-primary-light": {

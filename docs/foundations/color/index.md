@@ -177,14 +177,26 @@ own set:
 | Role | Light solid | Light text (`-fg`) | Dark solid | Dark text (`-fg`) |
 |---|---|---|---|---|
 | Success | `#17945f` | `#17734c` on `#d1ebe0` | `#6cc090` | `#7ec89d` on `#16302a` |
-| Warning | `#ef8b0b` | `#b3520c` on `#fff1e0` | `#eda44a` | `#eeab57` on `#3a2611` |
+| Warning | `#d97e0a` | `#b3520c` on `#fff1e0` | `#eda44a` | `#eeab57` on `#3a2611` |
 | Danger | `#d92d20` | `#b3261e` on `#fce8e8` | `#f08b80` | `#fba0a0` on `#3a1c19` |
 | Info | `#2563c9` | `#2f5fa8` on `#dae2ec` | `#8aacc8` | `#93bfe4` on `#1a2b3e` |
 
 Use the matching `-fg` for status text, on a tint and on every elevation
-surface. The solid values are fills. Use `--on-solid-*` on a solid status fill:
-white in light, dark ink on the pale solids used by dark appearances. A muted
-page role is not automatically valid on a semantic tint.
+surface. The solid values are fills. Use `--on-solid-*` for text on a solid status
+fill: white in light, dark ink on the pale solids of navy and deep.
+
+| Token | Light | On the solid | Navy and deep | On the solid |
+|---|---|---|---|---|
+| `--on-solid-success` | `#ffffff` | 3.86:1 | `#0e1720` | 8.24:1 |
+| `--on-solid-warning` | `#ffffff` | 3.03:1 | `#0e1720` | 8.61:1 |
+| `--on-solid-danger` | `#ffffff` | 4.83:1 | `#0e1720` | 7.49:1 |
+| `--on-solid-info` | `#ffffff` | 5.67:1 | `#0e1720` | 7.59:1 |
+
+White on success and warning in light clears 3:1, the target for large text, but not
+4.5:1. Use these two fills for text of at least 24px, or 18.66px bold. Put smaller
+status text on the tint with the matching `-fg`.
+
+A muted page role is not automatically valid on a semantic tint.
 
 ## Data visualisation
 
