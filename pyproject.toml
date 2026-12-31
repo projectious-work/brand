@@ -57,7 +57,7 @@ mypy_path = "mcp:scripts"
 explicit_package_bases = true
 
 [[tool.mypy.overrides]]
-module = "playwright.*" # a dependency of the two browser scripts only
+module = "playwright.*" # a dependency of the three browser scripts only
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
