@@ -22,6 +22,10 @@ minor release, not a patch, and it is listed under Changed.
 
 ## [Unreleased]
 
+### Changed
+
+- The repository follows the company standards v5.5.0.
+
 ## [v4.4.0] — 2026-12-30
 
 ### Added
