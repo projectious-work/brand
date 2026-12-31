@@ -10,7 +10,8 @@ classification = "public"
 language = "en"
 
 [approval]
-mode = "owner"
+mode = "pre-approved"
+pre_approved = ["small-fix"]
 
 [tickets]
 system = "github-issues"
