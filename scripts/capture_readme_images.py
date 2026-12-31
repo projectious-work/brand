@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import functools
+import os
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -51,14 +52,16 @@ SHOTS = (
         "url": "/docs/interface/components/",
         "selector": ".prose table",
         "index": 0,
+        # The table is wider than the column and scrolls there; show all of it.
+        "style": ".tablewrap { overflow: visible !important }",
         "caption": "button variants table",
     },
     {
         "name": "dark-mode",
         "url": "/docs/foundations/color/",
         "selector": ".pj-swatches",
-        "mode": "dark",
-        "caption": "the same swatches in dark mode",
+        "mode": "navy",
+        "caption": "the same swatches in navy, the default dark appearance",
     },
 )
 
@@ -85,7 +88,8 @@ def main() -> None:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch()
+            executable = os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH")
+            browser = playwright.chromium.launch(executable_path=executable or None)
             page = browser.new_page(
                 viewport={"width": 1180, "height": 900}, device_scale_factor=2
             )
@@ -99,6 +103,8 @@ def main() -> None:
                         "mode => window.pwTheme && window.pwTheme.set(mode)", mode
                     )
                     page.wait_for_timeout(300)
+                if style := shot.get("style"):
+                    page.add_style_tag(content=style)
                 page.evaluate("() => document.fonts.ready")
                 locator = page.locator(shot["selector"])
                 index = shot.get("index", 0)

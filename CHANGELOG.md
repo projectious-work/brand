@@ -29,6 +29,18 @@ minor release, not a patch, and it is listed under Changed.
   and OG images, and the image of this repository is in
   `src/static/downloads/social-preview/`.
 
+### Changed
+
+- The repository follows the company standards v5.5.0.
+- An agent may merge a small fix without asking (`GIT-079`): the correction of one
+  defect with a test, at most 50 changed lines outside tests and documentation.
+
+### Fixed
+
+- The type ramp on the Typography page shows its rows with the specification beside
+  the sample again. The layout was lost with the move to the new theme.
+- The images in the README show the current site.
+
 ## [v4.4.0] — 2026-12-30
 
 ### Added

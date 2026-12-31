@@ -32,7 +32,7 @@ carries a *role*, so a border step never gets pressed into service as text.
 
 ### A named entry point for each colour
 
-Seven aliases sit on top of the scales for the values most projects reach for
+Eight aliases sit on top of the scales for the values most projects reach for
 first.
 
 ![Core palette swatches â€” primary, accent, secondary and their variants](.github/images/palette.png)
@@ -40,7 +40,7 @@ first.
 Each appearance is token-driven. Navy is the default dark experience; deep dark
 is an explicit focused-workspace option:
 
-![The same swatches rendered in a dark appearance](.github/images/dark-mode.png)
+![The same swatches rendered in navy, the default dark appearance](.github/images/dark-mode.png)
 
 ### Three typefaces, three jobs
 
@@ -48,7 +48,7 @@ Plus Jakarta Sans for headings, Source Sans 3 for body, IBM Plex Mono for code â
 all SIL OFL 1.1, on a fixed ramp. Each row below is set in the values it
 documents.
 
-![Type ramp from Display 48 through Code 13, each row set in its own specification](.github/images/typography.png)
+![Type ramp from Display 48 through Code 14, each row set in its own specification](.github/images/typography.png)
 
 ### Code is dark by default, with a real light companion
 

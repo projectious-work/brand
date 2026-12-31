@@ -55,7 +55,8 @@ The repository follows *GitHub Flow* with *Conventional Commits*, as defined in
    so it is a Conventional Commit of at most 72 characters whose type matches the
    branch prefix.
 4. After the owner approves, squash-merge and delete the branch. The approval can
-   be on GitHub or an explicit statement in the active agent conversation.
+   be on GitHub or an explicit statement in the active agent conversation. An agent
+   may merge a change of the class `small-fix` (`GIT-079`) without it.
 
 A feature that needs a contract starts with a specification in
 `docs/specs/<slug>/v1/`,
