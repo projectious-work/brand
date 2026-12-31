@@ -1642,6 +1642,42 @@ select.pj-input { cursor: pointer; }
   margin-left: .1em;
 }
 
+// The type ramp: the specification of each row beside its sample.
+.pj-type {
+  border: 1px solid var(--pj-border);
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  margin-block: 1.25rem;
+
+  &__row {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.875rem 1rem;
+
+    & + & { border-top: 1px solid var(--pj-border); }
+
+    @media (max-width: 640px) {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+  }
+
+  &__spec {
+    flex: 0 0 9.5rem;
+    font-family: $font-family-monospace;
+    font-size: 0.75rem;
+    color: var(--pj-text-muted);
+
+    @media (max-width: 640px) { flex-basis: auto; }
+  }
+
+  &__sample {
+    min-width: 0;
+    color: var(--pj-body-fg);
+  }
+}
+
 .pj-swatches {
   display: grid;
   gap: 1.25rem;
