@@ -72,6 +72,7 @@ A release runs it again on the release commit. `uv.lock` pins the Python tools.
 |---|---|
 | Token, App, standards theme, terminology, manifest, and tool reference parity | `scripts/build_*.py --check`, `scripts/check-tokens.sh` |
 | Site build, AI discovery files, internal links | Hugo, `scripts/check-discovery.mjs`, `scripts/check-links.mjs` |
+| Social preview template draws and fits | `scripts/build_social_preview.py --check` with Chromium |
 | Contrast in light, navy, and deep | `scripts/audit_contrast.py` with Chromium |
 | Python format, lint, and types | Ruff, mypy |
 | MCP server | pytest over stdio in both protocol revisions |

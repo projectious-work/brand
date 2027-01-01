@@ -22,6 +22,13 @@ minor release, not a patch, and it is listed under Changed.
 
 ## [Unreleased]
 
+### Added
+
+- `scripts/build_social_preview.py` draws the social preview image for GitHub from one
+  template, for every repository of projectious.work. The guide is on the page Social
+  and OG images, and the image of this repository is in
+  `src/static/downloads/social-preview/`.
+
 ### Changed
 
 - The repository follows the company standards v5.5.0.

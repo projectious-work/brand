@@ -36,6 +36,16 @@ For repositories of projectious.work that use the company standards. See
 |---|---|
 | [Theme file, TOML](/downloads/standards-theme/theme.toml) | Colours, fonts, radius, and logo paths. Copy the whole folder, not only this file |
 
+## Social preview of a repository
+
+The image that GitHub shows for a shared link. See
+[Social and OG images](/docs/collateral/social/#social-preview-of-a-repository) to
+draw one for another repository of projectious.work.
+
+| Download | Use |
+|---|---|
+| [Social preview, PNG](/downloads/social-preview/brand.png) | The image of the brand repository, 1280×640px |
+
 ## Marks
 
 SVG is the default for interfaces, documents, slides, and the web. Use PNG only

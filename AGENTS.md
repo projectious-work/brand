@@ -54,6 +54,7 @@ pinned in `src/go.mod`. Fix a theme problem there, not with an override here.
 ./scripts/verify.sh                                  # all checks; run before every PR
 uv run --script scripts/build_tokens.py              # regenerate the token downloads
 uv run --script scripts/build_standards_theme.py     # regenerate the standards theme
+uv run --script scripts/build_social_preview.py      # redraw the social preview image
 uv run --script scripts/build_terminology.py         # regenerate the terminology tables
 uv run --script scripts/build_brand_manifest.py      # regenerate the manifest
 UPDATE_FIXTURES=1 uv run pytest -k golden            # accept a changed MCP interface

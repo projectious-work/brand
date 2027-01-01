@@ -29,6 +29,41 @@ are sized for those surfaces in that order.
 </div>
 {{< /demo >}}
 
+## Social preview of a repository
+
+GitHub shows this image when somebody shares a link to the repository. Every
+repository of projectious.work uses the same template, so that only the title and
+the text change.
+
+![Social preview image of the brand repository](/downloads/social-preview/brand.png)
+
+1. Clone the newest release of
+   [projectious-work/brand](https://github.com/projectious-work/brand/releases).
+   The script needs `uv` and Chromium, which
+   `uv run --with playwright playwright install chromium` installs.
+2. In the clone, draw the image:
+
+   ```sh
+   uv run --script scripts/build_social_preview.py \
+     --title "standards" \
+     --text "Engineering rules for AI coding agents" \
+     --output social-preview.png
+   ```
+
+3. On GitHub, open **Settings** of your repository, then **Social preview** >
+   **Edit** > **Upload an image**. GitHub has no API for this step.
+
+The title is the name of the repository or product, at most 60 characters. The text
+says what it is; the script puts `projectious.work` in front of it. Both have room
+for two lines. The script makes a long title smaller and stops if something still
+does not fit.
+
+The image is a PNG of 1280×640px, the size GitHub recommends, and stays below its
+limit of 1 MB. Do not edit it afterwards, and do not build your own version: the
+logo is part of the template. The template is for repositories of projectious.work
+only. For everyone else the logo stays reserved, see
+[Licensing](/docs/governance/licensing/).
+
 ## Open Graph
 
 - 1200×630px.
